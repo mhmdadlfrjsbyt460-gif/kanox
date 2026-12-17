@@ -289,13 +289,14 @@
       display: none;
     }
 
-    @media (min-width: 768px) {
-      .tabs-bar {
-        justify-content: center;
-        gap: 14px;
-        padding: 4px 4px 8px;
-      }
-    }
+    @media (max-width: 768px) {
+  [class*="product"][class*="grid"],
+  [class*="products"],
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+}
 
     .cat-tab {
       position: relative;
