@@ -869,7 +869,7 @@
 
   <header>
     <a href="#" class="brand">
-      <img src="logo.jpg.jpg" alt="KANOX" onerror="this.style.display='none';" />
+      <img src="apphead.jpg" alt="KANOX" onerror="this.style.display='none';" />
       <div class="brand-title">
         <span class="ar">كَانوكس</span>
         <span class="en">KANOX</span>
@@ -1417,23 +1417,33 @@
       let freeGhaydahUnlocked = false;
 
       if (perfumesCount === 0) {
-        progressMsg = "اشتري عطرين أو أكثر واحصل على توصيل مجاني داخل الغيضة 🚚";
+        progressMsg = "اشتري ٣ عطور أو أكثر واحصل على توصيل مجاني داخل الغيضة 🚚";
         progressPct = 0;
         progressCard.classList.remove("unlocked");
         progressFill.classList.remove("complete");
       } else if (perfumesCount === 1) {
-        progressMsg = "باقي لك عطر واحد فقط ويصبح توصيلك مجانياً داخل الغيضة! ✨";
-        progressPct = 50;
+        progressMsg = "باقي لك عطران ويصبح توصيلك مجانياً داخل الغيضة! ✨";
+        progressPct = 33;
         progressCard.classList.remove("unlocked");
         progressFill.classList.remove("complete");
-      } else {
+      } else if (perfumesCount === 2) {
+        progressMsg = "باقي لك عطر واحد فقط ويصبح توصيلك مجانياً داخل الغيضة! ✨";
+        progressPct = 67;
+        progressCard.classList.remove("unlocked");
+        progressFill.classList.remove("complete");
+      } else if (perfumesCount === 3) {
         progressMsg = "مبروك! اكتمل العدد وأصبح التوصيل مجانياً داخل الغيضة 🎉";
         progressPct = 100;
         freeGhaydahUnlocked = true;
         progressCard.classList.add("unlocked");
         progressFill.classList.add("complete");
+      } else {
+        progressMsg = "";
+        progressPct = 100;
+        freeGhaydahUnlocked = true;
+        progressCard.classList.add("unlocked");
+        progressFill.classList.add("complete");
       }
-
       progressText.innerText = progressMsg;
       progressFill.style.width = `${progressPct}%`;
 
