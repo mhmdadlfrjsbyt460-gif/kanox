@@ -1219,18 +1219,43 @@
       if (note) note.style.display = (ex === "معرض مزيونة") ? "block" : "none";
     }
 
+    let currentCategory = "perfumes";
+      let currentExhibition = "all";
+      let currentGender = "all";
+
+      function setGender(gender) {
+        currentGender = gender;
+        document.querySelectorAll("#gender-tabs button").forEach((btn, idx) => {
+          const vals = ["all", "male", "female"];
+          const active = vals[idx] === gender;
+          btn.style.background = active ? "#0f172a" : "#f8f5f0";
+          btn.style.color = active ? "#f8f5f0" : "#0f172a";
+        });
+        renderProducts();
+      }
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       grid.innerHTML = "";
 
       const filtered = products.filter(p => {
-        if (p.category !== currentCategory) return false;
+        if (p.category !== currentCategory) if (currentCategory !== "bakhoor" && currentGender !== "all") {
+  const g = String(p.gender || p.brand || "").toLowerCase();
+  const isUnisex = g.includes("unisex") || g.includes("للجنسين");
+  if (!isUnisex) {
+    if (currentGender === "male" && !g.includes("male") && !g.includes("رجالي")) return false;
+    if (currentGender === "female" && !g.includes("female") && !g.includes("نسائي")) return false;
+  }
+} return false;
         if ((currentCategory === "perfumes" || currentCategory === "bakhoor") && currentExhibition !== "all") {
           if (p.exhibition !== currentExhibition) return false;
         }
         return p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
       });
+      if (filtered.length === 0) {
+  grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
+  return;
+}
 
       filtered.forEach(product => {
         let discountBadge = "";
