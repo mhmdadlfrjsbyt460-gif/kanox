@@ -1255,6 +1255,7 @@
               <div class="product-brand">${product.brand}</div>
               <h3 class="product-name">${product.name}</h3>
               <p class="product-desc">${product.desc}</p>
+              ${product.exhibition === "معرض مزيونة" ? `<div style="font-size:11px; color:#0f172a; background:#f8f5f0; border:1px solid #cbd5e1; padding:3px 8px; border-radius:6px; margin-top:6px; display:inline-block;">قابل لإعادة التعبئة ♻️</div>` : ""}
               <div class="price-row">
                 <span class="current-price">${formatPrice(product.priceSAR)}</span>
                 ${oldPriceHTML}
