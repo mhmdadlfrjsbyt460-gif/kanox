@@ -904,8 +904,16 @@
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="bakhoor" onclick="selectCategory('bakhoor')">البخور</button>
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="watches" onclick="selectCategory('watches')">الساعات</button>
         <button class="cat-tab" role="tab" aria-selected="false" data-cat="tshirts" onclick="selectCategory('tshirts')">التيشرتات</button>
+        <button class="cat-tab active" role="tab" aria-selected="true" data-cat="shoes" onclick="selectCategory('shoes')">الأحذية</button>
         <div class="tab-indicator" id="tabIndicator"></div>
       </div>
+    </div>
+    
+    <!-- فلتر الجنسين -->
+    <div id="gender-tabs" style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+      <button type="button" onclick="setGender('all')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#0f172a; color:#f8f5f0; cursor:pointer;">الكل</button>
+      <button type="button" onclick="setGender('male')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">رجالي</button>
+      <button type="button" onclick="setGender('female')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">نسائي</button>
     </div>
 
     <!-- المعارض للعطور والبخور -->
