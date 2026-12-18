@@ -1234,30 +1234,35 @@
         renderProducts();
       }
     function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      grid.innerHTML = "";
+        const grid = document.getElementById("productsGrid");
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        grid.innerHTML = "";
 
-      const filtered = products.filter(p => {
-        if (p.category !== currentCategory) if (currentCategory !== "bakhoor" && currentGender !== "all") {
-  const g = String(p.gender || p.brand || "").toLowerCase();
-  const isUnisex = g.includes("unisex") || g.includes("للجنسين");
-  if (!isUnisex) {
-    if (currentGender === "male" && !g.includes("male") && !g.includes("رجالي")) return false;
-    if (currentGender === "female" && !g.includes("female") && !g.includes("نسائي")) return false;
-  }
-} return false;
-        if ((currentCategory === "perfumes" || currentCategory === "bakhoor") && currentExhibition !== "all") {
-          if (p.exhibition !== currentExhibition) return false;
+        const genderTabs = document.getElementById("gender-tabs");
+        if (genderTabs) genderTabs.style.display = (currentCategory === "bakhoor") ? "none" : "flex";
+
+        const filtered = products.filter(p => {
+          if (p.category !== currentCategory) return false;
+          if ((currentCategory === "perfumes" || currentCategory === "bakhoor") && currentExhibition !== "all") {
+            if (p.exhibition !== currentExhibition) return false;
+          }
+          if (currentCategory !== "bakhoor" && currentGender !== "all") {
+            const g = String(p.gender || p.brand || "").toLowerCase();
+            const isUnisex = g.includes("unisex") || g.includes("للجنسين");
+            if (!isUnisex) {
+              if (currentGender === "male" && !g.includes("male") && !g.includes("رجالي")) return false;
+              if (currentGender === "female" && !g.includes("female") && !g.includes("نسائي")) return false;
+            }
+          }
+          return p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
+          return;
         }
-        return p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
-      });
-      if (filtered.length === 0) {
-  grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
-  return;
-}
 
-      filtered.forEach(product => {
+        filtered.forEach(product => {
         let discountBadge = "";
         let oldPriceHTML = "";
 
