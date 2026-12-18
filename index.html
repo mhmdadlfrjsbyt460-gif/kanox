@@ -878,11 +878,11 @@
 
     <div class="header-actions">
       <button class="currency-btn" id="currencyToggle" onclick="toggleCurrency()">
-        <button onclick="location.reload(true)" style="background: #0f172a; color: #f8f5f0; border: 1px solid #f8f5f0; border-radius: 20px; padding: 6px 14px; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;">
-  تحديث ↻
-</button>
         العملة: ر.س (SAR)
       </button>
+      <button onclick="location.reload(true)" style="background: #0f172a; color: #f8f5f0; border: 1px solid #f8f5f0; border-radius: 20px; padding: 6px 14px; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;">
+  تحديث ↻
+</button>
       <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
         <span>السلة</span>
         <span class="cart-count" id="cartCount">0</span>
@@ -909,6 +909,12 @@
     </div>
 
     <!-- المعارض للعطور والبخور -->
+    <div class="exhibitions-bar show" id="exhibitionsBar">
+      <button class="ex-tab active" data-ex="all" onclick="selectExhibition('all')">الكل</button>
+      <button class="ex-tab" data-ex="معرض LAVISH" onclick="selectExhibition('معرض LAVISH')">معرض LAVISH</button>
+      <button class="ex-tab" data-ex="معرض مزيونة" onclick="selectExhibition('معرض مزيونة')">معرض مزيونة</button>
+    </div>
+     <!-- المعارض للعطور والبخور -->
     <div class="exhibitions-bar show" id="exhibitionsBar">
       <button class="ex-tab active" data-ex="all" onclick="selectExhibition('all')">الكل</button>
       <button class="ex-tab" data-ex="معرض LAVISH" onclick="selectExhibition('معرض LAVISH')">معرض LAVISH</button>
@@ -1212,6 +1218,8 @@
         btn.classList.toggle("active", btn.dataset.ex === ex);
       });
       renderProducts();
+      const note = document.getElementById("mazyona-note");
+      if (note) note.style.display = (ex === "معرض مزيونة") ? "block" : "none";
     }
 
     function renderProducts() {
