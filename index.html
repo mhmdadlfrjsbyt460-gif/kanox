@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -294,14 +295,14 @@
     }
 
     @media (max-width: 768px) {
-  .products,
-  .products-grid,
-  .grid,
-  [class*="product"] {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-}
+      .products,
+      .products-grid,
+      .grid,
+      [class*="product"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+    }
 
     .cat-tab {
       position: relative;
@@ -881,8 +882,8 @@
         العملة: ر.س (SAR)
       </button>
       <button onclick="location.reload(true)" style="background: #0f172a; color: #f8f5f0; border: 1px solid #f8f5f0; border-radius: 20px; padding: 6px 14px; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;">
-  تحديث ↻
-</button>
+        تحديث ↻
+      </button>
       <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
         <span>السلة</span>
         <span class="cart-count" id="cartCount">0</span>
@@ -892,7 +893,8 @@
 
   <section class="hero">
     <img src="logo.jpg.jpg" alt="KANOX" class="hero-logo" id="heroLogoImg"
-  onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+      onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+    <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
 
     <h1>كَانوكس — الفخامة في كل تفصيل</h1>
     <p>تشكيلة مختارة بعناية من أرقى العطور المستوحاة والبخور والساعات والتيشرتات بجودة عالية تليق بذوقك.</p>
@@ -908,9 +910,9 @@
         <div class="tab-indicator" id="tabIndicator"></div>
       </div>
     </div>
-    
+
     <!-- فلتر الجنسين -->
-    <div id="gender-tabs" style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+    <div id="gender-tabs" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0;">
       <button type="button" onclick="setGender('all')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#0f172a; color:#f8f5f0; cursor:pointer;">الكل</button>
       <button type="button" onclick="setGender('male')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">رجالي</button>
       <button type="button" onclick="setGender('female')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">نسائي</button>
@@ -922,9 +924,10 @@
       <button class="ex-tab" data-ex="معرض LAVISH" onclick="selectExhibition('معرض LAVISH')">معرض LAVISH</button>
       <button class="ex-tab" data-ex="معرض مزيونة" onclick="selectExhibition('معرض مزيونة')">معرض مزيونة</button>
     </div>
+
     <div id="mazyona-note" style="display:none; background:#f8f5f0; border-right:4px solid #0f172a; padding:12px 16px; margin:10px auto; max-width:600px; border-radius:8px; font-size:13px; color:#0f172a; line-height:1.6; text-align:right;">
-  <strong>اختر علبتك مرّة واحدة:</strong> عند أول طلب تختار حجم العلبة مع العطر. احتفظ بها لإعادة التعبئة مستقبلاً بسعر العطر فقط (بدون رسوم العلبة).
-</div>
+      <strong>اختر علبتك مرّة واحدة:</strong> عند أول طلب تختار حجم العلبة مع العطر. احتفظ بها لإعادة التعبئة مستقبلاً بسعر العطر فقط (بدون رسوم العلبة).
+    </div>
 
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج أو الوصف..." oninput="renderProducts()" />
@@ -985,8 +988,8 @@
         </div>
 
         <div class="shipping-note">
-          • التوصيل متاح داخل محافظة المهرة (مجاني في الغيضة عند طلب عطرين أو أكثر).<br>
-          • الشحن متاح لدول الخليج (يُشترط الدفع المسبق).
+          - التوصيل متاح داخل محافظة المهرة (مجاني في الغيضة عند طلب عطرين أو أكثر).<br>
+          - الشحن متاح لدول الخليج (يُشترط الدفع المسبق).
         </div>
 
         <button class="whatsapp-checkout" onclick="sendToWhatsApp()">
@@ -1021,7 +1024,7 @@
     };
 
     // ==========================================
-    // 2. قائمة المنتجات (العطور، البخور، الساعات، التيشرتات، الأحذية)
+    // 2. قائمة المنتجات
     // ==========================================
     const products = [
       {
@@ -1030,7 +1033,7 @@
         exhibition: "معرض مزيونة",
         isPerfume: true,
         brand: "للجنسين | unisex",
-        name: " ظل",
+        name: "ظل",
         desc: "مزيج رجالي و نسائي جريء من التوابل الدافئة، الخزامى، وخشب الصندل الفاخر.",
         priceSAR: 85,
         oldPriceSAR: 110,
@@ -1136,6 +1139,7 @@
 
     let currentCategory = "perfumes";
     let currentExhibition = "all";
+    let currentGender = "all";
     let cart = [];
     let topToastTimer = null;
 
@@ -1145,10 +1149,9 @@
     function formatPrice(priceSAR) {
       if (currentCurrency === "SAR") {
         return `${priceSAR} ر.س`;
-      } else {
-        const yer = Math.round(priceSAR * SAR_TO_YER_RATE);
-        return `${yer.toLocaleString()} ر.ي`;
       }
+      const yer = Math.round(priceSAR * SAR_TO_YER_RATE);
+      return `${yer.toLocaleString()} ر.ي`;
     }
 
     function toggleCurrency() {
@@ -1171,366 +1174,284 @@
     document.getElementById("tabsBar").addEventListener("scroll", updateTabIndicator, { passive: true });
     window.addEventListener("resize", updateTabIndicator);
 
-    function selectCategory(cat) {
-      if (cat === currentCategory) return;
-      currentCategory = cat;
+    function selectCategory(category) {
+      currentCategory = category;
 
       document.querySelectorAll(".cat-tab").forEach(btn => {
-        const active = btn.dataset.cat === cat;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", String(active));
+        const isActive = btn.dataset.cat === category;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
       });
-      updateTabIndicator();
 
       const exhibitionsBar = document.getElementById("exhibitionsBar");
-      const hasExhibitions = cat === "perfumes" || cat === "bakhoor";
-      exhibitionsBar.classList.toggle("show", hasExhibitions);
-      if (!hasExhibitions) {
-        currentExhibition = "all";
-        document.querySelectorAll(".ex-tab").forEach(b => b.classList.toggle("active", b.dataset.ex === "all"));
+      if (exhibitionsBar) {
+        exhibitionsBar.classList.toggle("show", category === "perfumes");
       }
 
-      const grid = document.getElementById("productsGrid");
-      const prevHeight = grid.offsetHeight;
-      if (prevHeight > 0) {
-        grid.style.minHeight = `${prevHeight}px`;
+      const genderTabs = document.getElementById("gender-tabs");
+      if (genderTabs) {
+        genderTabs.style.display = category === "perfumes" ? "flex" : "none";
       }
 
-      if (prefersReducedMotion()) {
-        renderProducts();
-        grid.style.minHeight = "";
-        return;
+      const mazyonaNote = document.getElementById("mazyona-note");
+      if (mazyonaNote && category !== "perfumes") {
+        mazyonaNote.style.display = "none";
       }
 
-      grid.classList.remove("tab-visible");
-      grid.classList.add("tab-hidden");
-
-      setTimeout(() => {
-        renderProducts();
-        requestAnimationFrame(() => {
-          grid.classList.remove("tab-hidden");
-          grid.classList.add("tab-visible");
-          setTimeout(() => {
-            grid.style.minHeight = "";
-          }, 260);
-        });
-      }, 130);
+      updateTabIndicator();
+      renderProducts();
     }
 
-    function selectExhibition(ex) {
-      currentExhibition = ex;
+    function selectExhibition(exhibition) {
+      currentExhibition = exhibition;
       document.querySelectorAll(".ex-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.ex === ex);
+        btn.classList.toggle("active", btn.dataset.ex === exhibition);
+      });
+
+      const mazyonaNote = document.getElementById("mazyona-note");
+      if (mazyonaNote) {
+        mazyonaNote.style.display = exhibition === "معرض مزيونة" ? "block" : "none";
+      }
+
+      renderProducts();
+    }
+
+    function setGender(gender) {
+      currentGender = gender;
+      const vals = ["all", "male", "female"];
+      document.querySelectorAll("#gender-tabs button").forEach((btn, idx) => {
+        const active = vals[idx] === gender;
+        btn.style.background = active ? "#0f172a" : "#f8f5f0";
+        btn.style.color = active ? "#f8f5f0" : "#0f172a";
       });
       renderProducts();
-      const note = document.getElementById("mazyona-note");
-      if (note) note.style.display = (ex === "معرض مزيونة") ? "block" : "none";
     }
 
-      if (currentCategory !== "perfumes" && filtered.length === 0) {
-          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
-          return;
-        }
-        const grid = document.getElementById("productsGrid");
-        const query = document.getElementById("searchInput").value.trim().toLowerCase();
-        grid.innerHTML = "";
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      grid.innerHTML = "";
 
-        const genderTabs = document.getElementById("gender-tabs");
-        if (genderTabs) genderTabs.style.display = (currentCategory === "bakhoor") ? "none" : "flex";
-
-        const filtered = products.filter(p => {
-          if (p.category !== currentCategory) return false;
-          if ((currentCategory === "perfumes" || currentCategory === "bakhoor") && currentExhibition !== "all") {
-            if (p.exhibition !== currentExhibition) return false;
-          }
-          if (currentCategory !== "bakhoor" && currentGender !== "all") {
-            const g = String(p.gender || p.brand || "").toLowerCase();
-            const isUnisex = g.includes("unisex") || g.includes("للجنسين");
-            if (!isUnisex) {
-              if (currentGender === "male" && !g.includes("male") && !g.includes("رجالي")) return false;
-              if (currentGender === "female" && !g.includes("female") && !g.includes("نسائي")) return false;
-            }
-          }
-          return p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
-        });
-
-         function setGender
-        }
-
-        filtered.forEach(product => {
-        let discountBadge = "";
-        let oldPriceHTML = "";
-
-        if (product.oldPriceSAR && product.oldPriceSAR > product.priceSAR) {
-          const percent = Math.round(((product.oldPriceSAR - product.priceSAR) / product.oldPriceSAR) * 100);
-          discountBadge = `<div class="discount-badge">خصم ${percent}%</div>`;
-          oldPriceHTML = `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>`;
-        }
-
-        const exhibitionStripHTML = product.exhibition
-          ? `<div class="exhibition-strip">${product.exhibition}</div>`
-          : "";
-
-        grid.innerHTML += `
-          <div class="product-card" data-product-id="${product.id}">
-            ${discountBadge}
-            <img src="${product.image}" alt="${product.name}" class="product-img" />
-            ${exhibitionStripHTML}
-            <div class="product-info">
-              <div class="product-brand">${product.brand}</div>
-              <h3 class="product-name">${product.name}</h3>
-              <p class="product-desc">${product.desc}</p>
-              ${product.exhibition === "معرض مزيونة" ? `<div style="font-size:11px; color:#0f172a; background:#f8f5f0; border:1px solid #cbd5e1; padding:3px 8px; border-radius:6px; margin-top:6px; display:inline-block;">قابل لإعادة التعبئة ♻️</div>` : ""}
-              <div class="price-row">
-                <span class="current-price">${formatPrice(product.priceSAR)}</span>
-                ${oldPriceHTML}
-              </div>
-              <button class="add-btn" onclick="handleAddClick(event, ${product.id})">أضف إلى السلة</button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function flyProductToCart(imgEl, fallbackBtn) {
-      const cartBtn = document.getElementById("cartBtn");
-      if (!cartBtn) return;
-
-      if (prefersReducedMotion()) {
-        updateCartCount();
-        cartBtn.classList.remove("shake");
-        void cartBtn.offsetWidth;
-        cartBtn.classList.add("shake");
+      if (currentCategory !== "perfumes") {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1; font-weight:700;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
         return;
       }
 
-      const cartRect = cartBtn.getBoundingClientRect();
-      const targetX = cartRect.left + cartRect.width / 2;
-      const targetY = cartRect.top + cartRect.height / 2;
+      const filtered = products.filter(p => {
+        if (p.category !== currentCategory) return false;
 
-      let clone;
-      let startRect;
-
-      if (imgEl && imgEl.getBoundingClientRect().width > 0) {
-        startRect = imgEl.getBoundingClientRect();
-        clone = document.createElement("img");
-        clone.src = imgEl.src;
-        clone.alt = "";
-        clone.className = "flying-product";
-      } else {
-        startRect = fallbackBtn.getBoundingClientRect();
-        clone = document.createElement("div");
-        clone.className = "flying-product flying-fallback";
-      }
-
-      const w = Math.min(startRect.width || 36, 92);
-      const h = Math.min(startRect.height || 36, 92);
-      const startX = startRect.left + (startRect.width - w) / 2;
-      const startY = startRect.top + (startRect.height - h) / 2;
-
-      clone.style.width = `${w}px`;
-      clone.style.height = `${h}px`;
-      clone.style.left = `${startX}px`;
-      clone.style.top = `${startY}px`;
-      clone.style.transform = "translate3d(0, 0, 0) scale(1) rotate(0deg)";
-      clone.style.opacity = "1";
-
-      document.body.appendChild(clone);
-
-      const dx = targetX - (startX + w / 2);
-      const dy = targetY - (startY + h / 2);
-      const arcHeight = -75;
-      const duration = 680;
-      const startTime = performance.now();
-
-      function animate(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-
-        const x = dx * ease;
-        const y = dy * ease + 4 * t * (1 - t) * arcHeight;
-        const scale = 1 - 0.85 * ease;
-        const rotate = 15 * ease;
-        const opacity = t > 0.72 ? 1 - ((t - 0.72) / 0.28) : 1;
-
-        clone.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale}) rotate(${rotate}deg)`;
-        clone.style.opacity = String(Math.max(opacity, 0));
-
-        if (t < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          clone.remove();
-          updateCartCount();
-          cartBtn.classList.remove("bounce");
-          void cartBtn.offsetWidth;
-          cartBtn.classList.add("bounce");
+        if (currentExhibition !== "all" && p.exhibition !== currentExhibition) {
+          return false;
         }
+
+        if (currentGender !== "all") {
+          const g = String(p.gender || p.brand || "").toLowerCase();
+          const isUnisex = g.includes("unisex") || g.includes("للجنسين");
+          if (!isUnisex) {
+            if (currentGender === "male" && !g.includes("male") && !g.includes("رجالي")) return false;
+            if (currentGender === "female" && !g.includes("female") && !g.includes("نسائي")) return false;
+          }
+        }
+
+        return (
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1; font-weight:700;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
+        return;
       }
 
-      requestAnimationFrame(animate);
+      filtered.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        const discountHtml = product.oldPriceSAR ? `<div class="discount-badge">خصم</div>` : "";
+        const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
+        const refillBadge = product.exhibition === "معرض مزيونة"
+          ? `<div style="font-size:0.78rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة ♻️</div>`
+          : "";
+        const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
+
+        card.innerHTML = `
+          ${discountHtml}
+          <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
+          ${exhibitionHtml}
+          <div class="product-info">
+            <div class="product-brand">${product.brand}</div>
+            <div class="product-name">${product.name}</div>
+            <div class="product-desc">${product.desc}</div>
+            ${refillBadge}
+            <div class="price-row">
+              <span class="current-price">${formatPrice(product.priceSAR)}</span>
+              ${oldPriceHtml}
+            </div>
+            <button class="add-btn" onclick="addToCart(${product.id}, this)">أضف إلى السلة</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
-    function showTopDeliveryToast(message, isUnlocked) {
-      const toast = document.getElementById("topDeliveryToast");
-      toast.innerText = message;
-      toast.classList.toggle("unlocked", Boolean(isUnlocked));
-      toast.classList.add("show");
+    function addToCart(productId, btnEl) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
 
-      clearTimeout(topToastTimer);
-      topToastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2800);
-    }
-
-    function handleAddClick(event, id) {
-      const btn = event.currentTarget;
-      const card = btn.closest(".product-card");
-      const imgEl = card ? card.querySelector(".product-img") : null;
-
-      addToCart(id);
-      flyProductToCart(imgEl, btn);
-    }
-
-    function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
+      const existing = cart.find(item => item.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        const product = products.find(p => p.id === id);
-        if (!product) return;
         cart.push({ ...product, qty: 1 });
       }
-      renderCart(true);
-      showToast("تمت إضافة المنتج إلى السلة");
-    }
 
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
       updateCartCount();
-      renderCart(false);
+      renderCart();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+
+      const cartBtn = document.getElementById("cartBtn");
+      if (cartBtn && !prefersReducedMotion()) {
+        cartBtn.classList.remove("bounce");
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add("bounce");
+      }
+
+      if (btnEl && !prefersReducedMotion()) {
+        const card = btnEl.closest(".product-card");
+        const img = card ? card.querySelector(".product-img") : null;
+        if (img && cartBtn) {
+          const imgRect = img.getBoundingClientRect();
+          const cartRect = cartBtn.getBoundingClientRect();
+          const flyer = document.createElement("img");
+          flyer.src = img.src;
+          flyer.className = "flying-product";
+          flyer.style.width = `${imgRect.width}px`;
+          flyer.style.height = `${imgRect.height}px`;
+          flyer.style.left = `${imgRect.left}px`;
+          flyer.style.top = `${imgRect.top}px`;
+          flyer.style.transition = `transform 550ms var(--fly-ease), opacity 550ms ease`;
+          document.body.appendChild(flyer);
+
+          requestAnimationFrame(() => {
+            const dx = cartRect.left + cartRect.width / 2 - (imgRect.left + imgRect.width / 2);
+            const dy = cartRect.top + cartRect.height / 2 - (imgRect.top + imgRect.height / 2);
+            flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.15)`;
+            flyer.style.opacity = "0.2";
+          });
+
+          setTimeout(() => flyer.remove(), 600);
+        }
+      }
     }
 
     function updateCartCount() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").innerText = totalItems;
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").innerText = totalQty;
     }
 
-    function getPerfumesCount() {
-      return cart.reduce((sum, item) => item.isPerfume ? sum + item.qty : sum, 0);
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartCount();
+      renderCart();
     }
 
-    function renderCart(triggerTopToast = false) {
+    function getPerfumeCount() {
+      return cart.reduce((sum, item) => sum + (item.isPerfume ? item.qty : 0), 0);
+    }
+
+    function calculateDeliveryFeeSAR(city) {
+      if (cart.length === 0) return 0;
+      if (city === "الغيضة") {
+        return getPerfumeCount() >= 2 ? 0 : DELIVERY_FEES_SAR["الغيضة"];
+      }
+      if (city === "دول الخليج (دفع مسبق)") {
+        return DELIVERY_FEES_SAR["دول الخليج (دفع مسبق)"];
+      }
+      return DELIVERY_FEES_SAR["باقي مناطق المهرة"];
+    }
+
+    function renderCart() {
       const container = document.getElementById("cartItems");
-      const subtotalEl = document.getElementById("cartSubtotal");
-      const deliveryFeeEl = document.getElementById("deliveryFeeText");
-      const deliveryTipEl = document.getElementById("deliveryTip");
-      const totalEl = document.getElementById("cartTotal");
+      const city = document.getElementById("citySelect").value;
+      const perfumeCount = getPerfumeCount();
+
       const progressCard = document.getElementById("ghaydahProgressCard");
       const progressText = document.getElementById("ghaydahProgressText");
       const progressFill = document.getElementById("ghaydahProgressFill");
-      const selectedCity = document.getElementById("citySelect").value;
 
-      const perfumesCount = getPerfumesCount();
-
-      let progressMsg = "";
-      let progressPct = 0;
-      let freeGhaydahUnlocked = false;
-
-      if (perfumesCount === 0) {
-        progressMsg = "اشتري ٣ عطور أو أكثر واحصل على توصيل مجاني داخل الغيضة 🚚";
-        progressPct = 0;
-        progressCard.classList.remove("unlocked");
-        progressFill.classList.remove("complete");
-      } else if (perfumesCount === 1) {
-        progressMsg = "باقي لك عطران ويصبح توصيلك مجانياً داخل الغيضة! ✨";
-        progressPct = 33;
-        progressCard.classList.remove("unlocked");
-        progressFill.classList.remove("complete");
-      } else if (perfumesCount === 2) {
-        progressMsg = "باقي لك عطر واحد فقط ويصبح توصيلك مجانياً داخل الغيضة! ✨";
-        progressPct = 67;
-        progressCard.classList.remove("unlocked");
-        progressFill.classList.remove("complete");
-      } else if (perfumesCount === 3) {
-        progressMsg = "مبروك! اكتمل العدد وأصبح التوصيل مجانياً داخل الغيضة 🎉";
-        progressPct = 100;
-        freeGhaydahUnlocked = true;
-        progressCard.classList.add("unlocked");
+      if (perfumeCount >= 2) {
+        progressText.innerText = "مبروك! حصلت على توصيل مجاني داخل الغيضة 🎉";
+        progressFill.style.width = "100%";
         progressFill.classList.add("complete");
+        progressCard.classList.add("unlocked");
+      } else if (perfumeCount === 1) {
+        progressText.innerText = "أضف عطراً واحداً إضافياً للحصول على توصيل مجاني داخل الغيضة";
+        progressFill.style.width = "50%";
+        progressFill.classList.remove("complete");
+        progressCard.classList.remove("unlocked");
       } else {
-        progressMsg = "";
-        progressPct = 100;
-        freeGhaydahUnlocked = true;
-        progressCard.classList.add("unlocked");
-        progressFill.classList.add("complete");
-      }
-      progressText.innerText = progressMsg;
-      progressFill.style.width = `${progressPct}%`;
-
-      if (triggerTopToast) {
-        showTopDeliveryToast(progressMsg, freeGhaydahUnlocked);
+        progressText.innerText = "اطلب عطرين أو أكثر للحصول على توصيل مجاني داخل الغيضة";
+        progressFill.style.width = "0%";
+        progressFill.classList.remove("complete");
+        progressCard.classList.remove("unlocked");
       }
 
       if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:#5C6672; margin-top:30px;">السلة فارغة حالياً</p>`;
-        subtotalEl.innerText = formatPrice(0);
-        deliveryFeeEl.innerText = formatPrice(0);
-        deliveryTipEl.style.display = "none";
-        totalEl.innerText = formatPrice(0);
-        return;
-      }
-
-      container.innerHTML = "";
-      let subtotalSAR = 0;
-
-      cart.forEach(item => {
-        subtotalSAR += item.priceSAR * item.qty;
-        container.innerHTML += `
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">سلتك فارغة حالياً.</p>`;
+      } else {
+        container.innerHTML = cart.map(item => `
           <div class="cart-item">
             <div class="cart-item-details">
               <h4>${item.name}</h4>
-              <span>${formatPrice(item.priceSAR * item.qty)}</span>
+              <span>${formatPrice(item.priceSAR)}</span>
             </div>
             <div class="qty-controls">
               <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <strong>${item.qty}</strong>
+              <span>${item.qty}</span>
               <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
             </div>
           </div>
-        `;
-      });
-
-      let deliverySAR = DELIVERY_FEES_SAR[selectedCity] ?? 0;
-      deliveryTipEl.style.display = "none";
-      deliveryTipEl.innerText = "";
-
-      if (selectedCity === "الغيضة") {
-        if (perfumesCount >= 2) {
-          deliverySAR = 0;
-          deliveryFeeEl.innerHTML = `<span class="free-delivery-badge">توصيل مجاني</span>`;
-        } else {
-          deliveryFeeEl.innerText = formatPrice(deliverySAR);
-          if (perfumesCount === 1) {
-            deliveryTipEl.style.display = "block";
-            deliveryTipEl.innerText = "أضف عطراً آخر لتوفير رسوم التوصيل";
-          }
-        }
-      } else {
-        deliveryFeeEl.innerText = formatPrice(deliverySAR);
+        `).join("");
       }
 
-      subtotalEl.innerText = formatPrice(subtotalSAR);
-      totalEl.innerText = formatPrice(subtotalSAR + deliverySAR);
+      const subtotalSAR = cart.reduce((sum, item) => sum + item.priceSAR * item.qty, 0);
+      const deliverySAR = calculateDeliveryFeeSAR(city);
+      const totalSAR = subtotalSAR + deliverySAR;
+
+      document.getElementById("cartSubtotal").innerText = formatPrice(subtotalSAR);
+
+      const deliveryEl = document.getElementById("deliveryFeeText");
+      if (cart.length === 0) {
+        deliveryEl.innerText = formatPrice(0);
+        deliveryEl.className = "";
+      } else if (city === "الغيضة" && deliverySAR === 0) {
+        deliveryEl.innerText = "مجاني";
+        deliveryEl.className = "free-delivery-badge";
+      } else {
+        deliveryEl.innerText = formatPrice(deliverySAR);
+        deliveryEl.className = "";
+      }
+
+      const tipEl = document.getElementById("deliveryTip");
+      if (city === "الغيضة" && cart.length > 0 && perfumeCount < 2) {
+        tipEl.style.display = "block";
+        tipEl.innerText = `أضف ${2 - perfumeCount} عطر لإلغاء رسوم التوصيل داخل الغيضة.`;
+      } else {
+        tipEl.style.display = "none";
+      }
+
+      document.getElementById("cartTotal").innerText = formatPrice(totalSAR);
     }
 
     function toggleCart() {
       document.getElementById("cartOverlay").classList.toggle("open");
+      renderCart();
     }
 
     function closeCartOutside(e) {
@@ -1543,48 +1464,46 @@
       const toast = document.getElementById("toast");
       toast.innerText = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
+      clearTimeout(topToastTimer);
+      topToastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     function sendToWhatsApp() {
       if (cart.length === 0) {
-        showToast("أضف منتجاً واحداً على الأقل أولاً");
+        showToast("السلة فارغة!");
         return;
       }
 
-      const selectedCity = document.getElementById("citySelect").value;
-      const perfumesCount = getPerfumesCount();
-      let subtotalSAR = 0;
-      let message = `السلام عليكم متجر كَانوكس (KANOX) 🌟\nأرغب بطلب المنتجات التالية:\n\n`;
+      const city = document.getElementById("citySelect").value;
+      const subtotalSAR = cart.reduce((sum, item) => sum + item.priceSAR * item.qty, 0);
+      const deliverySAR = calculateDeliveryFeeSAR(city);
+      const totalSAR = subtotalSAR + deliverySAR;
 
-      cart.forEach((item, index) => {
-        const sub = item.priceSAR * item.qty;
-        subtotalSAR += sub;
-        message += `${index + 1}. *${item.name}*\n   الكمية: ${item.qty} | السعر: ${formatPrice(sub)}\n`;
+      let lines = [
+        "مرحباً متجر كَانوكس (KANOX)، أود إتمام الطلب التالي:",
+        ""
+      ];
+
+      cart.forEach(item => {
+        lines.push(`• ${item.name} × ${item.qty} = ${formatPrice(item.priceSAR * item.qty)}`);
       });
 
-      let deliverySAR = DELIVERY_FEES_SAR[selectedCity] ?? 0;
-      let deliveryLabel = formatPrice(deliverySAR);
-      if (selectedCity === "الغيضة" && perfumesCount >= 2) {
-        deliverySAR = 0;
-        deliveryLabel = "توصيل مجاني";
-      }
+      lines.push("");
+      lines.push(`المدينة / الوجهة: ${city}`);
+      lines.push(`مجموع المنتجات: ${formatPrice(subtotalSAR)}`);
+      lines.push(`رسوم التوصيل / الشحن: ${deliverySAR === 0 && city === "الغيضة" ? "مجاني" : formatPrice(deliverySAR)}`);
+      lines.push(`الإجمالي التقديري: ${formatPrice(totalSAR)}`);
 
-      message += `\n*المدينة:* ${selectedCity}`;
-      message += `\n*مجموع المنتجات:* ${formatPrice(subtotalSAR)}`;
-      message += `\n*التوصيل/الشحن:* ${deliveryLabel}`;
-      message += `\n*الإجمالي:* ${formatPrice(subtotalSAR + deliverySAR)}`;
-      message += `\n\nبانتظار تأكيد التوفر وتفاصيل التوصيل.`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
     }
 
-    // تشغيل المتجر عند الفتح
-    updateCartCount();
+    // تشغيل أولي
+    updateTabIndicator();
     renderProducts();
-    renderCart(false);
-    setTimeout(updateTabIndicator, 60);
+    renderCart();
   </script>
 </body>
 </html>
+
+```
