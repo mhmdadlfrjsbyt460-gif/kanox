@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -858,6 +858,51 @@
         white-space: nowrap !important;
       }
     }
+    @media (max-width: 768px) {
+      header {
+        flex-wrap: wrap;
+        padding: 10px 4%;
+        gap: 8px;
+      }
+
+      .brand {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-title .ar {
+        font-size: 1.15rem;
+      }
+
+      .brand-title .en {
+        font-size: 0.65rem;
+        letter-spacing: 1.5px;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+
+      .currency-btn {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      .cart-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body>
@@ -881,7 +926,7 @@
       <button class="currency-btn" id="currencyToggle" onclick="toggleCurrency()">
         العملة: ر.س (SAR)
       </button>
-      <button onclick="location.reload(true)" style="background: #0f172a; color: #f8f5f0; border: 1px solid #f8f5f0; border-radius: 20px; padding: 6px 14px; font-family: inherit; font-size: 13px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;">
+     <button class="currency-btn" onclick="location.reload(true)">
         تحديث ↻
       </button>
       <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
@@ -1505,5 +1550,3 @@
   </script>
 </body>
 </html>
-
-```
