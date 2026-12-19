@@ -1030,7 +1030,8 @@
 
   <script>
     const WHATSAPP_NUMBER = "967773256019";
-    const SAR_TO_YER_RATE = 140;
+    // 100 ر.س = 40,000 ر.ي  =>  1 ر.س = 400 ر.ي
+const SAR_TO_YER_RATE = 400;
     let currentCurrency = "SAR";
 
     const DELIVERY_FEES_SAR = {
@@ -1190,11 +1191,14 @@
     }
 
     function formatPrice(priceSAR) {
+      const numericPrice = Number(priceSAR) || 0;
+
       if (currentCurrency === "SAR") {
-        return `${priceSAR} ر.س`;
+        return `${numericPrice} ر.س`;
       }
-      const yer = Math.round(priceSAR * SAR_TO_YER_RATE);
-      return `${yer.toLocaleString()} ر.ي`;
+
+      const yer = Math.round((numericPrice * 40000) / 100);
+      return `${yer.toLocaleString("en-US")} ر.ي`;
     }
 
     function toggleCurrency() {
