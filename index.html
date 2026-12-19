@@ -1227,19 +1227,10 @@
       if (note) note.style.display = (ex === "معرض مزيونة") ? "block" : "none";
     }
 
-      let currentGender = "all";
-
-      function setGender(gender) {
-        currentGender = gender;
-        document.querySelectorAll("#gender-tabs button").forEach((btn, idx) => {
-          const vals = ["all", "male", "female"];
-          const active = vals[idx] === gender;
-          btn.style.background = active ? "#0f172a" : "#f8f5f0";
-          btn.style.color = active ? "#f8f5f0" : "#0f172a";
-        });
-        renderProducts();
-      }
-    function renderProducts() {
+      if (currentCategory !== "perfumes" || filtered.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
+          return;
+        }
         const grid = document.getElementById("productsGrid");
         const query = document.getElementById("searchInput").value.trim().toLowerCase();
         grid.innerHTML = "";
