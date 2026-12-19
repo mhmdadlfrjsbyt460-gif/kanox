@@ -1048,8 +1048,8 @@
         brand: "للجنسين | unisex",
         name: "ظل",
         desc: "مزيج رجالي و نسائي جريء من التوابل الدافئة، الخزامى، وخشب الصندل الفاخر.",
-        priceSAR: 85,
-        oldPriceSAR: 110,
+        priceSAR: 10.000,
+        oldPriceSAR: 15.000,
         image: "dil.jpg"
       },
       {
@@ -1060,8 +1060,8 @@
         brand: "نسائي | female",
         name: "De Oro",
         desc: "مستوحى من Bloom Ambrosia d'Oro من Gucci؛ عطر زهري مخملي يفتتح بياسمين ومسك الروم، يتوسطه ورد دمشقي وسوسن، ويستقر على قاعدة دافئة عميقة وثابتة. — 50 مل",
-        priceSAR: 75,
-        oldPriceSAR: 95,
+        priceSAR: 35.000,
+        oldPriceSAR: 41.000,
         image: "De Oro.jpg"
       },
       {
@@ -1523,19 +1523,20 @@
       const totalSAR = subtotalSAR + deliverySAR;
 
       let lines = [
-        "مرحباً متجر كَانوكس (KANOX)، أود إتمام الطلب التالي:",
+        "السلام عليكم ورحمة الله وبركاته",
+        "تفاصيل الطلب:",
         ""
       ];
 
       cart.forEach(item => {
-        lines.push(`• ${item.name} × ${item.qty} = ${formatPrice(item.priceSAR * item.qty)}`);
+        lines.push(`- ${item.name} | الكمية: ${item.qty} | الإجمالي: ${formatPrice(item.priceSAR * item.qty)}`);
       });
 
       lines.push("");
-      lines.push(`المدينة / الوجهة: ${city}`);
+      lines.push(`الوجهة: ${city}`);
       lines.push(`مجموع المنتجات: ${formatPrice(subtotalSAR)}`);
       lines.push(`رسوم التوصيل / الشحن: ${deliverySAR === 0 && city === "الغيضة" ? "مجاني" : formatPrice(deliverySAR)}`);
-      lines.push(`الإجمالي التقديري: ${formatPrice(totalSAR)}`);
+      lines.push(`الإجمالي: ${formatPrice(totalSAR)}`);
 
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank");
