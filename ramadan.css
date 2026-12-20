@@ -1,3 +1,4 @@
+/* ثيم رمضان لمتجر كَانوكس — يعمل فقط عند إضافة class="ramadan-theme" على body */
 body.ramadan-theme {
   --ramadan-gold: #C8A45D;
   --ramadan-glow: rgba(200, 164, 93, 0.28);
@@ -22,6 +23,12 @@ body.ramadan-theme .product-card-flip::before {
   );
 }
 
+body.ramadan-theme .product-card-flip:hover,
+body.ramadan-theme .product-card-flip:focus-within,
+body.ramadan-theme .product-card-flip.is-flipped {
+  filter: drop-shadow(0 14px 28px rgba(11, 25, 44, 0.24));
+}
+
 body.ramadan-theme .cat-tab.active,
 body.ramadan-theme .ex-tab.active {
   box-shadow: 0 0 0 1.5px rgba(200, 164, 93, 0.55);
@@ -29,4 +36,11 @@ body.ramadan-theme .ex-tab.active {
 
 body.ramadan-theme footer {
   border-top: 2px solid rgba(200, 164, 93, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ramadan-theme * {
+    transition: none !important;
+    animation: none !important;
+  }
 }
