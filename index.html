@@ -420,6 +420,32 @@
       perspective: 1200px;
       position: relative;
       min-height: 495px;
+      transition: transform 0.28s var(--tab-ease), filter 0.28s var(--tab-ease);
+    }
+
+    .product-card-flip::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, rgba(11, 25, 44, 0.28), rgba(11, 25, 44, 0) 72%);
+      opacity: 0;
+      z-index: -1;
+      pointer-events: none;
+      transition: opacity 0.28s var(--tab-ease);
+    }
+
+    .product-card-flip:hover,
+    .product-card-flip:focus-within,
+    .product-card-flip.is-flipped {
+      transform: translateY(-6px);
+      filter: drop-shadow(0 14px 28px rgba(11, 25, 44, 0.26));
+    }
+
+    .product-card-flip:hover::before,
+    .product-card-flip:focus-within::before,
+    .product-card-flip.is-flipped::before {
+      opacity: 1;
     }
 
     .product-card-inner {
@@ -453,7 +479,6 @@
     }
 
     .product-card-flip:not(.is-flipped) .product-card:hover {
-      transform: translateY(-4px);
       box-shadow: 0 12px 28px rgba(11, 25, 44, 0.08);
     }
 
@@ -1052,7 +1077,9 @@
       .progress-bar-fill,
       .top-delivery-toast,
       .ghaydah-progress-card.unlocked,
-      .product-card-inner {
+      .product-card-inner,
+      .product-card-flip,
+      .product-card-flip::before {
         transition: none !important;
         animation: none !important;
       }
@@ -1453,7 +1480,6 @@
 
       const hasFemale = source.includes("female") || source.includes("نسائي");
       const hasMale =
-        source.includes("male") ||
         source.includes("رجالي") ||
         /(^|[^a-z])male([^a-z]|$)/.test(source);
 
@@ -1462,25 +1488,12 @@
       return "unknown";
     }
 
-    function detectGender(product) {
-      const source = `${product.gender || ""} ${product.brand || ""}`.toLowerCase();
-
-      if (
-        source.includes("unisex") ||
-        source.includes("للجنسين") ||
-        source.includes("مشترك")
-      ) {
-        return "unisex";
-      }
-
-      const hasFemale = source.includes("female") || source.includes("نسائي");
-      const hasMale =
-        source.includes("رجالي") ||
-        /(^|[^a-z])male([^a-z]|$)/.test(source);
-
-      if (hasFemale && !hasMale) return "female";
-      if (hasMale && !hasFemale) return "male";
-      return "unknown";
+    function getGenderDisplayLabel(product) {
+      const genderType = detectGender(product);
+      if (genderType === "female") return "نسائي";
+      if (genderType === "male") return "رجالي";
+      if (genderType === "unisex") return "للجنسين";
+      return product.brand || "";
     }
 
     function formatPrice(priceSAR) {
