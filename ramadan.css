@@ -1,18 +1,65 @@
-/* ثيم رمضان لمتجر كَانوكس — يعمل فقط عند إضافة class="ramadan-theme" على body */
+/* ثيم رمضان لمتجر كَانوكس */
 body.ramadan-theme {
   --ramadan-gold: #C8A45D;
-  --ramadan-glow: rgba(200, 164, 93, 0.28);
+  --ramadan-glow: rgba(200, 164, 93, 0.25);
 }
 
-body.ramadan-theme .top-bar {
-  border-bottom: 1px solid rgba(200, 164, 93, 0.45);
-}
-
+/* إزالة أي هلال نصي قديم يظهر كمربع في الجوال */
 body.ramadan-theme .hero h1::after {
-  content: " ☽";
-  color: var(--ramadan-gold);
-  font-size: 0.85em;
-  vertical-align: middle;
+  content: none !important;
+}
+
+/* تبديل صورة الواجهة مع الحفاظ على كامل الصورة وألوانها */
+.hero-logo-ramadan {
+  display: none;
+}
+
+.ramadan-hero-copy {
+  display: none;
+}
+
+body.ramadan-theme .hero-logo-default,
+body.ramadan-theme .hero-fallback-badge {
+  display: none !important;
+}
+
+body.ramadan-theme .hero-logo-ramadan {
+  display: block;
+  width: min(320px, 88vw);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0 auto 12px;
+}
+
+body.ramadan-theme .ramadan-hero-copy {
+  display: block;
+  margin: 4px auto 14px;
+  max-width: 560px;
+}
+
+body.ramadan-theme .ramadan-greeting {
+  font-family: 'Amiri', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #8E6D2B;
+  line-height: 1.25;
+}
+
+body.ramadan-theme .ramadan-tagline {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 2px;
+}
+
+/* لمسات ذهبية هادئة لبقية الصفحة */
+body.ramadan-theme .top-bar {
+  border-bottom: 2px solid rgba(200, 164, 93, 0.65);
 }
 
 body.ramadan-theme .product-card-flip::before {
@@ -23,19 +70,13 @@ body.ramadan-theme .product-card-flip::before {
   );
 }
 
-body.ramadan-theme .product-card-flip:hover,
-body.ramadan-theme .product-card-flip:focus-within,
-body.ramadan-theme .product-card-flip.is-flipped {
-  filter: drop-shadow(0 14px 28px rgba(11, 25, 44, 0.24));
-}
-
 body.ramadan-theme .cat-tab.active,
 body.ramadan-theme .ex-tab.active {
-  box-shadow: 0 0 0 1.5px rgba(200, 164, 93, 0.55);
+  box-shadow: 0 0 0 1.5px rgba(200, 164, 93, 0.65);
 }
 
 body.ramadan-theme footer {
-  border-top: 2px solid rgba(200, 164, 93, 0.5);
+  border-top: 2px solid rgba(200, 164, 93, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
