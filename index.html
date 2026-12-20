@@ -10,7 +10,6 @@
   <link rel="apple-touch-icon" href="apphead.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="ramadan.css" />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="ramadan.css" />
   <style>
@@ -85,7 +84,7 @@
     }
 
     header {
-      background-color: rgba(245, 242, 235, 0.95);
+      background-color: rgba(245, 242, 235, 0.96);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
@@ -290,16 +289,6 @@
       display: none;
     }
 
-    @media (max-width: 768px) {
-      .products,
-      .products-grid,
-      .grid,
-      [class*="product"] {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
-      }
-    }
-
     .cat-tab {
       position: relative;
       flex: 0 0 auto;
@@ -417,7 +406,6 @@
       transform: translateY(0);
     }
 
-    /* 3D Flip Card System */
     .product-card-flip {
       perspective: 1200px;
       position: relative;
@@ -543,12 +531,6 @@
       min-height: 34px;
     }
 
-    .back-title {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
     .back-selected-tag {
       font-size: 0.74rem;
       font-weight: 700;
@@ -596,10 +578,10 @@
     .bottle-slide img {
       width: 100%;
       height: 155px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 8px;
       display: block;
-      background: var(--cream-dark);
+      background: #FFFFFF;
     }
 
     .bottle-meta {
@@ -693,9 +675,11 @@
 
     .product-img {
       width: 100%;
-      height: 220px;
-      object-fit: cover;
-      background-color: var(--cream-dark);
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: contain;
+      padding: 6px;
+      background-color: #FFFFFF;
       display: block;
     }
 
@@ -1088,37 +1072,16 @@
     }
 
     @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 19px !important;
-        white-space: nowrap !important;
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 4%;
+        gap: 8px;
       }
-
-      .product-card-flip {
-        min-height: 465px;
-      }
-
-      .product-img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
-  object-fit: cover;
-  object-position: center;
-  background-color: #FFFFFF;
-  display: block;
-}
-
-@media (max-width: 768px) {
-  .product-img {
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    padding: 4px;
-    background-color: #FFFFFF;
-  }
-}
 
       .brand {
-        flex: 1 1 auto;
-        min-width: 0;
+        width: 100%;
+        justify-content: flex-start;
       }
 
       .brand img {
@@ -1137,26 +1100,58 @@
 
       .header-actions {
         width: 100%;
+        display: flex;
+        align-items: center;
         justify-content: space-between;
         gap: 6px;
         flex-wrap: nowrap;
       }
 
       .currency-btn {
+        flex: 1 1 auto;
         padding: 6px 8px;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         white-space: nowrap;
+        min-height: 38px;
       }
 
       .cart-btn {
-        padding: 6px 10px;
+        padding: 6px 12px;
         font-size: 0.8rem;
         white-space: nowrap;
+        min-height: 38px;
+        flex-shrink: 0;
+      }
+
+      .hero h1 {
+        font-size: 19px !important;
+        white-space: nowrap !important;
+      }
+
+      .products,
+      .products-grid,
+      .grid,
+      [class*="product"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .product-card-flip {
+        min-height: 450px;
+      }
+
+      .product-img {
+        aspect-ratio: 4 / 3;
+        padding: 4px;
+      }
+
+      .bottle-slide img {
+        height: 125px;
       }
     }
   </style>
 </head>
-<body>
+<body class="ramadan-theme">
 
   <div class="top-bar">
     عطور مستوحاة من ارقى البراندات العالمية . توصيل داخل المهرة وشحن لدول الخليج (الدفع المسبق لطلبات الخليج)
@@ -1279,7 +1274,7 @@
         </div>
 
         <div class="shipping-note">
-          - التوصيل متاح داخل محافظة المهرة (مجاني في الغيضة عند طلب عطرين أو أكثر).<br>
+          - التوصيل متاح داخل محافظة المهرة (مجاني في الغيضة عند طلب 3 عطور أو أكثر).<br>
           - الشحن متاح لدول الخليج (يُشترط الدفع المسبق).
         </div>
 
@@ -1302,8 +1297,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "967773256019";
-    // 100 ر.س = 40,000 ر.ي  =>  1 ر.س = 400 ر.ي
-    const SAR_TO_YER_RATE = 400;
+    const FREE_DELIVERY_PERFUMES = 3;
     let currentCurrency = "SAR";
 
     const DELIVERY_FEES_SAR = {
@@ -1312,14 +1306,12 @@
       "دول الخليج (دفع مسبق)": 45
     };
 
-    // أسعار ثابتة للأحجام بالريال السعودي (2,000 / 3,000 / 4,000 ر.ي)
     const SIZE_PRICES_SAR = {
       30: 5,
       50: 7.5,
       100: 10
     };
 
-    // علب معرض مزيونة المرقّمة والأحجام المتوفرة لكل علبة
     const MAZYOUNA_BOTTLES = [
       { id: "B1", label: "علبة #1", image: "bottle-1.jpg", sizes: [30, 50, 100] },
       { id: "B2", label: "علبة #2", image: "bottle-2.jpg", sizes: [100] },
@@ -1349,8 +1341,8 @@
         brand: "نسائي | female",
         name: "De Oro",
         desc: "مستوحى من Bloom Ambrosia d'Oro من Gucci؛ عطر زهري مخملي يفتتح بياسمين ومسك الروم، يتوسطه ورد دمشقي وسوسن، ويستقر على قاعدة دافئة عميقة وثابتة. — 50 مل",
-        priceSAR: 35.000,
-        oldPriceSAR: 41.000,
+        priceSAR: 35,
+        oldPriceSAR: 41,
         image: "De Oro.jpg"
       },
       {
@@ -1360,9 +1352,9 @@
         isPerfume: true,
         brand: "نسائي | female",
         name: "BARI ROSE",
-        desc: ".مستوحى من Bare Rose من Victoria's Secret؛ طابع زهري خشبي منعش برومانسية ناعمة وعصرية يفتتح بنفحات فوارة من قشور الكمثرى ويتوسط بقلب فواح من الورد الجوري الناعم ويستقر على قاعدة عميقة من خشب الأرز والمسك لحضور ساحر وثبات لا يُنسى - 50 مل",
-        priceSAR: 35.000,
-        oldPriceSAR: 41.000,
+        desc: "مستوحى من Bare Rose من Victoria's Secret؛ طابع زهري خشبي منعش برومانسية ناعمة وعصرية يفتتح بنفحات فوارة من قشور الكمثرى ويتوسط بقلب فواح من الورد الجوري الناعم ويستقر على قاعدة عميقة من خشب الأرز والمسك لحضور ساحر وثبات لا يُنسى - 50 مل",
+        priceSAR: 35,
+        oldPriceSAR: 41,
         image: "BARI ROSE.jpg"
       },
       {
@@ -1457,7 +1449,6 @@
     let cart = [];
     let topToastTimer = null;
 
-    // حالة اختيار العلبة والسعة لكل منتج مزيونة
     const bottleSelectionByProduct = {};
 
     const flipIconSVG = `
@@ -1474,20 +1465,11 @@
 
     function detectGender(product) {
       const source = `${product.gender || ""} ${product.brand || ""}`.toLowerCase();
-
-      if (
-        source.includes("unisex") ||
-        source.includes("للجنسين") ||
-        source.includes("مشترك")
-      ) {
+      if (source.includes("unisex") || source.includes("للجنسين") || source.includes("مشترك")) {
         return "unisex";
       }
-
       const hasFemale = source.includes("female") || source.includes("نسائي");
-      const hasMale =
-        source.includes("رجالي") ||
-        /(^|[^a-z])male([^a-z]|$)/.test(source);
-
+      const hasMale = source.includes("رجالي") || /(^|[^a-z])male([^a-z]|$)/.test(source);
       if (hasFemale && !hasMale) return "female";
       if (hasMale && !hasFemale) return "male";
       return "unknown";
@@ -1503,11 +1485,9 @@
 
     function formatPrice(priceSAR) {
       const numericPrice = Number(priceSAR) || 0;
-
       if (currentCurrency === "SAR") {
         return `${numericPrice} ر.س`;
       }
-
       const yer = Math.round((numericPrice * 40000) / 100);
       return `${yer.toLocaleString("en-US")} ر.ي`;
     }
@@ -1534,7 +1514,6 @@
 
     function selectCategory(category) {
       currentCategory = category;
-
       document.querySelectorAll(".cat-tab").forEach(btn => {
         const isActive = btn.dataset.cat === category;
         btn.classList.toggle("active", isActive);
@@ -1542,19 +1521,13 @@
       });
 
       const exhibitionsBar = document.getElementById("exhibitionsBar");
-      if (exhibitionsBar) {
-        exhibitionsBar.classList.toggle("show", category === "perfumes");
-      }
+      if (exhibitionsBar) exhibitionsBar.classList.toggle("show", category === "perfumes");
 
       const genderTabs = document.getElementById("gender-tabs");
-      if (genderTabs) {
-        genderTabs.style.display = category === "perfumes" ? "flex" : "none";
-      }
+      if (genderTabs) genderTabs.style.display = category === "perfumes" ? "flex" : "none";
 
       const mazyonaNote = document.getElementById("mazyona-note");
-      if (mazyonaNote && category !== "perfumes") {
-        mazyonaNote.style.display = "none";
-      }
+      if (mazyonaNote && category !== "perfumes") mazyonaNote.style.display = "none";
 
       updateTabIndicator();
       renderProducts();
@@ -1570,7 +1543,6 @@
       if (mazyonaNote) {
         mazyonaNote.style.display = exhibition === "معرض مزيونة" ? "block" : "none";
       }
-
       renderProducts();
     }
 
@@ -1596,9 +1568,7 @@
       if (!bottle) return;
 
       const prev = bottleSelectionByProduct[productId];
-      const validSize = prev && bottle.sizes.includes(prev.size)
-        ? prev.size
-        : bottle.sizes[0];
+      const validSize = prev && bottle.sizes.includes(prev.size) ? prev.size : bottle.sizes[0];
 
       bottleSelectionByProduct[productId] = {
         bottleId: bottle.id,
@@ -1606,7 +1576,6 @@
         size: validSize,
         extraSAR: SIZE_PRICES_SAR[validSize] || 0
       };
-
       syncBackFaceUI(productId);
     }
 
@@ -1624,15 +1593,12 @@
         size,
         extraSAR: SIZE_PRICES_SAR[size] || 0
       };
-
       syncBackFaceUI(productId);
     }
 
     function syncBackFaceUI(productId) {
       const sel = bottleSelectionByProduct[productId];
-      const activeBottle = sel
-        ? MAZYOUNA_BOTTLES.find(b => b.id === sel.bottleId)
-        : null;
+      const activeBottle = sel ? MAZYOUNA_BOTTLES.find(b => b.id === sel.bottleId) : null;
 
       document.querySelectorAll(`.bottle-slide[data-product-id="${productId}"]`).forEach(slide => {
         slide.classList.toggle("selected", Boolean(activeBottle && slide.dataset.bottleId === activeBottle.id));
@@ -1648,9 +1614,7 @@
 
       const tagEl = document.getElementById(`selected-tag-${productId}`);
       if (tagEl) {
-        tagEl.innerText = sel
-          ? `${sel.bottleLabel} | ${sel.size} مل`
-          : "اختياري";
+        tagEl.innerText = sel ? `${sel.bottleLabel} | ${sel.size} مل` : "اختياري";
       }
     }
 
@@ -1666,11 +1630,7 @@
 
       const filtered = products.filter(p => {
         if (p.category !== currentCategory) return false;
-
-        if (currentExhibition !== "all" && p.exhibition !== currentExhibition) {
-          return false;
-        }
-
+        if (currentExhibition !== "all" && p.exhibition !== currentExhibition) return false;
         if (currentGender !== "all") {
           const g = detectGender(p);
           if (g !== "unisex") {
@@ -1678,11 +1638,7 @@
             if (currentGender === "female" && g !== "female") return false;
           }
         }
-
-        return (
-          p.name.toLowerCase().includes(query) ||
-          p.desc.toLowerCase().includes(query)
-        );
+        return p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
       });
 
       if (filtered.length === 0) {
@@ -1692,7 +1648,7 @@
 
       filtered.forEach(product => {
         const isMazyouna = product.exhibition === "معرض مزيونة";
-        const discountHtml = (!isMazyouna && product.null) ? `<div class="discount-badge">خصم</div>` : "";
+        const discountHtml = product.null ? `<div class="discount-badge">خصم</div>` : "";
         const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
         const refillBadge = isMazyouna
           ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
@@ -1772,10 +1728,7 @@
         `;
 
         grid.appendChild(wrapper);
-
-        if (isMazyouna) {
-          syncBackFaceUI(product.id);
-        }
+        if (isMazyouna) syncBackFaceUI(product.id);
       });
     }
 
@@ -1796,13 +1749,7 @@
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({
-          ...product,
-          cartKey,
-          bottle: chosenBottle,
-          unitPriceSAR,
-          qty: 1
-        });
+        cart.push({ ...product, cartKey, bottle: chosenBottle, unitPriceSAR, qty: 1 });
       }
 
       if (fromBackFace) {
@@ -1862,9 +1809,7 @@
       const item = cart.find(i => i.cartKey === cartKey);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.cartKey !== cartKey);
-      }
+      if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
       updateCartCount();
       renderCart();
     }
@@ -1876,7 +1821,7 @@
     function calculateDeliveryFeeSAR(city) {
       if (cart.length === 0) return 0;
       if (city === "الغيضة") {
-        return getPerfumeCount() >= 2 ? 0 : DELIVERY_FEES_SAR["الغيضة"];
+        return getPerfumeCount() >= FREE_DELIVERY_PERFUMES ? 0 : DELIVERY_FEES_SAR["الغيضة"];
       }
       if (city === "دول الخليج (دفع مسبق)") {
         return DELIVERY_FEES_SAR["دول الخليج (دفع مسبق)"];
@@ -1893,18 +1838,20 @@
       const progressText = document.getElementById("ghaydahProgressText");
       const progressFill = document.getElementById("ghaydahProgressFill");
 
-      if (perfumeCount >= 2) {
+      const pct = Math.min(100, Math.round((perfumeCount / FREE_DELIVERY_PERFUMES) * 100));
+      if (perfumeCount >= FREE_DELIVERY_PERFUMES) {
         progressText.innerText = "مبروك! حصلت على توصيل مجاني داخل الغيضة";
         progressFill.style.width = "100%";
         progressFill.classList.add("complete");
         progressCard.classList.add("unlocked");
-      } else if (perfumeCount === 1) {
-        progressText.innerText = "أضف عطراً واحداً إضافياً للحصول على توصيل مجاني داخل الغيضة";
-        progressFill.style.width = "50%";
+      } else if (perfumeCount > 0) {
+        const rem = FREE_DELIVERY_PERFUMES - perfumeCount;
+        progressText.innerText = `أضف ${rem} ${rem === 1 ? "عطر" : "عطور"} للحصول على توصيل مجاني داخل الغيضة`;
+        progressFill.style.width = `${pct}%`;
         progressFill.classList.remove("complete");
         progressCard.classList.remove("unlocked");
       } else {
-        progressText.innerText = "اطلب عطرين أو أكثر للحصول على توصيل مجاني داخل الغيضة";
+        progressText.innerText = "اطلب 3 عطور أو أكثر للحصول على توصيل مجاني داخل الغيضة";
         progressFill.style.width = "0%";
         progressFill.classList.remove("complete");
         progressCard.classList.remove("unlocked");
@@ -1915,9 +1862,7 @@
       } else {
         container.innerHTML = cart.map(item => {
           const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
-          const bottleMeta = item.bottle
-            ? `<p>${item.bottle.bottleLabel} — ${item.bottle.size} مل</p>`
-            : "";
+          const bottleMeta = item.bottle ? `<p>${item.bottle.bottleLabel} — ${item.bottle.size} مل</p>` : "";
           return `
             <div class="cart-item">
               <div class="cart-item-details">
@@ -1954,9 +1899,9 @@
       }
 
       const tipEl = document.getElementById("deliveryTip");
-      if (city === "الغيضة" && cart.length > 0 && perfumeCount < 2) {
+      if (city === "الغيضة" && cart.length > 0 && perfumeCount < FREE_DELIVERY_PERFUMES) {
         tipEl.style.display = "block";
-        tipEl.innerText = `أضف ${2 - perfumeCount} عطر لإلغاء رسوم التوصيل داخل الغيضة.`;
+        tipEl.innerText = `أضف ${FREE_DELIVERY_PERFUMES - perfumeCount} عطر لإلغاء رسوم التوصيل داخل الغيضة.`;
       } else {
         tipEl.style.display = "none";
       }
@@ -1970,9 +1915,7 @@
     }
 
     function closeCartOutside(e) {
-      if (e.target.id === "cartOverlay") {
-        toggleCart();
-      }
+      if (e.target.id === "cartOverlay") toggleCart();
     }
 
     function showToast(msg) {
@@ -1994,17 +1937,10 @@
       const deliverySAR = calculateDeliveryFeeSAR(city);
       const totalSAR = subtotalSAR + deliverySAR;
 
-      let lines = [
-        "السلام عليكم ورحمة الله وبركاته",
-        "تفاصيل الطلب:",
-        ""
-      ];
-
+      const lines = ["السلام عليكم ورحمة الله وبركاته", "تفاصيل الطلب:", ""];
       cart.forEach(item => {
         const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
-        const bottlePart = item.bottle
-          ? ` | العلبة: ${item.bottle.bottleLabel} (${item.bottle.size} مل)`
-          : "";
+        const bottlePart = item.bottle ? ` | العلبة: ${item.bottle.bottleLabel} (${item.bottle.size} مل)` : "";
         lines.push(`- ${item.name}${bottlePart} | الكمية: ${item.qty} | الإجمالي: ${formatPrice(unitPrice * item.qty)}`);
       });
 
