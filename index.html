@@ -1462,12 +1462,25 @@
       return "unknown";
     }
 
-    function getGenderDisplayLabel(product) {
-      const genderType = detectGender(product);
-      if (genderType === "female") return "نسائي";
-      if (genderType === "male") return "رجالي";
-      if (genderType === "unisex") return "للجنسين";
-      return product.brand || "";
+    function detectGender(product) {
+      const source = `${product.gender || ""} ${product.brand || ""}`.toLowerCase();
+
+      if (
+        source.includes("unisex") ||
+        source.includes("للجنسين") ||
+        source.includes("مشترك")
+      ) {
+        return "unisex";
+      }
+
+      const hasFemale = source.includes("female") || source.includes("نسائي");
+      const hasMale =
+        source.includes("رجالي") ||
+        /(^|[^a-z])male([^a-z]|$)/.test(source);
+
+      if (hasFemale && !hasMale) return "female";
+      if (hasMale && !hasFemale) return "male";
+      return "unknown";
     }
 
     function formatPrice(priceSAR) {
