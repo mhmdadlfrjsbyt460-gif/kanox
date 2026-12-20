@@ -1183,11 +1183,19 @@
   </header>
 
   <section class="hero">
-    <img src="logo.jpg.jpg" alt="KANOX" class="hero-logo" id="heroLogoImg"
+    <img src="logo.jpg.jpg" alt="KANOX" class="hero-logo hero-logo-default" id="heroLogoImg"
       onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+    <img src="ramadan-characters.png" alt="رمضان يجمعنا — كَانوكس" class="hero-logo hero-logo-ramadan"
+      onerror="this.style.display='none';" />
     <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
 
-    <h1>رمضان كريم</h1>
+    <h1>كَانوكس — الفخامة في كل تفصيل</h1>
+
+    <div class="ramadan-hero-copy" aria-live="polite">
+      <div class="ramadan-greeting">رمضان كريم</div>
+      <div class="ramadan-tagline">أثرٌ يبقى في المجالس.. عطور وبخور تليق بليالي الشهر وهدايا من تحب.</div>
+    </div>
+
     <p>تشكيلة مختارة بعناية من أرقى العطور المستوحاة والبخور والساعات والتيشرتات بجودة عالية تليق بذوقك.</p>
 
     <div class="tabs-container">
@@ -1648,7 +1656,7 @@
 
       filtered.forEach(product => {
         const isMazyouna = product.exhibition === "معرض مزيونة";
-        const discountHtml = product.null ? `<div class="discount-badge">خصم</div>` : "";
+        const discountHtml = product.oldPriceSAR ? `<div class="discount-badge">خصم</div>` : "";
         const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
         const refillBadge = isMazyouna
           ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
