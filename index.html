@@ -415,6 +415,32 @@
       transform: translateY(0);
     }
 
+    /* 3D Flip Card System */
+    .product-card-flip {
+      perspective: 1200px;
+      position: relative;
+      min-height: 495px;
+    }
+
+    .product-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s var(--tab-ease);
+      transform-style: preserve-3d;
+    }
+
+    .product-card-flip.is-flipped .product-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
     .product-card {
       background: var(--card-bg);
       border: 1px solid var(--border-color);
@@ -426,9 +452,189 @@
       position: relative;
     }
 
-    .product-card:hover {
+    .product-card-flip:not(.is-flipped) .product-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 28px rgba(11, 25, 44, 0.08);
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.1);
+    }
+
+    .flip-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 242, 235, 0.45);
+      background: rgba(11, 25, 44, 0.88);
+      color: var(--cream);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .flip-btn:hover {
+      background: var(--navy-light);
+      transform: scale(1.06);
+    }
+
+    .back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 42px;
+      min-height: 34px;
+    }
+
+    .back-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .back-selected-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+      background: var(--cream);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .bottle-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 8px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bottle-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bottle-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 6px;
+      background: var(--cream);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      text-align: center;
+    }
+
+    .bottle-slide.selected {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(184, 151, 88, 0.35);
+    }
+
+    .bottle-slide img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: var(--cream-dark);
+    }
+
+    .bottle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .bottle-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .size-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .size-btn {
+      border: 1.5px solid var(--border-color);
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 7px 4px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+    }
+
+    .size-btn .ml-top {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .size-btn .price-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .size-btn.active {
+      background: var(--navy);
+      color: var(--cream);
+      border-color: var(--navy);
+    }
+
+    .size-btn.active .price-sub {
+      color: var(--cream-dark);
+    }
+
+    .size-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: #e5e2da;
+    }
+
+    .back-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      border-right: 3px solid var(--gold-accent);
+      padding: 6px 8px;
+      border-radius: 6px;
+      line-height: 1.45;
     }
 
     .discount-badge {
@@ -446,7 +652,7 @@
 
     .product-img {
       width: 100%;
-      height: 240px;
+      height: 220px;
       object-fit: cover;
       background-color: var(--cream-dark);
       display: block;
@@ -465,7 +671,7 @@
     }
 
     .product-info {
-      padding: 16px 18px 18px;
+      padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -480,16 +686,16 @@
     }
 
     .product-name {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--navy);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .product-desc {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       flex-grow: 1;
     }
 
@@ -497,32 +703,32 @@
       display: flex;
       align-items: baseline;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .current-price {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--navy);
     }
 
     .old-price {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #9AA2AC;
       text-decoration: line-through;
     }
 
     .add-btn {
       width: 100%;
-      min-height: 44px;
-      padding: 11px;
+      min-height: 42px;
+      padding: 10px;
       background-color: var(--navy);
       color: var(--cream);
       border: none;
       border-radius: 8px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -651,6 +857,13 @@
 
     .cart-item-details h4 {
       font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-details p {
+      font-size: 0.78rem;
+      color: var(--gold-accent);
+      font-weight: 700;
       margin-bottom: 2px;
     }
 
@@ -824,7 +1037,8 @@
       .tab-indicator,
       .progress-bar-fill,
       .top-delivery-toast,
-      .ghaydah-progress-card.unlocked {
+      .ghaydah-progress-card.unlocked,
+      .product-card-inner {
         transition: none !important;
         animation: none !important;
       }
@@ -834,6 +1048,18 @@
       .hero h1 {
         font-size: 19px !important;
         white-space: nowrap !important;
+      }
+
+      .product-card-flip {
+        min-height: 465px;
+      }
+
+      .product-img {
+        height: 175px;
+      }
+
+      .bottle-slide img {
+        height: 125px;
       }
     }
 
@@ -1031,7 +1257,7 @@
   <script>
     const WHATSAPP_NUMBER = "967773256019";
     // 100 ر.س = 40,000 ر.ي  =>  1 ر.س = 400 ر.ي
-const SAR_TO_YER_RATE = 400;
+    const SAR_TO_YER_RATE = 400;
     let currentCurrency = "SAR";
 
     const DELIVERY_FEES_SAR = {
@@ -1039,6 +1265,20 @@ const SAR_TO_YER_RATE = 400;
       "باقي مناطق المهرة": 20,
       "دول الخليج (دفع مسبق)": 45
     };
+
+    // أسعار ثابتة للأحجام بالريال السعودي (2,000 / 3,000 / 4,000 ر.ي)
+    const SIZE_PRICES_SAR = {
+      30: 5,
+      50: 7.5,
+      100: 10
+    };
+
+    // علب معرض مزيونة المرقّمة والأحجام المتوفرة لكل علبة
+    const MAZYOUNA_BOTTLES = [
+      { id: "B1", label: "علبة #1", image: "bottle-1.jpg", sizes: [30, 50, 100] },
+      { id: "B2", label: "علبة #2", image: "bottle-2.jpg", sizes: [100] },
+      { id: "B3", label: "علبة #3", image: "bottle-3.jpg", sizes: [50, 100] }
+    ];
 
     const products = [
       {
@@ -1157,6 +1397,18 @@ const SAR_TO_YER_RATE = 400;
     let cart = [];
     let topToastTimer = null;
 
+    // حالة اختيار العلبة والسعة لكل منتج مزيونة
+    const bottleSelectionByProduct = {};
+
+    const flipIconSVG = `
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 2l4 4-4 4"/>
+        <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+        <path d="M7 22l-4-4 4-4"/>
+        <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+      </svg>
+    `;
+
     const prefersReducedMotion = () =>
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1274,6 +1526,75 @@ const SAR_TO_YER_RATE = 400;
       renderProducts();
     }
 
+    function toggleFlipCard(productId) {
+      const wrapper = document.getElementById(`flip-card-${productId}`);
+      if (!wrapper) return;
+      wrapper.classList.toggle("is-flipped");
+    }
+
+    function selectBottleByImage(productId, bottleId) {
+      const bottle = MAZYOUNA_BOTTLES.find(b => b.id === bottleId);
+      if (!bottle) return;
+
+      const prev = bottleSelectionByProduct[productId];
+      const validSize = prev && bottle.sizes.includes(prev.size)
+        ? prev.size
+        : bottle.sizes[0];
+
+      bottleSelectionByProduct[productId] = {
+        bottleId: bottle.id,
+        bottleLabel: bottle.label,
+        size: validSize,
+        extraSAR: SIZE_PRICES_SAR[validSize] || 0
+      };
+
+      syncBackFaceUI(productId);
+    }
+
+    function selectBottleSize(productId, size) {
+      const prev = bottleSelectionByProduct[productId];
+      const activeBottle = prev
+        ? MAZYOUNA_BOTTLES.find(b => b.id === prev.bottleId)
+        : MAZYOUNA_BOTTLES[0];
+
+      if (!activeBottle || !activeBottle.sizes.includes(size)) return;
+
+      bottleSelectionByProduct[productId] = {
+        bottleId: activeBottle.id,
+        bottleLabel: activeBottle.label,
+        size,
+        extraSAR: SIZE_PRICES_SAR[size] || 0
+      };
+
+      syncBackFaceUI(productId);
+    }
+
+    function syncBackFaceUI(productId) {
+      const sel = bottleSelectionByProduct[productId];
+      const activeBottle = sel
+        ? MAZYOUNA_BOTTLES.find(b => b.id === sel.bottleId)
+        : null;
+
+      document.querySelectorAll(`.bottle-slide[data-product-id="${productId}"]`).forEach(slide => {
+        slide.classList.toggle("selected", Boolean(activeBottle && slide.dataset.bottleId === activeBottle.id));
+      });
+
+      [30, 50, 100].forEach(size => {
+        const btn = document.getElementById(`size-btn-${productId}-${size}`);
+        if (!btn) return;
+        const allowed = activeBottle ? activeBottle.sizes.includes(size) : true;
+        btn.disabled = !allowed;
+        btn.classList.toggle("active", Boolean(sel && sel.size === size && allowed));
+      });
+
+      const tagEl = document.getElementById(`selected-tag-${productId}`);
+      if (tagEl) {
+        tagEl.innerText = sel
+          ? `${sel.bottleLabel} | ${sel.size} مل`
+          : "اختياري";
+      }
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -1311,51 +1632,131 @@ const SAR_TO_YER_RATE = 400;
       }
 
       filtered.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "product-card";
-
+        const isMazyouna = product.exhibition === "معرض مزيونة";
         const discountHtml = product.oldPriceSAR ? `<div class="discount-badge">خصم</div>` : "";
         const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
-        const refillBadge = product.exhibition === "معرض مزيونة"
-          ? `<div style="font-size:0.78rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة ♻️</div>`
+        const refillBadge = isMazyouna
+          ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
           : "";
         const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
         const brandOrGenderText = getGenderDisplayLabel(product);
 
-        card.innerHTML = `
-          ${discountHtml}
-          <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
-          ${exhibitionHtml}
-          <div class="product-info">
-            <div class="product-brand">${brandOrGenderText}</div>
-            <div class="product-name">${product.name}</div>
-            <div class="product-desc">${product.desc}</div>
-            ${refillBadge}
-            <div class="price-row">
-              <span class="current-price">${formatPrice(product.priceSAR)}</span>
-              ${oldPriceHtml}
+        const flipButtonHtml = isMazyouna
+          ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>`
+          : "";
+
+        const backFaceHtml = isMazyouna ? `
+          <div class="card-face card-back">
+            <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>
+
+            <div class="back-header">
+              <span class="back-title">اختيار علبة التعبئة</span>
+              <span class="back-selected-tag" id="selected-tag-${product.id}">اختياري</span>
             </div>
-            <button class="add-btn" onclick="addToCart(${product.id}, this)">أضف إلى السلة</button>
+
+            <div class="bottle-carousel" aria-label="صور العلب المرقمة">
+              ${MAZYOUNA_BOTTLES.map(b => `
+                <div class="bottle-slide" data-product-id="${product.id}" data-bottle-id="${b.id}" onclick="selectBottleByImage(${product.id}, '${b.id}')">
+                  <img src="${b.image}" alt="${b.label}" onerror="this.src='apphead.jpg';" />
+                  <div class="bottle-meta">
+                    <span>${b.label}</span>
+                    <span>${b.sizes.join(" / ")} مل</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="bottle-hint">اسحب لليسار لاستعراض العلب واضغط على الصورة لتحديدها</div>
+
+            <div class="size-buttons">
+              ${[30, 50, 100].map(size => `
+                <button type="button" class="size-btn" id="size-btn-${product.id}-${size}" onclick="selectBottleSize(${product.id}, ${size})">
+                  <span class="ml-top">${size} مل</span>
+                  <span class="price-sub">${formatPrice(SIZE_PRICES_SAR[size])}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="back-note">
+              اختر العلبة الآن واحتفظ بها، وفي المرات القادمة اكتفِ بإعادة تعبئتها فقط.
+            </div>
+
+            <button type="button" class="add-btn" onclick="addToCart(${product.id}, this, true)">إضافة للسلة</button>
+          </div>
+        ` : "";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "product-card-flip";
+        wrapper.id = `flip-card-${product.id}`;
+
+        wrapper.innerHTML = `
+          <div class="product-card-inner">
+            <div class="card-face product-card">
+              ${discountHtml}
+              ${flipButtonHtml}
+              <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
+              ${exhibitionHtml}
+              <div class="product-info">
+                <div class="product-brand">${brandOrGenderText}</div>
+                <div class="product-name">${product.name}</div>
+                <div class="product-desc">${product.desc}</div>
+                ${refillBadge}
+                <div class="price-row">
+                  <span class="current-price">${formatPrice(product.priceSAR)}</span>
+                  ${oldPriceHtml}
+                </div>
+                <button class="add-btn" onclick="addToCart(${product.id}, this, false)">أضف إلى السلة</button>
+              </div>
+            </div>
+            ${backFaceHtml}
           </div>
         `;
-        grid.appendChild(card);
+
+        grid.appendChild(wrapper);
+
+        if (isMazyouna) {
+          syncBackFaceUI(product.id);
+        }
       });
     }
 
-    function addToCart(productId, btnEl) {
+    function addToCart(productId, btnEl, fromBackFace = false) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
 
-      const existing = cart.find(item => item.id === productId);
+      const isMazyouna = product.exhibition === "معرض مزيونة";
+      const chosenBottle = isMazyouna ? bottleSelectionByProduct[productId] || null : null;
+
+      const extraSAR = chosenBottle ? Number(chosenBottle.extraSAR || 0) : 0;
+      const unitPriceSAR = Number(product.priceSAR) + extraSAR;
+      const cartKey = chosenBottle
+        ? `${product.id}__${chosenBottle.bottleId}__${chosenBottle.size}`
+        : `${product.id}__default`;
+
+      const existing = cart.find(item => item.cartKey === cartKey);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, qty: 1 });
+        cart.push({
+          ...product,
+          cartKey,
+          bottle: chosenBottle,
+          unitPriceSAR,
+          qty: 1
+        });
+      }
+
+      if (fromBackFace) {
+        const wrapper = document.getElementById(`flip-card-${productId}`);
+        if (wrapper) wrapper.classList.remove("is-flipped");
       }
 
       updateCartCount();
       renderCart();
-      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+
+      const toastLabel = chosenBottle
+        ? `تمت إضافة "${product.name}" (${chosenBottle.bottleLabel} - ${chosenBottle.size} مل)`
+        : `تمت إضافة "${product.name}" إلى السلة`;
+      showToast(toastLabel);
 
       const cartBtn = document.getElementById("cartBtn");
       if (cartBtn && !prefersReducedMotion()) {
@@ -1365,8 +1766,8 @@ const SAR_TO_YER_RATE = 400;
       }
 
       if (btnEl && !prefersReducedMotion()) {
-        const card = btnEl.closest(".product-card");
-        const img = card ? card.querySelector(".product-img") : null;
+        const wrapper = btnEl.closest(".product-card-flip");
+        const img = wrapper ? wrapper.querySelector(".product-img") : null;
         if (img && cartBtn) {
           const imgRect = img.getBoundingClientRect();
           const cartRect = cartBtn.getBoundingClientRect();
@@ -1397,12 +1798,12 @@ const SAR_TO_YER_RATE = 400;
       document.getElementById("cartCount").innerText = totalQty;
     }
 
-    function changeQty(productId, delta) {
-      const item = cart.find(i => i.id === productId);
+    function changeQty(cartKey, delta) {
+      const item = cart.find(i => i.cartKey === cartKey);
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== productId);
+        cart = cart.filter(i => i.cartKey !== cartKey);
       }
       updateCartCount();
       renderCart();
@@ -1433,7 +1834,7 @@ const SAR_TO_YER_RATE = 400;
       const progressFill = document.getElementById("ghaydahProgressFill");
 
       if (perfumeCount >= 2) {
-        progressText.innerText = "مبروك! حصلت على توصيل مجاني داخل الغيضة 🎉";
+        progressText.innerText = "مبروك! حصلت على توصيل مجاني داخل الغيضة";
         progressFill.style.width = "100%";
         progressFill.classList.add("complete");
         progressCard.classList.add("unlocked");
@@ -1452,22 +1853,29 @@ const SAR_TO_YER_RATE = 400;
       if (cart.length === 0) {
         container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">سلتك فارغة حالياً.</p>`;
       } else {
-        container.innerHTML = cart.map(item => `
-          <div class="cart-item">
-            <div class="cart-item-details">
-              <h4>${item.name}</h4>
-              <span>${formatPrice(item.priceSAR)}</span>
+        container.innerHTML = cart.map(item => {
+          const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
+          const bottleMeta = item.bottle
+            ? `<p>${item.bottle.bottleLabel} — ${item.bottle.size} مل</p>`
+            : "";
+          return `
+            <div class="cart-item">
+              <div class="cart-item-details">
+                <h4>${item.name}</h4>
+                ${bottleMeta}
+                <span>${formatPrice(unitPrice)}</span>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('${item.cartKey}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${item.cartKey}', 1)">+</button>
+              </div>
             </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
-      const subtotalSAR = cart.reduce((sum, item) => sum + item.priceSAR * item.qty, 0);
+      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR ?? item.priceSAR) * item.qty, 0);
       const deliverySAR = calculateDeliveryFeeSAR(city);
       const totalSAR = subtotalSAR + deliverySAR;
 
@@ -1522,7 +1930,7 @@ const SAR_TO_YER_RATE = 400;
       }
 
       const city = document.getElementById("citySelect").value;
-      const subtotalSAR = cart.reduce((sum, item) => sum + item.priceSAR * item.qty, 0);
+      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR ?? item.priceSAR) * item.qty, 0);
       const deliverySAR = calculateDeliveryFeeSAR(city);
       const totalSAR = subtotalSAR + deliverySAR;
 
@@ -1533,7 +1941,11 @@ const SAR_TO_YER_RATE = 400;
       ];
 
       cart.forEach(item => {
-        lines.push(`- ${item.name} | الكمية: ${item.qty} | الإجمالي: ${formatPrice(item.priceSAR * item.qty)}`);
+        const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
+        const bottlePart = item.bottle
+          ? ` | العلبة: ${item.bottle.bottleLabel} (${item.bottle.size} مل)`
+          : "";
+        lines.push(`- ${item.name}${bottlePart} | الكمية: ${item.qty} | الإجمالي: ${formatPrice(unitPrice * item.qty)}`);
       });
 
       lines.push("");
