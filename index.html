@@ -495,11 +495,24 @@
       transform: scale(1.06);
     }
 
+    .card-back .flip-btn {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      gap: 5px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     .back-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-left: 42px;
+      gap: 6px;
       min-height: 34px;
     }
 
@@ -517,6 +530,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
+      white-space: nowrap;
     }
 
     .bottle-carousel {
@@ -1277,9 +1291,9 @@
     const MAZYOUNA_BOTTLES = [
       { id: "B1", label: "علبة #1", image: "bottle-1.jpg", sizes: [30, 50, 100] },
       { id: "B2", label: "علبة #2", image: "bottle-2.jpg", sizes: [100] },
-      { id: "B3", label: "علبة #3", image: "bottle-3.jpg", sizes: [50, 100] }
-      { id: "B4", label: "علبة #4", image: "bottle-4.jpg", sizes: [50, 100] }
-    { id: "B5", label: "علبة #5", image: "bottle-5.jpg", sizes: [50, 100] }
+      { id: "B3", label: "علبة #3", image: "bottle-3.jpg", sizes: [50, 100] },
+      { id: "B4", label: "علبة #4", image: "bottle-4.jpg", sizes: [50, 100] },
+      { id: "B5", label: "علبة #5", image: "bottle-5.jpg", sizes: [50, 100] }
     ];
 
     const products = [
@@ -1306,7 +1320,8 @@
         priceSAR: 35.000,
         oldPriceSAR: 41.000,
         image: "De Oro.jpg"
-        {
+      },
+      {
         id: 3,
         category: "perfumes",
         exhibition: "معرض LAVISH",
@@ -1660,10 +1675,11 @@
 
         const backFaceHtml = isMazyouna ? `
           <div class="card-face card-back">
-            <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>
-
             <div class="back-header">
-              <span class="back-title">اختيار علبة التعبئة</span>
+              <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(${product.id})">
+                ${flipIconSVG}
+                <span>رجوع</span>
+              </button>
               <span class="back-selected-tag" id="selected-tag-${product.id}">اختياري</span>
             </div>
 
