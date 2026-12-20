@@ -1647,7 +1647,7 @@
 
       filtered.forEach(product => {
         const isMazyouna = product.exhibition === "معرض مزيونة";
-        const discountHtml = product.oldPriceSAR ? `<div class="discount-badge">خصم</div>` : "";
+        const discountHtml = product.null ? `<div class="discount-badge">خصم</div>` : "";
         const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
         const refillBadge = isMazyouna
           ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
