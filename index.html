@@ -719,11 +719,31 @@
     .product-desc {
       font-size: 0.82rem;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    .product-desc.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+
+    .read-more-btn {
+      background: none;
+      border: none;
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 8px;
+      align-self: flex-start;
+      text-decoration: underline;
     }
 
     .perf-specs {
@@ -1343,11 +1363,15 @@
     };
 
     const MAZYOUNA_BOTTLES = [
-      { id: "B1", label: "علبة #1", image: "bottle-1.jpg", sizes: [30, 50, 100] },
-      { id: "B2", label: "علبة #2", image: "bottle-2.jpg", sizes: [100] },
-      { id: "B3", label: "علبة #3", image: "bottle-3.jpg", sizes: [50, 100] },
-      { id: "B4", label: "علبة #4", image: "bottle-4.jpg", sizes: [50, 100] },
-      { id: "B5", label: "علبة #5", image: "bottle-5.jpg", sizes: [50, 100] }
+      { id: "B1", label: "علبة #1", image: "bottle-1.jpg", sizes: [50] },
+      { id: "B2", label: "علبة #2", image: "bottle-2.jpg", sizes: [50, 100] },
+      { id: "B3", label: "علبة #3", image: "bottle-3.jpg", sizes: [50] },
+      { id: "B4", label: "علبة #4", image: "bottle-4.jpg", sizes: [50] },
+      { id: "B5", label: "علبة #5", image: "bottle-5.jpg", sizes: [100] },
+      { id: "B6", label: "علبة #6", image: "bottle-6.jpg", sizes: [30, 50] },
+      { id: "B7", label: "علبة #7", image: "bottle-7.jpg", sizes: [30, 50, 100] },
+      { id: "B8", label: "علبة #8", image: "bottle-8.jpg", sizes: [30, 50, 100] },
+      { id: "B9", label: "علبة #9", image: "bottle-9.jpg", sizes: [50, 100] }
     ];
 
     const products = [
@@ -1619,6 +1643,13 @@
       wrapper.classList.toggle("is-flipped");
     }
 
+    function toggleDesc(productId, btn) {
+      const descEl = document.getElementById(`desc-${productId}`);
+      if (!descEl) return;
+      const isExpanded = descEl.classList.toggle("expanded");
+      btn.innerText = isExpanded ? "عرض أقل" : "اقرأ المزيد";
+    }
+
     function selectBottleByImage(productId, bottleId) {
       const bottle = MAZYOUNA_BOTTLES.find(b => b.id === bottleId);
       if (!bottle) return;
@@ -1704,14 +1735,17 @@
 
       filtered.forEach(product => {
         const isMazyouna = product.exhibition === "معرض مزيونة";
-        const hasDiscount = Boolean(product.oldPriceSAR && product.oldPriceSAR > product.priceSAR);
-        const discountHtml = hasDiscount ? `<div class="discount-badge">خصم</div>` : "";
+        const discountHtml = null;
         const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
         const refillBadge = isMazyouna
           ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
           : "";
-        const oldPriceHtml = hasDiscount ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
+        const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
         const brandOrGenderText = getGenderDisplayLabel(product);
+
+        const readMoreHtml = product.desc.length > 75
+          ? `<button type="button" class="read-more-btn" onclick="toggleDesc(${product.id}, this)">اقرأ المزيد</button>`
+          : "";
 
         const perfSpecsHtml = (product.projection || product.longevity)
           ? `<div class="perf-specs">
@@ -1775,14 +1809,15 @@
         wrapper.innerHTML = `
           <div class="product-card-inner">
             <div class="card-face product-card">
-              ${discountHtml}
+              ${discountHtml || ""}
               ${flipButtonHtml}
               <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
               ${exhibitionHtml}
               <div class="product-info">
                 <div class="product-brand">${brandOrGenderText}</div>
                 <div class="product-name">${product.name}</div>
-                <div class="product-desc">${product.desc}</div>
+                <div class="product-desc" id="desc-${product.id}">${product.desc}</div>
+                ${readMoreHtml}
                 ${perfSpecsHtml}
                 ${refillBadge}
                 ${ordersHtml}
