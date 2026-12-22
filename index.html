@@ -409,6 +409,7 @@
       perspective: 1200px;
       position: relative;
       min-height: 495px;
+      height: 100%;
       transition: transform 0.28s var(--tab-ease), filter 0.28s var(--tab-ease);
     }
 
@@ -674,11 +675,10 @@
 
     .product-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       height: auto;
-      object-fit: contain;
-      padding: 6px;
-      background-color: #FFFFFF;
+      object-fit: cover;
+      background-color: var(--cream);
       display: block;
     }
 
@@ -719,8 +719,37 @@
     .product-desc {
       font-size: 0.82rem;
       color: var(--text-muted);
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .perf-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 10px;
-      flex-grow: 1;
+    }
+
+    .perf-spec-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--cream);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 3px 8px;
+      line-height: 1.3;
+    }
+
+    .orders-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      margin-top: auto;
     }
 
     .price-row {
@@ -1140,8 +1169,7 @@
       }
 
       .product-img {
-        aspect-ratio: 4 / 3;
-        padding: 4px;
+        aspect-ratio: 1 / 1;
       }
 
       .bottle-slide img {
@@ -1223,6 +1251,9 @@
 
   <main class="container">
     <div class="products-grid tab-visible" id="productsGrid"></div>
+    <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:16px;">
+      ملاحظة: تقديرات الفوحان والثبات متوسطة وواقعية وتختلف حسب نوع البشرة والجو.
+    </p>
   </main>
 
   <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
@@ -1328,6 +1359,9 @@
         brand: "للجنسين | unisex",
         name: "ظل",
         desc: "مزيج رجالي و نسائي جريء من التوابل الدافئة، الخزامى، وخشب الصندل الفاخر.",
+        projection: "متوسط (1.5–2.5 س)",
+        longevity: "7–9 س",
+        ordersCount: 12,
         priceSAR: 25,
         oldPriceSAR: 30,
         image: "dil.jpg"
@@ -1340,6 +1374,9 @@
         brand: "نسائي | female",
         name: "De Oro",
         desc: "مستوحى من Bloom Ambrosia d'Oro من Gucci؛ عطر زهري مخملي يفتتح بياسمين ومسك الروم، يتوسطه ورد دمشقي وسوسن، ويستقر على قاعدة دافئة عميقة وثابتة. — 50 مل",
+        projection: "متوسط (1.5–2 س)",
+        longevity: "6–8 س",
+        ordersCount: 9,
         priceSAR: 35,
         oldPriceSAR: 41,
         image: "De Oro.jpg"
@@ -1352,6 +1389,9 @@
         brand: "نسائي | female",
         name: "ABSOLO",
         desc: "مستوحى من GUCCI GUILTY ABSOLUTE من GUCCI؛ يجسد الفخامة الجريئة والجاذبية الترابية بلمسة دافئة يفتتح بنفحات قوية من الروائح الخشبية الدافئة ويتوسطه قلب عميق من الباتشولي الطبيعي وأشجار السرو ويستقر على قاعدة غنية من نجيل الهند والأخشاب تمنح حضوراً مهيباً وثباتاً يأسر الحواس - 100 مل",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "8–11 س",
+        ordersCount: 15,
         priceSAR: 35,
         oldPriceSAR: 41,
         image: "ABSOLO.jpg"
@@ -1359,11 +1399,14 @@
       {
         id: 4,
         category: "perfumes",
-        exhibition: "ممعرض LAVISH",
+        exhibition: "معرض LAVISH",
         isPerfume: true,
         brand: "رجالي",
         name: "HARMES",
         desc: "مستوحى من TERRE D'HERMES من HERMES؛ يجسد الأناقة الكلاسيكية والحضور الرصين بلمسة حمضية خشبية متوازنة يفتتح بنفحات منعشة من البرتقال ويتوسطه قلب يجمع بين الفلفل ولمسة معدنية مميزة ويستقر على قاعدة غنية من نجيل الهند والأرز والباتشولي تمنح ثباتاً أنيقاً وجاذبية هادئة - 100 مل.",
+        projection: "متوسط (1.5–2.5 س)",
+        longevity: "7–10 س",
+        ordersCount: 18,
         priceSAR: 90,
         oldPriceSAR: 120,
         image: "HARMES.jpg"
@@ -1376,6 +1419,9 @@
         brand: "رجالي",
         name: "عطر كَانوكس بلو دي لافيش",
         desc: "انتعاش الحمضيات مع الأخشاب العطرية لإطلالة يومية أنيقة وعصرية.",
+        projection: "هادئ إلى متوسط (1–2 س)",
+        longevity: "6–8 س",
+        ordersCount: 7,
         priceSAR: 80,
         oldPriceSAR: null,
         image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
@@ -1388,6 +1434,9 @@
         brand: "للجنسين | unisex",
         name: "عطر كَانوكس عنبر نوماد",
         desc: "عمق العود والجلود الفاخرة مع لمسة من التوت البري الدافئ.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
         priceSAR: 100,
         oldPriceSAR: 135,
         image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=600&q=80"
@@ -1400,6 +1449,9 @@
         brand: "KANOX × LAVISH",
         name: "بخور عود كمبودي فاخر",
         desc: "كسرات بخور مختارة بعناية برائحة ثابتة وفواحة للمجالس والضيافة.",
+        projection: "قوي في المجلس",
+        longevity: "6–10 س",
+        ordersCount: 6,
         priceSAR: 85,
         oldPriceSAR: 105,
         image: "https://images.unsplash.com/photo-1608571423902-eed79a5a264f?auto=format&fit=crop&w=600&q=80"
@@ -1412,6 +1464,9 @@
         brand: "KANOX × مزيونة",
         name: "معمول مزيونة الملكي",
         desc: "معمول غني بالعود والمسك والورد يمنح المكان فخامة تدوم.",
+        projection: "متوسط إلى قوي",
+        longevity: "5–8 س",
+        ordersCount: 5,
         priceSAR: 70,
         oldPriceSAR: 90,
         image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=80"
@@ -1424,6 +1479,7 @@
         brand: "KANOX TIME",
         name: "ساعة كَانوكس كرونوغراف كحلي",
         desc: "تصميم عصري بميناء كحلي عميق وهيكل معدني أنيق للإطلالات الرسمية واليومية.",
+        ordersCount: 4,
         priceSAR: 150,
         oldPriceSAR: 185,
         image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80"
@@ -1436,6 +1492,7 @@
         brand: "KANOX APPAREL",
         name: "تيشيرت كَانوكس أوفرسايز كريمي",
         desc: "قطن ناعم عالي الجودة بقصّة مريحة ولمسة فخامة بسيطة.",
+        ordersCount: 8,
         priceSAR: 65,
         oldPriceSAR: 80,
         image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
@@ -1647,13 +1704,25 @@
 
       filtered.forEach(product => {
         const isMazyouna = product.exhibition === "معرض مزيونة";
-        const discountHtml = product.null ? `<div class="discount-badge">خصم</div>` : "";
+        const hasDiscount = Boolean(product.oldPriceSAR && product.oldPriceSAR > product.priceSAR);
+        const discountHtml = hasDiscount ? `<div class="discount-badge">خصم</div>` : "";
         const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
         const refillBadge = isMazyouna
           ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
           : "";
-        const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
+        const oldPriceHtml = hasDiscount ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
         const brandOrGenderText = getGenderDisplayLabel(product);
+
+        const perfSpecsHtml = (product.projection || product.longevity)
+          ? `<div class="perf-specs">
+              ${product.projection ? `<span class="perf-spec-chip">فوحان: ${product.projection}</span>` : ""}
+              ${product.longevity ? `<span class="perf-spec-chip">ثبات: ${product.longevity}</span>` : ""}
+            </div>`
+          : "";
+
+        const ordersHtml = Number.isFinite(product.ordersCount) && product.ordersCount > 0
+          ? `<div class="orders-meta">تم طلبه ${product.ordersCount} مرة</div>`
+          : "";
 
         const flipButtonHtml = isMazyouna
           ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>`
@@ -1714,7 +1783,9 @@
                 <div class="product-brand">${brandOrGenderText}</div>
                 <div class="product-name">${product.name}</div>
                 <div class="product-desc">${product.desc}</div>
+                ${perfSpecsHtml}
                 ${refillBadge}
+                ${ordersHtml}
                 <div class="price-row">
                   <span class="current-price">${formatPrice(product.priceSAR)}</span>
                   ${oldPriceHtml}
