@@ -39,6 +39,7 @@
       color: var(--navy);
       line-height: 1.6;
       overflow-x: hidden;
+      padding-bottom: 104px;
     }
 
     .top-bar {
@@ -202,42 +203,46 @@
       100% { transform: scale(1); }
     }
 
-    @keyframes cartSimpleShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-4px); }
-      75% { transform: translateX(4px); }
-    }
-
     .cart-btn.bounce {
       animation: cartJellyBounce 300ms var(--tab-ease);
     }
 
-    .cart-btn.shake {
-      animation: cartSimpleShake 240ms ease;
+    .page-view {
+      display: none;
+      animation: pageFadeIn 240ms var(--tab-ease);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero {
-      padding: 36px 5% 24px;
+      padding: 28px 5% 18px;
       text-align: center;
       max-width: 920px;
       margin: 0 auto;
     }
 
     .hero-logo {
-      width: 108px;
-      height: 108px;
+      width: 96px;
+      height: 96px;
       object-fit: cover;
       border-radius: 14px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       display: block;
       box-shadow: 0 8px 24px rgba(11, 25, 44, 0.08);
     }
 
     .hero-fallback-badge {
       display: none;
-      width: 108px;
-      height: 108px;
-      margin: 0 auto 14px;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
       border-radius: 14px;
       background: var(--navy);
       color: var(--cream);
@@ -252,81 +257,110 @@
 
     .hero h1 {
       font-family: 'Amiri', serif;
-      font-size: 2.2rem;
-      margin-bottom: 8px;
+      font-size: 2.1rem;
+      margin-bottom: 6px;
       color: var(--navy);
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.96rem;
       max-width: 620px;
-      margin: 0 auto 22px;
+      margin: 0 auto 14px;
     }
 
-    .tabs-container {
-      position: relative;
-      max-width: 760px;
+    .home-banner {
+      max-width: 1200px;
       margin: 0 auto 18px;
+      padding: 14px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--gold-accent);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .tabs-bar {
-      position: relative;
+    .home-banner strong {
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .home-banner span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .section-head {
+      max-width: 1200px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: space-between;
       gap: 10px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 4px 18px 8px 4px;
-      border-bottom: 1.5px solid var(--border-color);
+      flex-wrap: wrap;
     }
 
-    .tabs-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-tab {
-      position: relative;
-      flex: 0 0 auto;
-      min-height: 44px;
-      padding: 10px 22px;
-      border-radius: 30px;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 500;
-      font-size: 0.94rem;
-      border: 1.5px solid rgba(11, 25, 44, 0.22);
-      background-color: transparent;
+    .section-head h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
       color: var(--navy);
+    }
+
+    .back-link-btn {
+      background: var(--card-bg);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: color 250ms var(--tab-ease), background-color 250ms var(--tab-ease), border-color 250ms var(--tab-ease), transform 200ms var(--tab-ease);
-      display: inline-flex;
+    }
+
+    .categories-boxes-grid {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .cat-box-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.22s var(--tab-ease), border-color 0.22s var(--tab-ease), box-shadow 0.22s var(--tab-ease);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
     }
 
-    .cat-tab:hover {
+    .cat-box-card:hover,
+    .cat-box-card.active {
       border-color: var(--navy);
-      background-color: rgba(11, 25, 44, 0.05);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(11, 25, 44, 0.08);
     }
 
-    .cat-tab.active {
-      background-color: var(--navy);
-      color: var(--cream);
-      border-color: var(--navy);
+    .cat-box-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .cat-box-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
       font-weight: 600;
-    }
-
-    .tab-indicator {
-      position: absolute;
-      bottom: 0;
-      height: 3px;
-      background-color: var(--gold-accent);
-      border-radius: 999px;
-      transition: transform 250ms var(--tab-ease), width 250ms var(--tab-ease);
-      pointer-events: none;
     }
 
     .exhibitions-bar {
@@ -334,7 +368,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .exhibitions-bar.show {
@@ -362,18 +396,18 @@
     }
 
     .search-box {
-      max-width: 460px;
-      margin: 0 auto 10px;
+      max-width: 520px;
+      margin: 0 auto 14px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 11px 18px;
-      border-radius: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
       border: 1.5px solid var(--border-color);
       background: var(--card-bg);
       font-family: 'Cairo', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--navy);
       outline: none;
     }
@@ -382,27 +416,41 @@
       border-color: var(--navy);
     }
 
+    .quick-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .quick-chip {
+      background: var(--card-bg);
+      color: var(--navy);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 10px 5% 60px;
+      padding: 10px 5% 24px;
     }
 
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 24px;
-      transition: opacity 250ms var(--tab-ease), transform 250ms var(--tab-ease);
-    }
-
-    .products-grid.tab-hidden {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .products-grid.tab-visible {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .product-card-flip {
@@ -413,29 +461,11 @@
       transition: transform 0.28s var(--tab-ease), filter 0.28s var(--tab-ease);
     }
 
-    .product-card-flip::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 14px;
-      background: radial-gradient(circle at 50% 45%, rgba(11, 25, 44, 0.28), rgba(11, 25, 44, 0) 72%);
-      opacity: 0;
-      z-index: -1;
-      pointer-events: none;
-      transition: opacity 0.28s var(--tab-ease);
-    }
-
     .product-card-flip:hover,
     .product-card-flip:focus-within,
     .product-card-flip.is-flipped {
       transform: translateY(-6px);
-      filter: drop-shadow(0 14px 28px rgba(11, 25, 44, 0.26));
-    }
-
-    .product-card-flip:hover::before,
-    .product-card-flip:focus-within::before,
-    .product-card-flip.is-flipped::before {
-      opacity: 1;
+      filter: drop-shadow(0 14px 28px rgba(11, 25, 44, 0.22));
     }
 
     .product-card-inner {
@@ -464,12 +494,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s, box-shadow 0.25s;
       position: relative;
-    }
-
-    .product-card-flip:not(.is-flipped) .product-card:hover {
-      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.08);
     }
 
     .card-back {
@@ -502,12 +527,6 @@
       justify-content: center;
       cursor: pointer;
       z-index: 4;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .flip-btn:hover {
-      background: var(--navy-light);
-      transform: scale(1.06);
     }
 
     .card-back .flip-btn {
@@ -565,8 +584,6 @@
       padding: 6px;
       background: var(--cream);
       cursor: pointer;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
       text-align: center;
     }
 
@@ -614,7 +631,6 @@
       padding: 7px 4px;
       cursor: pointer;
       font-family: 'Cairo', sans-serif;
-      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -660,19 +676,6 @@
       line-height: 1.45;
     }
 
-    .discount-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--navy);
-      color: var(--cream);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      z-index: 2;
-    }
-
     .product-img {
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -691,7 +694,6 @@
       font-size: 0.84rem;
       font-weight: 800;
       text-align: center;
-      letter-spacing: 0.3px;
     }
 
     .product-info {
@@ -705,7 +707,6 @@
       font-size: 0.78rem;
       color: var(--gold-accent);
       font-weight: 700;
-      letter-spacing: 0.5px;
       margin-bottom: 2px;
     }
 
@@ -803,7 +804,6 @@
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .add-btn:hover {
@@ -820,66 +820,30 @@
       will-change: transform, opacity;
     }
 
-    .cart-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 25, 44, 0.5);
-      display: none;
-      justify-content: flex-end;
-      z-index: 200;
+    .cart-page-wrap {
+      max-width: 720px;
+      margin: 18px auto 0;
+      padding: 0 5%;
     }
 
-    .cart-overlay.open {
-      display: flex;
-    }
-
-    .cart-drawer {
-      background: var(--cream);
-      width: 100%;
-      max-width: 410px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+    .cart-page-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
-    }
-
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .close-cart {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      color: var(--navy);
-      min-width: 36px;
-      min-height: 36px;
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.05);
     }
 
     .ghaydah-progress-card {
-      background: var(--card-bg);
+      background: var(--cream);
       border: 1.5px solid var(--border-color);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 14px;
-      transition: border-color 300ms ease, box-shadow 300ms ease;
+      margin: 14px 0;
     }
 
     .ghaydah-progress-card.unlocked {
       border-color: var(--success-green);
-      animation: freeGlow 1.6s ease-in-out infinite;
-    }
-
-    @keyframes freeGlow {
-      0%, 100% { box-shadow: 0 0 0 rgba(30, 126, 72, 0); }
-      50% { box-shadow: 0 0 16px rgba(30, 126, 72, 0.35); }
     }
 
     .ghaydah-progress-text {
@@ -910,17 +874,16 @@
     }
 
     .cart-items {
-      flex-grow: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-bottom: 16px;
     }
 
     .cart-item {
-      background: var(--card-bg);
+      background: var(--cream);
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
       display: flex;
       justify-content: space-between;
@@ -937,7 +900,6 @@
       font-size: 0.78rem;
       color: var(--gold-accent);
       font-weight: 700;
-      margin-bottom: 2px;
     }
 
     .cart-item-details span {
@@ -953,44 +915,36 @@
     }
 
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       border: 1px solid var(--navy);
-      background: transparent;
+      background: var(--card-bg);
       color: var(--navy);
       font-weight: 800;
       cursor: pointer;
     }
 
-    .cart-footer {
-      border-top: 1px solid var(--border-color);
-      padding-top: 14px;
-      margin-top: 12px;
-    }
-
     .city-select-box {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .city-select-box label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       margin-bottom: 4px;
-      color: var(--navy);
     }
 
     .city-select-box select {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1.5px solid var(--border-color);
-      background: var(--card-bg);
+      background: var(--cream);
       color: var(--navy);
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.88rem;
     }
 
     .summary-line {
@@ -1007,7 +961,7 @@
     }
 
     .delivery-tip {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--warm-amber);
       font-weight: 700;
       margin-bottom: 8px;
@@ -1016,39 +970,156 @@
     .total-row {
       display: flex;
       justify-content: space-between;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 800;
-      margin-bottom: 10px;
-      padding-top: 6px;
+      margin: 10px 0;
+      padding-top: 8px;
       border-top: 1px dashed var(--border-color);
     }
 
     .shipping-note {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      background: var(--cream-dark);
-      padding: 8px 12px;
-      border-radius: 6px;
-      margin-bottom: 12px;
+      background: var(--cream);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
     }
 
     .whatsapp-checkout {
       width: 100%;
-      min-height: 44px;
+      min-height: 46px;
       padding: 13px;
       background-color: #1E7E48;
       color: #FFFFFF;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: 'Cairo', sans-serif;
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .whatsapp-checkout:hover {
-      background-color: #176639;
+    .support-wrap {
+      max-width: 680px;
+      margin: 18px auto 0;
+      padding: 0 5%;
+    }
+
+    .support-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .support-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--cream);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 800;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .support-link:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .support-link small {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .floating-nav-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 540px);
+      z-index: 400;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 242, 235, 0.16);
+      border-radius: 26px;
+      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      box-shadow: 0 14px 34px rgba(11, 25, 44, 0.32);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: rgba(245, 242, 235, 0.72);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 52px;
+      transition: color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--cream);
+      background: rgba(245, 242, 235, 0.12);
+    }
+
+    .nav-center-cart {
+      position: relative;
+      margin-top: -22px;
+      background: var(--gold-accent);
+      color: var(--navy);
+      border: 4px solid var(--cream);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      justify-self: center;
+      box-shadow: 0 8px 20px rgba(11, 25, 44, 0.28);
+      font-weight: 800;
+    }
+
+    .nav-center-cart.active {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .nav-cart-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     footer {
@@ -1056,6 +1127,7 @@
       color: var(--cream);
       text-align: center;
       padding: 36px 5%;
+      margin-top: 28px;
     }
 
     footer .footer-brand {
@@ -1085,7 +1157,7 @@
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 88px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--navy);
@@ -1097,26 +1169,12 @@
       opacity: 0;
       pointer-events: none;
       transition: 0.3s;
-      z-index: 300;
+      z-index: 500;
     }
 
     .toast.show {
       opacity: 1;
-      bottom: 32px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .products-grid,
-      .tab-indicator,
-      .progress-bar-fill,
-      .top-delivery-toast,
-      .ghaydah-progress-card.unlocked,
-      .product-card-inner,
-      .product-card-flip,
-      .product-card-flip::before {
-        transition: none !important;
-        animation: none !important;
-      }
+      bottom: 96px;
     }
 
     @media (max-width: 768px) {
@@ -1176,20 +1234,13 @@
         white-space: nowrap !important;
       }
 
-      .products,
-      .products-grid,
-      .grid,
-      [class*="product"] {
+      .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px !important;
       }
 
       .product-card-flip {
         min-height: 450px;
-      }
-
-      .product-img {
-        aspect-ratio: 1 / 1;
       }
 
       .bottle-slide img {
@@ -1207,7 +1258,7 @@
   <div class="top-delivery-toast" id="topDeliveryToast" role="status" aria-live="polite"></div>
 
   <header>
-    <a href="#" class="brand">
+    <a href="#" class="brand" onclick="switchPage('home'); return false;">
       <img src="apphead.jpg" alt="KANOX" onerror="this.style.display='none';" />
       <div class="brand-title">
         <span class="ar">كَانوكس</span>
@@ -1222,77 +1273,110 @@
       <button class="currency-btn" onclick="location.reload(true)">
         تحديث ↻
       </button>
-      <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+      <button class="cart-btn" id="cartBtn" onclick="switchPage('cart')">
         <span>السلة</span>
         <span class="cart-count" id="cartCount">0</span>
       </button>
     </div>
   </header>
 
-  <section class="hero">
-    <img src="middle logo.png" alt="KANOX" class="hero-logo" id="heroLogoImg"
-      onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
-    <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
+  <section class="page-view active" id="page-home">
+    <div class="hero">
+      <img src="middle logo.png" alt="KANOX" class="hero-logo"
+        onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+      <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
+      <h1>كَانوكس — الفخامة في كل تفصيل</h1>
+      <p>تشكيلة مختارة من العطور المستوحاة والبخور والساعات والتيشرتات في مكان واحد.</p>
+    </div>
 
-    <h1>كَانوكس — الفخامة في كل تفصيل</h1>
-    <p>تشكيلة مختارة بعناية من أرقى العطور المستوحاة والبخور والساعات والتيشرتات بجودة عالية تليق بذوقك.</p>
-
-    <div class="tabs-container">
-      <div class="tabs-bar" id="tabsBar" role="tablist" aria-label="أقسام المتجر">
-        <button class="cat-tab active" role="tab" aria-selected="true" data-cat="perfumes" onclick="selectCategory('perfumes')">العطور</button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="bakhoor" onclick="selectCategory('bakhoor')">البخور</button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="watches" onclick="selectCategory('watches')">الساعات</button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="tshirts" onclick="selectCategory('tshirts')">التيشرتات</button>
-        <button class="cat-tab" role="tab" aria-selected="false" data-cat="shoes" onclick="selectCategory('shoes')">الأحذية</button>
-        <div class="tab-indicator" id="tabIndicator"></div>
+    <main class="container">
+      <div class="home-banner">
+        <div>
+          <strong>توصيل مجاني داخل الغيضة عند طلب 3 عطور أو أكثر</strong><br>
+          <span>تصفح تشكيلة مختلطة من منتجات المتجر أو انتقل للأقسام لاختيار المعرض.</span>
+        </div>
+        <button type="button" class="back-link-btn" onclick="switchPage('categories')">تصفح الأقسام</button>
       </div>
-    </div>
 
-    <div id="gender-tabs" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0;">
-      <button type="button" onclick="setGender('all')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#0f172a; color:#f8f5f0; cursor:pointer;">الكل</button>
-      <button type="button" onclick="setGender('male')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">رجالي</button>
-      <button type="button" onclick="setGender('female')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">نسائي</button>
-    </div>
-
-    <div class="exhibitions-bar show" id="exhibitionsBar">
-      <button class="ex-tab active" data-ex="all" onclick="selectExhibition('all')">الكل</button>
-      <button class="ex-tab" data-ex="معرض LAVISH" onclick="selectExhibition('معرض LAVISH')">معرض LAVISH</button>
-      <button class="ex-tab" data-ex="معرض مزيونة" onclick="selectExhibition('معرض مزيونة')">معرض مزيونة</button>
-    </div>
-
-    <div id="mazyona-note" style="display:none; background:#f8f5f0; border-right:4px solid #0f172a; padding:12px 16px; margin:10px auto; max-width:600px; border-radius:8px; font-size:13px; color:#0f172a; line-height:1.6; text-align:right;">
-      <strong>اختر علبتك مرّة واحدة:</strong> عند أول طلب تختار حجم العلبة مع العطر. احتفظ بها لإعادة التعبئة مستقبلاً بسعر العطر فقط (بدون رسوم العلبة).
-    </div>
-
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج أو الوصف..." oninput="renderProducts()" />
-    </div>
+      <div class="section-head">
+        <h2>مختارات المتجر</h2>
+      </div>
+      <div class="products-grid" id="homeGrid"></div>
+    </main>
   </section>
 
-  <main class="container">
-    <div class="products-grid tab-visible" id="productsGrid"></div>
-    <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:16px;">
-      ملاحظة: تقديرات الفوحان والثبات متوسطة وواقعية وتختلف حسب نوع البشرة والجو.
-    </p>
-  </main>
-
-  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
-    <div class="cart-drawer">
-      <div class="cart-header">
-        <h3>سلة مشترياتك</h3>
-        <button class="close-cart" onclick="toggleCart()">&times;</button>
+  <section class="page-view" id="page-categories">
+    <main class="container" style="padding-top: 22px;">
+      <div class="section-head">
+        <h2>أقسام المتجر</h2>
+        <button type="button" class="back-link-btn" onclick="switchPage('home')">الرئيسية</button>
       </div>
 
-      <div class="ghaydah-progress-card" id="ghaydahProgressCard">
-        <div class="ghaydah-progress-text" id="ghaydahProgressText"></div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="ghaydahProgressFill"></div>
+      <div class="categories-boxes-grid" id="categoriesBoxes">
+        <div class="cat-box-card active" data-cat="perfumes" onclick="openCategoryPage('perfumes')">
+          <div class="cat-box-title">العطور</div>
+          <div class="cat-box-sub">LAVISH • مزيونة</div>
+        </div>
+        <div class="cat-box-card" data-cat="bakhoor" onclick="openCategoryPage('bakhoor')">
+          <div class="cat-box-title">البخور</div>
+          <div class="cat-box-sub">عود ومعمول</div>
+        </div>
+        <div class="cat-box-card" data-cat="watches" onclick="openCategoryPage('watches')">
+          <div class="cat-box-title">الساعات</div>
+          <div class="cat-box-sub">إصدارات كَانوكس</div>
+        </div>
+        <div class="cat-box-card" data-cat="tshirts" onclick="openCategoryPage('tshirts')">
+          <div class="cat-box-title">التيشرتات</div>
+          <div class="cat-box-sub">أوفرسايز</div>
+        </div>
+        <div class="cat-box-card" data-cat="shoes" onclick="openCategoryPage('shoes')">
+          <div class="cat-box-title">الأحذية</div>
+          <div class="cat-box-sub">قريباً</div>
         </div>
       </div>
 
-      <div class="cart-items" id="cartItems"></div>
+      <div id="categoryControls">
+        <div class="exhibitions-bar show" id="exhibitionsBar">
+          <button class="ex-tab active" data-ex="all" onclick="selectExhibition('all')">الكل</button>
+          <button class="ex-tab" data-ex="معرض LAVISH" onclick="selectExhibition('معرض LAVISH')">معرض LAVISH</button>
+          <button class="ex-tab" data-ex="معرض مزيونة" onclick="selectExhibition('معرض مزيونة')">معرض مزيونة</button>
+        </div>
 
-      <div class="cart-footer">
+        <div id="gender-tabs" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0;">
+          <button type="button" onclick="setGender('all')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#0f172a; color:#f8f5f0; cursor:pointer;">الكل</button>
+          <button type="button" onclick="setGender('male')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">رجالي</button>
+          <button type="button" onclick="setGender('female')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">نسائي</button>
+        </div>
+
+        <div id="mazyona-note" style="display:none; background:#f8f5f0; border-right:4px solid #0f172a; padding:12px 16px; margin:10px auto; max-width:600px; border-radius:8px; font-size:13px; color:#0f172a; line-height:1.6; text-align:right;">
+          <strong>اختر علبتك مرّة واحدة:</strong> عند أول طلب تختار حجم العلبة مع العطر. احتفظ بها لإعادة التعبئة مستقبلاً بسعر العطر فقط (بدون رسوم العلبة).
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 id="activeCategoryTitle">قسم العطور</h2>
+      </div>
+      <div class="products-grid" id="categoryGrid"></div>
+    </main>
+  </section>
+
+  <section class="page-view" id="page-cart">
+    <div class="cart-page-wrap">
+      <div class="cart-page-card">
+        <div class="cart-header">
+          <h3>سلة مشترياتك</h3>
+          <button type="button" class="back-link-btn" onclick="switchPage('home')">متابعة التسوق</button>
+        </div>
+
+        <div class="ghaydah-progress-card" id="ghaydahProgressCard">
+          <div class="ghaydah-progress-text" id="ghaydahProgressText"></div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="ghaydahProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
         <div class="city-select-box">
           <label for="citySelect">اختر المدينة / الوجهة:</label>
           <select id="citySelect" onchange="renderCart()">
@@ -1333,7 +1417,63 @@
         </button>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="page-view" id="page-search">
+    <main class="container" style="padding-top: 22px;">
+      <div class="section-head">
+        <h2>البحث في المتجر</h2>
+        <button type="button" class="back-link-btn" onclick="switchPage('home')">الرئيسية</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج أو الوصف..." oninput="renderSearchResults()" />
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="quick-chip" onclick="applySearchChip('LAVISH')">LAVISH</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('مزيونة')">مزيونة</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('HARMES')">HARMES</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('De Oro')">De Oro</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('بخور')">بخور</button>
+      </div>
+
+      <div class="products-grid" id="searchGrid"></div>
+    </main>
+  </section>
+
+  <section class="page-view" id="page-support">
+    <div class="support-wrap">
+      <div class="support-card">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <h2>خدمة العملاء</h2>
+          <button type="button" class="back-link-btn" onclick="switchPage('home')">الرئيسية</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          تواصل معنا مباشرة لأي استفسار أو طلب خاص أو متابعة التوصيل:
+        </p>
+
+        <a class="support-link" href="https://wa.me/967773256019" target="_blank" rel="noopener">
+          <span>واتساب (WhatsApp)</span>
+          <small>تواصل فوري</small>
+        </a>
+
+        <a class="support-link" href="https://t.me/kanox_store" target="_blank" rel="noopener">
+          <span>تيليجرام (Telegram)</span>
+          <small>@kanox_store</small>
+        </a>
+
+        <a class="support-link" href="https://www.instagram.com/kanox_store?fqnt=MzFoMzFvd2x6MTA5" target="_blank" rel="noopener">
+          <span>إنستغرام (Instagram)</span>
+          <small>@kanox_store</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:14px; padding:0 5%;">
+    ملاحظة: تقديرات الفوحان والثبات متوسطة وواقعية وتختلف حسب نوع البشرة والجو.
+  </p>
 
   <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
 
@@ -1344,6 +1484,27 @@
       تواصل مباشر عبر واتساب
     </a>
   </footer>
+
+  <nav class="floating-nav-wrap" aria-label="التنقل السفلي">
+    <div class="floating-nav">
+      <button type="button" class="nav-item active" data-page="home" onclick="switchPage('home')">
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="nav-item" data-page="categories" onclick="switchPage('categories')">
+        <span>الأقسام</span>
+      </button>
+      <button type="button" class="nav-item nav-center-cart" data-page="cart" onclick="switchPage('cart')" aria-label="السلة">
+        <span class="nav-cart-badge" id="navCartCount">0</span>
+        <span>السلة</span>
+      </button>
+      <button type="button" class="nav-item" data-page="search" onclick="switchPage('search')">
+        <span>بحث</span>
+      </button>
+      <button type="button" class="nav-item" data-page="support" onclick="switchPage('support')">
+        <span>العملاء</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     const WHATSAPP_NUMBER = "967773256019";
@@ -1373,6 +1534,14 @@
       { id: "B8", label: "علبة #8", image: "bottle-8.jpg", sizes: [50] },
       { id: "B9", label: "علبة #9", image: "bottle-9.jpg", sizes: [50] }
     ];
+
+    const CATEGORY_LABELS = {
+      perfumes: "قسم العطور",
+      bakhoor: "قسم البخور",
+      watches: "قسم الساعات",
+      tshirts: "قسم التيشرتات",
+      shoes: "قسم الأحذية"
+    };
 
     const products = [
       {
@@ -1523,6 +1692,7 @@
       }
     ];
 
+    let currentPage = "home";
     let currentCategory = "perfumes";
     let currentExhibition = "all";
     let currentGender = "all";
@@ -1542,6 +1712,74 @@
 
     const prefersReducedMotion = () =>
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function switchPage(page) {
+      currentPage = page;
+      document.querySelectorAll(".page-view").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `page-${page}`);
+      });
+
+      document.querySelectorAll(".floating-nav .nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === page);
+      });
+
+      if (page === "home") renderHomeGrid();
+      if (page === "categories") renderCategoryGrid();
+      if (page === "cart") renderCart();
+      if (page === "search") {
+        renderSearchResults();
+        setTimeout(() => {
+          const inp = document.getElementById("searchInput");
+          if (inp) inp.focus();
+        }, 80);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCategoryPage(category) {
+      currentCategory = category;
+      currentExhibition = "all";
+      currentGender = "all";
+
+      document.querySelectorAll(".cat-box-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.cat === category);
+      });
+
+      document.getElementById("activeCategoryTitle").innerText = CATEGORY_LABELS[category] || "القسم";
+
+      const isPerfumes = category === "perfumes";
+      document.getElementById("exhibitionsBar").classList.toggle("show", isPerfumes);
+      document.getElementById("gender-tabs").style.display = isPerfumes ? "flex" : "none";
+      document.getElementById("mazyona-note").style.display = "none";
+
+      document.querySelectorAll(".ex-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ex === "all");
+      });
+
+      renderCategoryGrid();
+    }
+
+    function selectExhibition(exhibition) {
+      currentExhibition = exhibition;
+      document.querySelectorAll(".ex-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ex === exhibition);
+      });
+      document.getElementById("mazyona-note").style.display =
+        exhibition === "معرض مزيونة" ? "block" : "none";
+      renderCategoryGrid();
+    }
+
+    function setGender(gender) {
+      currentGender = gender;
+      const vals = ["all", "male", "female"];
+      document.querySelectorAll("#gender-tabs button").forEach((btn, idx) => {
+        const active = vals[idx] === gender;
+        btn.style.background = active ? "#0f172a" : "#f8f5f0";
+        btn.style.color = active ? "#f8f5f0" : "#0f172a";
+      });
+      renderCategoryGrid();
+    }
 
     function detectGender(product) {
       const source = `${product.gender || ""} ${product.brand || ""}`.toLowerCase();
@@ -1565,9 +1803,7 @@
 
     function formatPrice(priceSAR) {
       const numericPrice = Number(priceSAR) || 0;
-      if (currentCurrency === "SAR") {
-        return `${numericPrice} ر.س`;
-      }
+      if (currentCurrency === "SAR") return `${numericPrice} ر.س`;
       const yer = Math.round((numericPrice * 40000) / 100);
       return `${yer.toLocaleString("en-US")} ر.ي`;
     }
@@ -1576,87 +1812,32 @@
       currentCurrency = currentCurrency === "SAR" ? "YER" : "SAR";
       document.getElementById("currencyToggle").innerText =
         currentCurrency === "SAR" ? "العملة: ر.س (SAR)" : "العملة: ر.ي (YER)";
-      renderProducts();
+      renderHomeGrid();
+      renderCategoryGrid();
+      renderSearchResults();
       renderCart();
     }
 
-    function updateTabIndicator() {
-      const tabsBar = document.getElementById("tabsBar");
-      const indicator = document.getElementById("tabIndicator");
-      const activeTab = tabsBar.querySelector(".cat-tab.active");
-      if (!activeTab || !indicator) return;
-      indicator.style.width = `${activeTab.offsetWidth}px`;
-      indicator.style.transform = `translateX(${activeTab.offsetLeft - tabsBar.scrollLeft}px)`;
-    }
-
-    document.getElementById("tabsBar").addEventListener("scroll", updateTabIndicator, { passive: true });
-    window.addEventListener("resize", updateTabIndicator);
-
-    function selectCategory(category) {
-      currentCategory = category;
-      document.querySelectorAll(".cat-tab").forEach(btn => {
-        const isActive = btn.dataset.cat === category;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-selected", isActive ? "true" : "false");
-      });
-
-      const exhibitionsBar = document.getElementById("exhibitionsBar");
-      if (exhibitionsBar) exhibitionsBar.classList.toggle("show", category === "perfumes");
-
-      const genderTabs = document.getElementById("gender-tabs");
-      if (genderTabs) genderTabs.style.display = category === "perfumes" ? "flex" : "none";
-
-      const mazyonaNote = document.getElementById("mazyona-note");
-      if (mazyonaNote && category !== "perfumes") mazyonaNote.style.display = "none";
-
-      updateTabIndicator();
-      renderProducts();
-    }
-
-    function selectExhibition(exhibition) {
-      currentExhibition = exhibition;
-      document.querySelectorAll(".ex-tab").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.ex === exhibition);
-      });
-
-      const mazyonaNote = document.getElementById("mazyona-note");
-      if (mazyonaNote) {
-        mazyonaNote.style.display = exhibition === "معرض مزيونة" ? "block" : "none";
-      }
-      renderProducts();
-    }
-
-    function setGender(gender) {
-      currentGender = gender;
-      const vals = ["all", "male", "female"];
-      document.querySelectorAll("#gender-tabs button").forEach((btn, idx) => {
-        const active = vals[idx] === gender;
-        btn.style.background = active ? "#0f172a" : "#f8f5f0";
-        btn.style.color = active ? "#f8f5f0" : "#0f172a";
-      });
-      renderProducts();
-    }
-
     function toggleFlipCard(productId) {
-      const wrapper = document.getElementById(`flip-card-${productId}`);
+      const wrapper = document.querySelector(`[data-flip-id="${productId}"]`);
       if (!wrapper) return;
       wrapper.classList.toggle("is-flipped");
     }
 
     function toggleDesc(productId, btn) {
-      const descEl = document.getElementById(`desc-${productId}`);
-      if (!descEl) return;
-      const isExpanded = descEl.classList.toggle("expanded");
-      btn.innerText = isExpanded ? "عرض أقل" : "اقرأ المزيد";
+      const descEls = document.querySelectorAll(`[data-desc-id="${productId}"]`);
+      if (!descEls.length) return;
+      const expanded = btn.dataset.expanded === "true";
+      btn.dataset.expanded = expanded ? "false" : "true";
+      btn.innerText = expanded ? "اقرأ المزيد" : "عرض أقل";
+      descEls.forEach(el => el.classList.toggle("expanded", !expanded));
     }
 
     function selectBottleByImage(productId, bottleId) {
       const bottle = MAZYOUNA_BOTTLES.find(b => b.id === bottleId);
       if (!bottle) return;
-
       const prev = bottleSelectionByProduct[productId];
       const validSize = prev && bottle.sizes.includes(prev.size) ? prev.size : bottle.sizes[0];
-
       bottleSelectionByProduct[productId] = {
         bottleId: bottle.id,
         bottleLabel: bottle.label,
@@ -1671,9 +1852,7 @@
       const activeBottle = prev
         ? MAZYOUNA_BOTTLES.find(b => b.id === prev.bottleId)
         : MAZYOUNA_BOTTLES[0];
-
       if (!activeBottle || !activeBottle.sizes.includes(size)) return;
-
       bottleSelectionByProduct[productId] = {
         bottleId: activeBottle.id,
         bottleLabel: activeBottle.label,
@@ -1691,41 +1870,146 @@
         slide.classList.toggle("selected", Boolean(activeBottle && slide.dataset.bottleId === activeBottle.id));
       });
 
-      [30, 50, 100].forEach(size => {
-        const btn = document.getElementById(`size-btn-${productId}-${size}`);
-        if (!btn) return;
+      document.querySelectorAll(`.size-btn[data-product-id="${productId}"]`).forEach(btn => {
+        const size = Number(btn.dataset.size);
         const allowed = activeBottle ? activeBottle.sizes.includes(size) : true;
         btn.disabled = !allowed;
         btn.classList.toggle("active", Boolean(sel && sel.size === size && allowed));
       });
 
-      const tagEl = document.getElementById(`selected-tag-${productId}`);
-      if (tagEl) {
+      document.querySelectorAll(`[data-selected-tag="${productId}"]`).forEach(tagEl => {
         tagEl.innerText = sel ? `${sel.bottleLabel} | ${sel.size} مل` : "اختياري";
-      }
+      });
     }
 
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      grid.innerHTML = "";
+    function createProductCardElement(product) {
+      const isMazyouna = product.exhibition === "معرض مزيونة";
+      const discountHtml = null;
+      const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
+      const refillBadge = isMazyouna
+        ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
+        : "";
+      const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
+      const brandOrGenderText = getGenderDisplayLabel(product);
 
-      if (currentCategory !== "perfumes") {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1; font-weight:700;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
-        return;
-      }
+      const readMoreHtml = product.desc.length > 75
+        ? `<button type="button" class="read-more-btn" data-expanded="false" onclick="toggleDesc(${product.id}, this)">اقرأ المزيد</button>`
+        : "";
+
+      const perfSpecsHtml = (product.projection || product.longevity)
+        ? `<div class="perf-specs">
+            ${product.projection ? `<span class="perf-spec-chip">فوحان: ${product.projection}</span>` : ""}
+            ${product.longevity ? `<span class="perf-spec-chip">ثبات: ${product.longevity}</span>` : ""}
+          </div>`
+        : "";
+
+      const ordersHtml = Number.isFinite(product.ordersCount) && product.ordersCount > 0
+        ? `<div class="orders-meta">تم طلبه ${product.ordersCount} مرة</div>`
+        : "";
+
+      const flipButtonHtml = isMazyouna
+        ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>`
+        : "";
+
+      const backFaceHtml = isMazyouna ? `
+        <div class="card-face card-back">
+          <div class="back-header">
+            <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(${product.id})">
+              ${flipIconSVG}
+              <span>رجوع</span>
+            </button>
+            <span class="back-selected-tag" data-selected-tag="${product.id}">اختياري</span>
+          </div>
+
+          <div class="bottle-carousel" aria-label="صور العلب المرقمة">
+            ${MAZYOUNA_BOTTLES.map(b => `
+              <div class="bottle-slide" data-product-id="${product.id}" data-bottle-id="${b.id}" onclick="selectBottleByImage(${product.id}, '${b.id}')">
+                <img src="${b.image}" alt="${b.label}" onerror="this.src='apphead.jpg';" />
+                <div class="bottle-meta">
+                  <span>${b.label}</span>
+                  <span>${b.sizes.join(" / ")} مل</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="bottle-hint">اسحب لليسار لاستعراض العلب واضغط على الصورة لتحديدها</div>
+
+          <div class="size-buttons">
+            ${[30, 50, 100].map(size => `
+              <button type="button" class="size-btn" data-product-id="${product.id}" data-size="${size}" onclick="selectBottleSize(${product.id}, ${size})">
+                <span class="ml-top">${size} مل</span>
+                <span class="price-sub">${formatPrice(SIZE_PRICES_SAR[size])}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="back-note">
+            اختر العلبة الآن واحتفظ بها، وفي المرات القادمة اكتفِ بإعادة تعبئتها فقط.
+          </div>
+
+          <button type="button" class="add-btn" onclick="addToCart(${product.id}, this, true)">إضافة للسلة</button>
+        </div>
+      ` : "";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "product-card-flip";
+      wrapper.setAttribute("data-flip-id", product.id);
+
+      wrapper.innerHTML = `
+        <div class="product-card-inner">
+          <div class="card-face product-card">
+            ${discountHtml || ""}
+            ${flipButtonHtml}
+            <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
+            ${exhibitionHtml}
+            <div class="product-info">
+              <div class="product-brand">${brandOrGenderText}</div>
+              <div class="product-name">${product.name}</div>
+              <div class="product-desc" data-desc-id="${product.id}">${product.desc}</div>
+              ${readMoreHtml}
+              ${perfSpecsHtml}
+              ${refillBadge}
+              ${ordersHtml}
+              <div class="price-row">
+                <span class="current-price">${formatPrice(product.priceSAR)}</span>
+                ${oldPriceHtml}
+              </div>
+              <button class="add-btn" onclick="addToCart(${product.id}, this, false)">أضف إلى السلة</button>
+            </div>
+          </div>
+          ${backFaceHtml}
+        </div>
+      `;
+
+      return wrapper;
+    }
+
+    function renderHomeGrid() {
+      const grid = document.getElementById("homeGrid");
+      grid.innerHTML = "";
+      products.forEach(p => {
+        grid.appendChild(createProductCardElement(p));
+        if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+      });
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
 
       const filtered = products.filter(p => {
         if (p.category !== currentCategory) return false;
-        if (currentExhibition !== "all" && p.exhibition !== currentExhibition) return false;
-        if (currentGender !== "all") {
-          const g = detectGender(p);
-          if (g !== "unisex") {
-            if (currentGender === "male" && g !== "male") return false;
-            if (currentGender === "female" && g !== "female") return false;
+        if (currentCategory === "perfumes") {
+          if (currentExhibition !== "all" && p.exhibition !== currentExhibition) return false;
+          if (currentGender !== "all") {
+            const g = detectGender(p);
+            if (g !== "unisex") {
+              if (currentGender === "male" && g !== "male") return false;
+              if (currentGender === "female" && g !== "female") return false;
+            }
           }
         }
-        return p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return true;
       });
 
       if (filtered.length === 0) {
@@ -1733,107 +2017,40 @@
         return;
       }
 
-      filtered.forEach(product => {
-        const isMazyouna = product.exhibition === "معرض مزيونة";
-        const discountHtml = null;
-        const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
-        const refillBadge = isMazyouna
-          ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
-          : "";
-        const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
-        const brandOrGenderText = getGenderDisplayLabel(product);
+      filtered.forEach(p => {
+        grid.appendChild(createProductCardElement(p));
+        if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+      });
+    }
 
-        const readMoreHtml = product.desc.length > 75
-          ? `<button type="button" class="read-more-btn" onclick="toggleDesc(${product.id}, this)">اقرأ المزيد</button>`
-          : "";
+    function applySearchChip(val) {
+      const input = document.getElementById("searchInput");
+      input.value = val;
+      renderSearchResults();
+    }
 
-        const perfSpecsHtml = (product.projection || product.longevity)
-          ? `<div class="perf-specs">
-              ${product.projection ? `<span class="perf-spec-chip">فوحان: ${product.projection}</span>` : ""}
-              ${product.longevity ? `<span class="perf-spec-chip">ثبات: ${product.longevity}</span>` : ""}
-            </div>`
-          : "";
+    function renderSearchResults() {
+      const grid = document.getElementById("searchGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      grid.innerHTML = "";
 
-        const ordersHtml = Number.isFinite(product.ordersCount) && product.ordersCount > 0
-          ? `<div class="orders-meta">تم طلبه ${product.ordersCount} مرة</div>`
-          : "";
+      const filtered = query
+        ? products.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.desc.toLowerCase().includes(query) ||
+            (p.exhibition && p.exhibition.toLowerCase().includes(query)) ||
+            (p.brand && p.brand.toLowerCase().includes(query))
+          )
+        : products.slice(0, 4);
 
-        const flipButtonHtml = isMazyouna
-          ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>`
-          : "";
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1; font-weight:700;">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
 
-        const backFaceHtml = isMazyouna ? `
-          <div class="card-face card-back">
-            <div class="back-header">
-              <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(${product.id})">
-                ${flipIconSVG}
-                <span>رجوع</span>
-              </button>
-              <span class="back-selected-tag" id="selected-tag-${product.id}">اختياري</span>
-            </div>
-
-            <div class="bottle-carousel" aria-label="صور العلب المرقمة">
-              ${MAZYOUNA_BOTTLES.map(b => `
-                <div class="bottle-slide" data-product-id="${product.id}" data-bottle-id="${b.id}" onclick="selectBottleByImage(${product.id}, '${b.id}')">
-                  <img src="${b.image}" alt="${b.label}" onerror="this.src='apphead.jpg';" />
-                  <div class="bottle-meta">
-                    <span>${b.label}</span>
-                    <span>${b.sizes.join(" / ")} مل</span>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-            <div class="bottle-hint">اسحب لليسار لاستعراض العلب واضغط على الصورة لتحديدها</div>
-
-            <div class="size-buttons">
-              ${[30, 50, 100].map(size => `
-                <button type="button" class="size-btn" id="size-btn-${product.id}-${size}" onclick="selectBottleSize(${product.id}, ${size})">
-                  <span class="ml-top">${size} مل</span>
-                  <span class="price-sub">${formatPrice(SIZE_PRICES_SAR[size])}</span>
-                </button>
-              `).join("")}
-            </div>
-
-            <div class="back-note">
-              اختر العلبة الآن واحتفظ بها، وفي المرات القادمة اكتفِ بإعادة تعبئتها فقط.
-            </div>
-
-            <button type="button" class="add-btn" onclick="addToCart(${product.id}, this, true)">إضافة للسلة</button>
-          </div>
-        ` : "";
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "product-card-flip";
-        wrapper.id = `flip-card-${product.id}`;
-
-        wrapper.innerHTML = `
-          <div class="product-card-inner">
-            <div class="card-face product-card">
-              ${discountHtml || ""}
-              ${flipButtonHtml}
-              <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
-              ${exhibitionHtml}
-              <div class="product-info">
-                <div class="product-brand">${brandOrGenderText}</div>
-                <div class="product-name">${product.name}</div>
-                <div class="product-desc" id="desc-${product.id}">${product.desc}</div>
-                ${readMoreHtml}
-                ${perfSpecsHtml}
-                ${refillBadge}
-                ${ordersHtml}
-                <div class="price-row">
-                  <span class="current-price">${formatPrice(product.priceSAR)}</span>
-                  ${oldPriceHtml}
-                </div>
-                <button class="add-btn" onclick="addToCart(${product.id}, this, false)">أضف إلى السلة</button>
-              </div>
-            </div>
-            ${backFaceHtml}
-          </div>
-        `;
-
-        grid.appendChild(wrapper);
-        if (isMazyouna) syncBackFaceUI(product.id);
+      filtered.forEach(p => {
+        grid.appendChild(createProductCardElement(p));
+        if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
       });
     }
 
@@ -1843,7 +2060,6 @@
 
       const isMazyouna = product.exhibition === "معرض مزيونة";
       const chosenBottle = isMazyouna ? bottleSelectionByProduct[productId] || null : null;
-
       const extraSAR = chosenBottle ? Number(chosenBottle.extraSAR || 0) : 0;
       const unitPriceSAR = Number(product.priceSAR) + extraSAR;
       const cartKey = chosenBottle
@@ -1857,8 +2073,8 @@
         cart.push({ ...product, cartKey, bottle: chosenBottle, unitPriceSAR, qty: 1 });
       }
 
-      if (fromBackFace) {
-        const wrapper = document.getElementById(`flip-card-${productId}`);
+      if (fromBackFace && btnEl) {
+        const wrapper = btnEl.closest(".product-card-flip");
         if (wrapper) wrapper.classList.remove("is-flipped");
       }
 
@@ -1880,9 +2096,10 @@
       if (btnEl && !prefersReducedMotion()) {
         const wrapper = btnEl.closest(".product-card-flip");
         const img = wrapper ? wrapper.querySelector(".product-img") : null;
-        if (img && cartBtn) {
+        const navCart = document.querySelector(".nav-center-cart");
+        if (img && navCart) {
           const imgRect = img.getBoundingClientRect();
-          const cartRect = cartBtn.getBoundingClientRect();
+          const cartRect = navCart.getBoundingClientRect();
           const flyer = document.createElement("img");
           flyer.src = img.src;
           flyer.className = "flying-product";
@@ -1890,7 +2107,7 @@
           flyer.style.height = `${imgRect.height}px`;
           flyer.style.left = `${imgRect.left}px`;
           flyer.style.top = `${imgRect.top}px`;
-          flyer.style.transition = `transform 550ms var(--fly-ease), opacity 550ms ease`;
+          flyer.style.transition = `transform 520ms var(--fly-ease), opacity 520ms ease`;
           document.body.appendChild(flyer);
 
           requestAnimationFrame(() => {
@@ -1900,7 +2117,7 @@
             flyer.style.opacity = "0.2";
           });
 
-          setTimeout(() => flyer.remove(), 600);
+          setTimeout(() => flyer.remove(), 580);
         }
       }
     }
@@ -1908,6 +2125,7 @@
     function updateCartCount() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById("cartCount").innerText = totalQty;
+      document.getElementById("navCartCount").innerText = totalQty;
     }
 
     function changeQty(cartKey, delta) {
@@ -1963,7 +2181,7 @@
       }
 
       if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:30px 0;">سلتك فارغة حالياً.</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:28px 0;">سلتك فارغة حالياً.</p>`;
       } else {
         container.innerHTML = cart.map(item => {
           const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
@@ -2014,15 +2232,6 @@
       document.getElementById("cartTotal").innerText = formatPrice(totalSAR);
     }
 
-    function toggleCart() {
-      document.getElementById("cartOverlay").classList.toggle("open");
-      renderCart();
-    }
-
-    function closeCartOutside(e) {
-      if (e.target.id === "cartOverlay") toggleCart();
-    }
-
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.innerText = msg;
@@ -2059,8 +2268,9 @@
       window.open(url, "_blank");
     }
 
-    updateTabIndicator();
-    renderProducts();
+    renderHomeGrid();
+    renderCategoryGrid();
+    renderSearchResults();
     renderCart();
   </script>
 </body>
