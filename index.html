@@ -2186,7 +2186,7 @@
         container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:28px 0;">سلتك فارغة حالياً.</p>`;
       } else {
         container.innerHTML = cart.map(item => {
-          const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
+          const unitPrice = Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR);
           const bottleMeta = item.bottle ? `<p>${item.bottle.bottleLabel} — ${item.bottle.size} مل</p>` : "";
           return `
             <div class="cart-item">
@@ -2205,7 +2205,7 @@
         }).join("");
       }
 
-      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR ?? item.priceSAR) * item.qty, 0);
+      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR) * item.qty, 0);
       const deliverySAR = calculateDeliveryFeeSAR(city);
       const totalSAR = subtotalSAR + deliverySAR;
 
@@ -2249,13 +2249,13 @@
       }
 
       const city = document.getElementById("citySelect").value;
-      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR ?? item.priceSAR) * item.qty, 0);
+      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR) * item.qty, 0);
       const deliverySAR = calculateDeliveryFeeSAR(city);
       const totalSAR = subtotalSAR + deliverySAR;
 
       const lines = ["السلام عليكم ورحمة الله وبركاته", "تفاصيل الطلب:", ""];
       cart.forEach(item => {
-        const unitPrice = Number(item.unitPriceSAR ?? item.priceSAR);
+        const unitPrice = Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR);
         const bottlePart = item.bottle ? ` | العلبة: ${item.bottle.bottleLabel} (${item.bottle.size} مل)` : "";
         lines.push(`- ${item.name}${bottlePart} | الكمية: ${item.qty} | الإجمالي: ${formatPrice(unitPrice * item.qty)}`);
       });
