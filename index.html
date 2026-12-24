@@ -1821,10 +1821,9 @@
       renderCart();
     }
 
-    function toggleFlipCard(productId) {
-      const wrapper = document.querySelector(`[data-flip-id="${productId}"]`);
-      if (!wrapper) return;
-      wrapper.classList.toggle("is-flipped");
+        function toggleFlipCard(btn) {
+      const card = btn.closest(".product-card-flip");
+      if (card) card.classList.toggle("is-flipped");
     }
 
     function toggleDesc(productId, btn) {
@@ -1911,13 +1910,12 @@
         : "";
 
       const flipButtonHtml = isMazyouna
-        ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(${product.id})">${flipIconSVG}</button>`
-        : "";
+                ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(this)">${flipIconSVG}</button>`
 
       const backFaceHtml = isMazyouna ? `
         <div class="card-face card-back">
           <div class="back-header">
-            <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(${product.id})">
+                        <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(this)">
               ${flipIconSVG}
               <span>رجوع</span>
             </button>
