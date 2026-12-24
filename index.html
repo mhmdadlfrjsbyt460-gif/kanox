@@ -1909,13 +1909,14 @@
         ? `<div class="orders-meta">تم طلبه ${product.ordersCount} مرة</div>`
         : "";
 
-      const flipButtonHtml = isMazyouna
-                ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(this)">${flipIconSVG}</button>`
+            const flipButtonHtml = isMazyouna
+        ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(this)">${flipIconSVG}</button>`
+        : "";
 
       const backFaceHtml = isMazyouna ? `
         <div class="card-face card-back">
-          <div class="back-header">
-                        <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(this)">
+                    <div class="back-header">
+            <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(this)">
               ${flipIconSVG}
               <span>رجوع</span>
             </button>
