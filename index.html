@@ -2851,7 +2851,7 @@ function getMyLocation() {
     }
     const info = currentCategory === "perfumes" ? EXHIBITION_INFO[currentExhibition] : null;
     box.innerHTML = info
-      ? `<img src="${info.logo}" alt="" style="height:70px;" onerror="this.style.display='none'"><p style="font-size:0.85rem;">${info.text}</p>`
+      ? `<img src="${info.logo}" alt="" style="height:130px;" onerror="this.style.display='none'"><p style="font-size:0.85rem;">${info.text}</p>`
       : "";
   };
   renderCategoryGrid();
