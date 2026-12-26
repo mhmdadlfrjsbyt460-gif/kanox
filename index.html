@@ -2947,6 +2947,23 @@ renderSearchResults();
       : "";
   };
   renderCategoryGrid();
+    const updateCountOriginal = updateCartCount;
+updateCartCount = function () {
+  updateCountOriginal();
+  const n = getPerfumeCount();
+  const rem = FREE_DELIVERY_PERFUMES - n;
+  const t = document.getElementById("topDeliveryToast");
+  if (n === 0) return t.classList.remove("show");
+
+  const words = rem === 1 ? "عطر واحد" : rem === 2 ? "عطرين" : rem + " عطور";
+  t.textContent = rem > 0
+    ? `أضف ${words} ويصير توصيلك داخل الغيضة مجاني 🚚`
+    : "مبروك! توصيلك داخل الغيضة مجاني 🎉";
+  t.classList.toggle("unlocked", rem <= 0);
+  t.classList.add("show");
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => t.classList.remove("show"), 3500);
+};
 </script>
 </body>
 </html>
