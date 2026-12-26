@@ -2098,6 +2098,12 @@
         image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
       }
     ];
+    products.forEach(p => {
+  if (p.exhibition === "معرض LAVISH" && p.isPerfume) {
+    p.priceSAR = 35000 / 400;
+    if (p.oldPriceSAR && p.oldPriceSAR <= p.priceSAR) p.oldPriceSAR = null;
+  }
+});
 
     let currentPage = "home";
     let currentCategory = "perfumes";
