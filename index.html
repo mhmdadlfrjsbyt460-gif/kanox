@@ -2768,7 +2768,7 @@ createProductCardElement = function (p) {
   const front = card.querySelector(".product-card");
   front.querySelectorAll(".product-brand, .perf-specs, .read-more-btn, .exhibition-strip, .old-price, .product-desc + div:not(.price-row)")
     .forEach(el => el.remove());
-  front.querySelector(".product-desc").style.webkitLineClamp = "2";
+  front.querySelector(".product-desc").style.webkitLineClamp = "3";
 
   const more = document.createElement("button");
   more.className = "read-more-btn";
