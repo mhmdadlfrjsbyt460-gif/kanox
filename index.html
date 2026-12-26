@@ -1288,6 +1288,7 @@
       <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
       <h1>كَانوكس | عطور تترك أثرك</h1>
       <p>تشكيلة مختارة من العطور المستوحاة والبخور في مكان واحد.</p>
+<p style="font-size:0.78rem;">عطور كانوكس مستوحاة من أشهر الروائح العالمية، وتُعرض الصور والنوتات للتعريف بالأجواء العطرية فقط. وقد تختلف التفاصيل الدقيقة قليلاً من بشرة لأخرى.</p>
     </div>
 
     <main class="container">
@@ -2831,6 +2832,29 @@ function getMyLocation() {
   renderHomeGrid();
   renderCategoryGrid();
   renderSearchResults();
+</script>
+  <script>
+  const EXHIBITION_INFO = {
+        "معرض LAVISH": { logo: "lavish logo.jpg", text: "براند عطور إماراتي، يقدم عطوراً مستوحاة وأصلية للرجال والنساء، إلى جانب البخور والعود ومعطرات الجسم والمنزل." },
+        "معرض مزيونة": { logo: "mazyouna logo.jpg", text: "معرض في الغيضة يقدم تشكيلة من العطور والبخور ومنتجات العناية الشخصية، ليجد كلٌّ ما يناسب ذوقه." }
+  };
+
+  const oldRender = renderCategoryGrid;
+  renderCategoryGrid = function () {
+    oldRender();
+    let box = document.getElementById("exInfo");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "exInfo";
+      box.style.cssText = "text-align:center; max-width:600px; margin:10px auto 16px;";
+      document.getElementById("categoryControls").appendChild(box);
+    }
+    const info = currentCategory === "perfumes" ? EXHIBITION_INFO[currentExhibition] : null;
+    box.innerHTML = info
+      ? `<img src="${info.logo}" alt="" style="height:70px;" onerror="this.style.display='none'"><p style="font-size:0.85rem;">${info.text}</p>`
+      : "";
+  };
+  renderCategoryGrid();
 </script>
 </body>
 </html>
