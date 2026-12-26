@@ -1286,8 +1286,8 @@
       <img src="middle logo.png" alt="KANOX" class="hero-logo"
         onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
       <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
-      <h1>كَانوكس — الفخامة في كل تفصيل</h1>
-      <p>تشكيلة مختارة من العطور المستوحاة والبخور والساعات والتيشرتات في مكان واحد.</p>
+      <h1>كَانوكس | عطور تترك أثرك</h1>
+      <p>تشكيلة مختارة من العطور المستوحاة والبخور في مكان واحد.</p>
     </div>
 
     <main class="container">
@@ -1322,6 +1322,7 @@
           <div class="cat-box-title">البخور</div>
           <div class="cat-box-sub">عود ومعمول</div>
         </div>
+                <!--
         <div class="cat-box-card" data-cat="watches" onclick="openCategoryPage('watches')">
           <div class="cat-box-title">الساعات</div>
           <div class="cat-box-sub">إصدارات كَانوكس</div>
@@ -1334,6 +1335,7 @@
           <div class="cat-box-title">الأحذية</div>
           <div class="cat-box-sub">قريباً</div>
         </div>
+        -->
       </div>
 
       <div id="categoryControls">
@@ -1591,6 +1593,7 @@
         isPerfume: true,
         brand: "رجالي",
         name: "ABSOLO",
+        featured: true,
         desc: "مستوحى من GUCCI GUILTY ABSOLUTE من GUCCI؛ يجسد الفخامة الجريئة والجاذبية الترابية بلمسة دافئة يفتتح بنفحات قوية من الروائح الخشبية الدافئة ويتوسطه قلب عميق من الباتشولي الطبيعي وأشجار السرو ويستقر على قاعدة غنية من نجيل الهند والأخشاب تمنح حضوراً مهيباً وثباتاً يأسر الحواس - 100 مل",
         projection: "متوسط إلى قوي (2–3 س)",
         longevity: "8–11 س",
@@ -1606,6 +1609,7 @@
         isPerfume: true,
         brand: "رجالي",
         name: "HARMES",
+        featured: true,
         desc: "مستوحى من TERRE D'HERMES من HERMES؛ يجسد الأناقة الكلاسيكية والحضور الرصين بلمسة حمضية خشبية متوازنة يفتتح بنفحات منعشة من البرتقال ويتوسطه قلب يجمع بين الفلفل ولمسة معدنية مميزة ويستقر على قاعدة غنية من نجيل الهند والأرز والباتشولي تمنح ثباتاً أنيقاً وجاذبية هادئة - 100 مل.",
         projection: "متوسط (1.5–2.5 س)",
         longevity: "7–10 س",
@@ -1621,6 +1625,7 @@
         isPerfume: true,
         brand: "نسائي",
         name: "ENJOY",
+        featured: true,
         desc: "مستوحى من Joy من Dior؛ يجسد البهجة والانتعاش بافتتاحية منعشة من الماندرين والبرغموت وقلب فواح من الياسمين والوردة الجورية وقاعدة دافئة من المسك الأبيض وخشب الصندل لحضور مبهج وأناقة تدوم طويلاً - 50 مل.",
         projection: "هادئ إلى متوسط (1–2 س)",
         longevity: "6–8 س",
@@ -1726,6 +1731,7 @@
         isPerfume: true,
         brand: "نسائي ",
         name: "GOODNESS",
+        featured: true,
         desc: "مستوحى من Goddess من Burberry؛ يجسد الدفء والثقة بلمسة أروماتيكية فانيلا فاخرة بافتتاحية فوارة من الفانيليا واللافندر وقلب فواح من كافيار الفانيليا وقاعدة عميقة وجذابة من الفانيليا المطلقة وخشب الأرز والمسك لحضور ساحر وثبات لا يُنسى - 100 مل.",
         projection: "متوسط إلى قوي (2–3 س)",
         longevity: "9–12 س",
@@ -2698,5 +2704,129 @@ function getMyLocation() {
     renderSearchResults();
     renderCart();
   </script>
+  <style>
+  .home-banner { display: none; }
+  .home-sec { margin-bottom: 28px; }
+  .more-btn { display: block; margin: 14px auto 0; }
+  #season-tabs { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+  #season-tabs .ex-tab { min-height: 34px; padding: 4px 14px; }
+  footer {
+    background: linear-gradient(rgba(11,25,44,.88), rgba(11,25,44,.95)),
+                url("footer.jpg") center / cover no-repeat, #0B192C;
+  }
+</style>
+
+<script>
+  /* منتجات تنصح فيها: اكتب أرقام id */
+  const FEATURED_IDS = [4, 3, 25, 30, 2, 6, 22, 29];
+  const SUMMER_IDS = [4, 5, 8, 10, 11, 13, 14, 17, 18, 21, 22, 26, 29, 32];
+  const WINTER_IDS = [1, 3, 6, 7, 9, 12, 19, 23, 25, 30, 31];
+  let currentSeason = "all";
+  const openSections = {};
+
+  /* إخفاء المنتجات التجريبية والأقسام الأخرى والمكرر */
+  const seen = new Set();
+  const usedIds = new Set();
+  let maxId = Math.max(...products.map(p => p.id));
+  const clean = products.filter(p => {
+    if (!["perfumes", "bakhoor"].includes(p.category)) return false;
+    if (p.image.includes("images.unsplash.com")) return false;
+    const key = [p.category, p.exhibition, p.name.trim().toLowerCase(), p.priceSAR].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    if (usedIds.has(p.id)) p.id = ++maxId;
+    usedIds.add(p.id);
+    return true;
+  });
+  products.splice(0, products.length, ...clean);
+
+  /* الترتيب: لافيش، مزيونة، مزيونة، لافيش */
+  function mix(list) {
+    const L = list.filter(p => p.exhibition === "معرض LAVISH");
+    const M = list.filter(p => p.exhibition === "معرض مزيونة");
+    const other = list.filter(p => !L.includes(p) && !M.includes(p));
+    const result = [];
+    const pattern = [L, M, M, L];
+    for (let i = 0; L.length || M.length; i++) {
+      const first = pattern[i % 4];
+      const source = first.length ? first : (first === L ? M : L);
+      result.push(source.shift());
+    }
+    return result.concat(other);
+  }
+
+  function fill(grid, list) {
+    list.forEach(p => {
+      grid.appendChild(createProductCardElement(p));
+      if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+    });
+  }
+
+  function addSection(box, key, title, list) {
+    const sec = document.createElement("div");
+    sec.className = "home-sec";
+    sec.innerHTML = `<div class="section-head"><h2>${title}</h2></div><div class="products-grid"></div>`;
+    box.appendChild(sec);
+    fill(sec.querySelector(".products-grid"), openSections[key] ? list : list.slice(0, 4));
+    if (list.length > 4) {
+      const btn = document.createElement("button");
+      btn.className = "back-link-btn more-btn";
+      btn.innerText = openSections[key] ? "عرض أقل" : "استكشف المزيد";
+      btn.onclick = () => { openSections[key] = !openSections[key]; renderHomeGrid(); };
+      sec.appendChild(btn);
+    }
+  }
+
+  renderHomeGrid = function () {
+    const box = document.getElementById("homeGrid");
+    box.className = "";
+    box.previousElementSibling.style.display = "none";
+    box.innerHTML = "";
+    const newest = [...products].sort((a, b) => b.id - a.id).slice(0, 4);
+    const picks = products.filter(p => p.featured);
+    addSection(box, "new", "وصل حديثاً", mix(newest));
+    addSection(box, "picks", "مختارات كَانوكس", mix(picks));
+  };
+
+  /* أزرار صيفي وشتوي */
+  document.getElementById("gender-tabs").insertAdjacentHTML("afterend", `
+    <div id="season-tabs">
+      <button type="button" class="ex-tab active" data-season="all">كل المواسم</button>
+      <button type="button" class="ex-tab" data-season="صيفية">صيفية</button>
+      <button type="button" class="ex-tab" data-season="شتوية">شتوية</button>
+    </div>`);
+  document.querySelectorAll("#season-tabs button").forEach(btn => {
+    btn.onclick = () => { currentSeason = btn.dataset.season; renderCategoryGrid(); };
+  });
+
+  function seasonOf(p) {
+    if (p.season) return p.season;
+    if (SUMMER_IDS.includes(p.id)) return "صيفية";
+    if (WINTER_IDS.includes(p.id)) return "شتوية";
+    return "all";
+  }
+
+  renderCategoryGrid = function () {
+    const isPerfume = currentCategory === "perfumes";
+    document.getElementById("season-tabs").style.display = isPerfume ? "flex" : "none";
+    document.querySelectorAll("#season-tabs button").forEach(b =>
+      b.classList.toggle("active", b.dataset.season === currentSeason));
+    const list = products.filter(p => {
+      if (p.category !== currentCategory) return false;
+      if (!isPerfume) return true;
+      if (currentExhibition !== "all" && p.exhibition !== currentExhibition) return false;
+      if (currentGender !== "all" && ![currentGender, "unisex"].includes(detectGender(p))) return false;
+      const s = seasonOf(p);
+      return currentSeason === "all" || s === "all" || s === currentSeason;
+    });
+    const grid = document.getElementById("categoryGrid");
+    grid.innerHTML = list.length ? "" : `<div style="grid-column:1/-1; text-align:center; padding:32px;">قريباً.. منتجات جديدة</div>`;
+    fill(grid, mix(list));
+  };
+
+  renderHomeGrid();
+  renderCategoryGrid();
+  renderSearchResults();
+</script>
 </body>
 </html>
