@@ -2760,6 +2760,42 @@ addToCart = function (productId, btnEl, fromBackFace = false) {
   document.body.appendChild(box);
   box.showModal();
 };
+    const createCardOriginal = createProductCardElement;
+createProductCardElement = function (p) {
+  const card = createCardOriginal(p);
+  const front = card.querySelector(".product-card");
+  front.querySelectorAll(".product-brand, .perf-specs, .read-more-btn, .exhibition-strip, .old-price, .product-desc + div:not(.price-row)")
+    .forEach(el => el.remove());
+  front.querySelector(".product-desc").style.webkitLineClamp = "2";
+
+  const more = document.createElement("button");
+  more.className = "read-more-btn";
+  more.textContent = "تفاصيل أكثر ›";
+  more.onclick = () => showDetails(p);
+  front.querySelector(".price-row").before(more);
+  return card;
+};
+
+function showDetails(p) {
+  const box = document.createElement("dialog");
+  box.style.cssText = "margin:auto; border:none; border-radius:14px; padding:18px; width:min(92vw,380px); font-family:Cairo,sans-serif; direction:rtl;";
+  box.innerHTML = `
+    <h3>${p.name}</h3>
+    <p style="margin:8px 0">${p.desc}</p>
+    <p>${[p.brand, p.exhibition].filter(Boolean).join(" • ")}</p>
+    ${p.longevity ? `<p>الثبات: ${p.longevity}</p>` : ""}
+    ${p.projection ? `<p>الفوحان: ${p.projection}</p>` : ""}
+    <p style="font-weight:800; margin:8px 0">${formatPrice(p.priceSAR)}</p>
+    <button class="add-btn">إغلاق</button>`;
+  box.querySelector("button").onclick = () => box.close();
+  box.addEventListener("close", () => box.remove());
+  document.body.appendChild(box);
+  box.showModal();
+}
+
+renderHomeGrid();
+renderCategoryGrid();
+renderSearchResults();
   </script>
   <style>
   .home-banner { display: none; }
