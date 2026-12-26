@@ -2953,7 +2953,9 @@ updateCartCount = function () {
   const n = getPerfumeCount();
   const rem = FREE_DELIVERY_PERFUMES - n;
   const t = document.getElementById("topDeliveryToast");
-  if (n === 0) return t.classList.remove("show");
+    const before = Number(t.dataset.count || 0);
+  t.dataset.count = n;
+  if (n === 0 || (rem <= 0 && before >= FREE_DELIVERY_PERFUMES)) return t.classList.remove("show");
 
   const words = rem === 1 ? "عطر واحد" : rem === 2 ? "عطرين" : rem + " عطور";
   t.textContent = rem > 0
