@@ -2710,6 +2710,56 @@ function getMyLocation() {
     renderCategoryGrid();
     renderSearchResults();
     renderCart();
+    // أسعار مزيونة شاملة العلبة (باليمني) - غيرها بعد ما تستفسر
+const MAZ_PRICES_YER = { 30: 10000, 50: 10000, 100: 10000 };
+
+const addToCartOriginal = addToCart;
+addToCart = function (productId, btnEl, fromBackFace = false) {
+  const product = products.find(p => p.id === productId);
+  if (!product || product.exhibition !== "معرض مزيونة" || !product.isPerfume) {
+    return addToCartOriginal(productId, btnEl, fromBackFace);
+  }
+
+  const saved = bottleSelectionByProduct[productId];
+  const bottle = saved && MAZYOUNA_BOTTLES.find(b => b.id === saved.bottleId);
+
+  const add = size => {
+    bottleSelectionByProduct[productId] = {
+      bottleId: bottle ? bottle.id : "any",
+      bottleLabel: bottle ? bottle.label : "علبة",
+      size,
+      extraSAR: MAZ_PRICES_YER[size] / 400 - product.priceSAR
+    };
+    addToCartOriginal(productId, btnEl, fromBackFace);
+    if (saved) bottleSelectionByProduct[productId] = saved;
+    else delete bottleSelectionByProduct[productId];
+  };
+
+  if (fromBackFace && saved) return add(saved.size);
+
+  const box = document.createElement("dialog");
+  box.style.cssText = "margin:auto; border:none; border-radius:14px; padding:18px; width:min(90vw,320px); font-family:Cairo,sans-serif; direction:rtl;";
+  box.innerHTML = `<h3 style="margin-bottom:10px">اختر حجم العلبة</h3>`;
+
+  (bottle ? bottle.sizes : [30, 50, 100]).forEach(size => {
+    const b = document.createElement("button");
+    b.className = "add-btn";
+    b.style.marginBottom = "8px";
+    b.textContent = `${size} مل - ${formatPrice(MAZ_PRICES_YER[size] / 400)}`;
+    b.onclick = () => { box.close(); add(size); };
+    box.appendChild(b);
+  });
+
+  const cancel = document.createElement("button");
+  cancel.className = "back-link-btn";
+  cancel.textContent = "إلغاء";
+  cancel.onclick = () => box.close();
+  box.appendChild(cancel);
+
+  box.addEventListener("close", () => box.remove());
+  document.body.appendChild(box);
+  box.showModal();
+};
   </script>
   <style>
   .home-banner { display: none; }
