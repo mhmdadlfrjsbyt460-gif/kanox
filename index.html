@@ -1390,6 +1390,12 @@
             <option value="دول الخليج (دفع مسبق)">دول الخليج (دفع مسبق)</option>
           </select>
         </div>
+        <div class="city-select-box">
+  <label for="locationNote">وصف موقعك بالضبط (اختياري):</label>
+  <input type="text" id="locationNote" placeholder="مثال: بجانب مسجد الحي، بيت أبيض" style="width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--border-color); background:var(--cream); color:var(--navy); font-family:'Cairo',sans-serif; font-weight:700;" />
+  <button type="button" id="locBtn" onclick="getMyLocation()" style="margin-top:8px; width:100%; min-height:42px; border-radius:10px; border:1.5px solid var(--navy); background:var(--card-bg); color:var(--navy); font-family:'Cairo',sans-serif; font-weight:800; cursor:pointer;">📍 حدد موقعي من الجوال (اختياري)</button>
+  <div id="locStatus" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;"></div>
+</div>
 
         <div class="summary-line">
           <span>مجموع المنتجات:</span>
@@ -2630,6 +2636,31 @@
       clearTimeout(topToastTimer);
       topToastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
+    let customerLocationLink = "";
+
+function getMyLocation() {
+  const status = document.getElementById("locStatus");
+  const btn = document.getElementById("locBtn");
+  if (!navigator.geolocation) {
+    status.innerText = "جوالك لا يدعم تحديد الموقع، اكتب وصف مكانك في الخانة.";
+    return;
+  }
+  status.innerText = "جاري تحديد موقعك...";
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      customerLocationLink = "https://www.google.com/maps?q=" + lat + "," + lng;
+      status.innerText = "تم تحديد موقعك ✓";
+      btn.innerText = "📍 تم تحديد الموقع (اضغط لتحديثه)";
+    },
+    function () {
+      customerLocationLink = "";
+      status.innerText = "ما قدرنا نحدد موقعك. اكتب وصف مكانك في الخانة.";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
+}
 
     function sendToWhatsApp() {
       if (cart.length === 0) {
@@ -2651,6 +2682,9 @@
 
       lines.push("");
       lines.push(`الوجهة: ${city}`);
+            const locNote = document.getElementById("locationNote").value.trim();
+      if (locNote) lines.push(`وصف الموقع: ${locNote}`);
+      if (customerLocationLink) lines.push(`الموقع على الخريطة: ${customerLocationLink}`);
       lines.push(`مجموع المنتجات: ${formatPrice(subtotalSAR)}`);
       lines.push(`رسوم التوصيل / الشحن: ${deliverySAR === 0 && city === "الغيضة" ? "مجاني" : formatPrice(deliverySAR)}`);
       lines.push(`الإجمالي: ${formatPrice(totalSAR)}`);
