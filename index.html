@@ -3162,6 +3162,14 @@ updateCartCount = function () {
   clearTimeout(t.timer);
   t.timer = setTimeout(() => t.classList.remove("show"), 3500);
 };
+    const renderCategoryOriginal = renderCategoryGrid;
+renderCategoryGrid = function () {
+  renderCategoryOriginal();
+  const n = document.querySelectorAll("#categoryGrid .product-card-flip").length;
+  document.getElementById("activeCategoryTitle").textContent =
+    `${CATEGORY_LABELS[currentCategory]} (${n})`;
+};
+renderCategoryGrid();
 </script>
 </body>
 </html>
