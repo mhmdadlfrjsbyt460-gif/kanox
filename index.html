@@ -3301,5 +3301,165 @@ renderCategoryGrid();
   renderCategoryGrid();
   renderSearchResults();
 </script>
+<script>
+  /* لأي عطر مخمّر: أضف داخله سطر  fermentedPrice: 22000,  */
+  let onlyFermented = false;
+  const fermentedOn = {};
+
+  /* عطر تجريبي */
+  products.push({
+    id: 100,
+    category: "perfumes",
+    exhibition: "معرض مزيونة",
+    isPerfume: true,
+    brand: "للجنسين",
+    name: "الجوكر",
+    desc: "عطر دافئ وغامض، يفتتح بالبرغموت والهيل، وقلبه ورد وعنبر، ويستقر على العود والفانيليا.",
+    priceSAR: 25,
+    fermentedPrice: 22000,
+    image: "apphead.jpg"
+  });
+
+  /* 1) زر يونيسكس */
+  const genderBox = document.getElementById("gender-tabs");
+  const uni = genderBox.lastElementChild.cloneNode(true);
+  uni.textContent = "يونيسكس";
+  uni.removeAttribute("onclick");
+  uni.onclick = () => setGender("unisex");
+  genderBox.appendChild(uni);
+
+  setGender = function (gender) {
+    currentGender = gender;
+    const vals = ["all", "male", "female", "unisex"];
+    genderBox.querySelectorAll("button").forEach((btn, i) => {
+      const on = vals[i] === gender;
+      btn.style.background = on ? "#0f172a" : "#f8f5f0";
+      btn.style.color = on ? "#f8f5f0" : "#0f172a";
+    });
+    renderCategoryGrid();
+  };
+
+  /* 2) قائمة المواسم + زر المخمّرة */
+  document.getElementById("season-tabs").innerHTML = `
+    <select id="seasonSelect" class="ex-tab">
+      <option value="all">كل المواسم</option>
+      <option value="صيفية">صيفية</option>
+      <option value="شتوية">شتوية</option>
+    </select>
+    <button type="button" class="ex-tab active" id="fermAll">كل العطور</button>
+    <button type="button" class="ex-tab" id="fermentBtn">المخمّرة فقط</button>`;
+  document.getElementById("seasonSelect").onchange = e => {
+    currentSeason = e.target.value;
+    renderCategoryGrid();
+  };
+  const fermentBtn = document.getElementById("fermentBtn");
+  function setFermentFilter(on) {
+    onlyFermented = on;
+    products.forEach(p => { if (p.fermentedPrice) fermentedOn[p.id] = on; });
+    renderHomeGrid();
+    renderCategoryGrid();
+    renderSearchResults();
+  }
+  const fermAll = document.getElementById("fermAll");
+  fermAll.onclick = () => setFermentFilter(false);
+  fermentBtn.onclick = () => setFermentFilter(true);
+
+  /* 3) رجوع كلمة رجالي / نسائي فوق اسم العطر */
+  const cardBeforeGender = createProductCardElement;
+  createProductCardElement = function (p) {
+    const card = cardBeforeGender(p);
+    const label = getGenderDisplayLabel(p);
+    const name = card.querySelector(".product-card .product-name");
+    if (label && name && !card.querySelector(".product-card .product-brand")) {
+      name.insertAdjacentHTML("beforebegin", `<div class="product-brand">${label}</div>`);
+    }
+    return card;
+  };
+
+  /* 4) كبسولة عادي / مخمّر */
+  function paintFerment(card, p) {
+    const on = !!fermentedOn[p.id];
+    const [normalBtn, fermBtn] = card.querySelectorAll(".ferment-switch button");
+    normalBtn.style.background = on ? "transparent" : "#0B192C";
+    normalBtn.style.color = on ? "#0B192C" : "#F5F2EB";
+    fermBtn.style.background = on ? "linear-gradient(135deg,#FBE7A1,#C9A24B)" : "transparent";
+    fermBtn.style.color = "#3A2A05";
+    card.querySelector(".medal").textContent = on ? "★" : "مخمّر";
+    card.querySelector(".product-card").style.boxShadow =
+      on ? "0 0 0 2px #C9A24B, 0 0 18px rgba(201,162,75,.55)" : "";
+    card.querySelector(".ferment-note").style.display = on ? "block" : "none";
+    card.querySelector(".current-price").textContent =
+      formatPrice(on ? p.fermentedPrice / 400 : p.priceSAR);
+  }
+
+  const cardBeforeFerment = createProductCardElement;
+  createProductCardElement = function (p) {
+    const card = cardBeforeFerment(p);
+    if (!p.fermentedPrice) return card;
+    const front = card.querySelector(".product-card");
+    front.insertAdjacentHTML("beforeend",
+      `<span class="medal" style="position:absolute; top:6px; right:6px; width:34px; height:34px; border-radius:50%; border:3px double #7A5A14; background:radial-gradient(circle,#FBE7A1,#C9A24B); color:#3A2A05; font-size:0.5rem; font-weight:800; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:4;"></span>`);
+    front.querySelector(".product-desc").insertAdjacentHTML("afterend",
+      `<p class="ferment-note" style="font-size:0.75rem; font-weight:800; color:#8A6D34;">مخمّر لمدة شهر: أقوى وأثبت</p>`);
+    const btnCss = "flex:1; border:none; padding:6px 0; font-family:Cairo,sans-serif; font-weight:800; font-size:0.82rem; cursor:pointer;";
+    front.querySelector(".price-row").insertAdjacentHTML("beforebegin",
+      `<div class="ferment-switch" style="display:flex; border:1.5px solid #0B192C; border-radius:999px; overflow:hidden; margin:4px 0 10px;">
+         <button type="button" style="${btnCss}">عادي</button>
+         <button type="button" style="${btnCss}">مخمّر</button>
+       </div>`);
+    const pick = on => {
+      fermentedOn[p.id] = on;
+      document.querySelectorAll(`.product-card-flip[data-flip-id="${p.id}"]`)
+        .forEach(c => paintFerment(c, p));
+      front.animate([{ opacity: 0.4 }, { opacity: 1 }], 300);
+    };
+    const [normalBtn, fermBtn] = front.querySelectorAll(".ferment-switch button");
+    normalBtn.onclick = () => pick(false);
+    fermBtn.onclick = () => pick(true);
+    paintFerment(card, p);
+    return card;
+  };
+
+  document.getElementById("categoryControls").insertAdjacentHTML("beforeend",
+    `<p style="text-align:center; font-size:0.8rem; font-weight:700; color:#8A6D34;">بعض العطور متوفرة مخمّرة، ابحث عن الوسام الذهبي</p>`);
+
+  const detailsBeforeFerment = showDetails;
+  showDetails = function (p) {
+    detailsBeforeFerment(fermentedOn[p.id]
+      ? { ...p, priceSAR: p.fermentedPrice / 400, desc: p.desc + " (مخمّر لمدة شهر)" }
+      : p);
+  };
+
+  const addBeforeFerment = addToCart;
+  addToCart = function (id, btn, fromBack = false) {
+    if (!fermentedOn[id]) return addBeforeFerment(id, btn, fromBack);
+    const p = products.find(x => x.id === id);
+    const key = `${id}__fermented`;
+    const item = cart.find(x => x.cartKey === key);
+    if (item) item.qty += 1;
+    else cart.push({ ...p, name: `${p.name} (مخمّر)`, cartKey: key, bottle: null,
+                     unitPriceSAR: p.fermentedPrice / 400, qty: 1 });
+    updateCartCount();
+    renderCart();
+    showToast(`تمت إضافة "${p.name}" المخمّر`);
+  };
+
+  const gridBeforeFerment = renderCategoryGrid;
+  renderCategoryGrid = function () {
+    gridBeforeFerment();
+    document.getElementById("seasonSelect").value = currentSeason;
+    fermentBtn.classList.toggle("active", onlyFermented);
+    fermAll.classList.toggle("active", !onlyFermented);
+    if (!onlyFermented || currentCategory !== "perfumes") return;
+    const cards = [...document.querySelectorAll("#categoryGrid .product-card-flip")];
+    cards.forEach(c => { if (!products.find(p => p.id == c.dataset.flipId)?.fermentedPrice) c.remove(); });
+    const n = document.querySelectorAll("#categoryGrid .product-card-flip").length;
+    document.getElementById("activeCategoryTitle").textContent = `قسم العطور (${n})`;
+  };
+
+  renderHomeGrid();
+  renderCategoryGrid();
+  renderSearchResults();
+</script>
 </body>
 </html>
