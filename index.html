@@ -3171,8 +3171,7 @@ renderCategoryGrid = function () {
 };
 renderCategoryGrid();
 </script>
-</body>
-  <script>
+<script>
   /* لأي عطر مخمّر: أضف داخله سطر  fermentedPrice: 22000,  */
   let onlyFermented = false;
   const fermentedOn = {};
@@ -3217,18 +3216,23 @@ renderCategoryGrid();
       <option value="صيفية">صيفية</option>
       <option value="شتوية">شتوية</option>
     </select>
-    <button type="button" class="ex-tab active" id="fermAll">كل العطور</button> <button type="button" class="ex-tab" id="fermentBtn">المخمّرة فقط</button>
+    <button type="button" class="ex-tab active" id="fermAll">كل العطور</button>
+    <button type="button" class="ex-tab" id="fermentBtn">المخمّرة فقط</button>`;
   document.getElementById("seasonSelect").onchange = e => {
     currentSeason = e.target.value;
     renderCategoryGrid();
   };
   const fermentBtn = document.getElementById("fermentBtn");
-  document.getElementById("fermAll").onclick = () => {     onlyFermented = false;     products.forEach(p => { fermentedOn[p.id] = false; });     document.getElementById("fermAll").classList.add("active");     renderHomeGrid(); renderCategoryGrid(); renderSearchResults();   };   fermentBtn.onclick = () => {     onlyFermented = true;     document.getElementById("fermAll").classList.remove("active");
-    products.forEach(p => { if (p.fermentedPrice) fermentedOn[p.id] = onlyFermented; });
+  function setFermentFilter(on) {
+    onlyFermented = on;
+    products.forEach(p => { if (p.fermentedPrice) fermentedOn[p.id] = on; });
     renderHomeGrid();
     renderCategoryGrid();
     renderSearchResults();
-  };
+  }
+  const fermAll = document.getElementById("fermAll");
+  fermAll.onclick = () => setFermentFilter(false);
+  fermentBtn.onclick = () => setFermentFilter(true);
 
   /* 3) الوسام الذهبي */
   function paintFerment(card, p) {
@@ -3285,6 +3289,7 @@ renderCategoryGrid();
     gridBeforeFerment();
     document.getElementById("seasonSelect").value = currentSeason;
     fermentBtn.classList.toggle("active", onlyFermented);
+    fermAll.classList.toggle("active", !onlyFermented);
     if (!onlyFermented || currentCategory !== "perfumes") return;
     const cards = [...document.querySelectorAll("#categoryGrid .product-card-flip")];
     cards.forEach(c => { if (!products.find(p => p.id == c.dataset.flipId)?.fermentedPrice) c.remove(); });
@@ -3296,5 +3301,5 @@ renderCategoryGrid();
   renderCategoryGrid();
   renderSearchResults();
 </script>
-
+</body>
 </html>
