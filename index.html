@@ -2959,7 +2959,7 @@ addToCart = function (productId, btnEl, fromBackFace = false) {
 createProductCardElement = function (p) {
   const card = createCardOriginal(p);
   const front = card.querySelector(".product-card");
-  front.querySelectorAll(".product-brand, .perf-specs, .read-more-btn, .exhibition-strip, .old-price, .product-desc + div:not(.price-row)")
+  front.querySelectorAll(".perf-specs, .read-more-btn, .exhibition-strip, .old-price, .product-desc + div:not(.price-row)")
     .forEach(el => el.remove());
   front.querySelector(".product-desc").style.webkitLineClamp = "3";
 
