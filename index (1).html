@@ -1,0 +1,3599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KANOX</title>
+  <meta name="application-name" content="KANOX" />
+  <meta name="apple-mobile-web-app-title" content="KANOX" />
+  <link rel="icon" type="image/png" href="apphead.jpg" />
+  <link rel="apple-touch-icon" href="apphead.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-light: #152842;
+      --cream: #F5F2EB;
+      --cream-dark: #EAE4D7;
+      --card-bg: #FFFFFF;
+      --gold-accent: #B89758;
+      --warm-amber: #D9822B;
+      --success-green: #1E7E48;
+      --text-muted: #5C6672;
+      --border-color: rgba(11, 25, 44, 0.12);
+      --tab-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+      --fly-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 104px;
+    }
+
+    .top-bar {
+      background-color: var(--navy);
+      color: var(--cream);
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .top-delivery-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-150%);
+      background-color: var(--navy);
+      color: var(--cream);
+      border: 1px solid rgba(245, 242, 235, 0.25);
+      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.28);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 9500;
+      opacity: 0;
+      transition: transform 0.3s var(--tab-ease), opacity 0.3s var(--tab-ease), box-shadow 0.3s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .top-delivery-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .top-delivery-toast.unlocked {
+      border-color: #2ECC71;
+      box-shadow: 0 0 20px rgba(30, 126, 72, 0.45);
+    }
+
+    header {
+      background-color: rgba(245, 242, 235, 0.96);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title .ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-title .en {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .currency-btn {
+      background: transparent;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      padding: 6px 12px;
+      min-height: 40px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .currency-btn:hover {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .cart-btn {
+      background: var(--navy);
+      color: var(--cream);
+      border: none;
+      padding: 8px 15px;
+      min-height: 44px;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.25s;
+      will-change: transform;
+    }
+
+    .cart-btn:hover {
+      background: var(--navy-light);
+    }
+
+    .cart-count {
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    @keyframes cartJellyBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.2); }
+      65% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+
+    .cart-btn.bounce {
+      animation: cartJellyBounce 300ms var(--tab-ease);
+    }
+
+    .page-view {
+      display: none;
+      animation: pageFadeIn 240ms var(--tab-ease);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      padding: 28px 5% 18px;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 0 auto 12px;
+      display: block;
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.08);
+    }
+
+    .hero-fallback-badge {
+      display: none;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: var(--cream);
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.12);
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+
+    .home-banner {
+      max-width: 1200px;
+      margin: 0 auto 18px;
+      padding: 14px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--gold-accent);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .home-banner strong {
+      font-size: 0.92rem;
+      color: var(--navy);
+    }
+
+    .home-banner span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .section-head {
+      max-width: 1200px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .back-link-btn {
+      background: var(--card-bg);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .categories-boxes-grid {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .cat-box-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.22s var(--tab-ease), border-color 0.22s var(--tab-ease), box-shadow 0.22s var(--tab-ease);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-box-card:hover,
+    .cat-box-card.active {
+      border-color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(11, 25, 44, 0.08);
+    }
+
+    .cat-box-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .cat-box-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .exhibitions-bar {
+      display: none;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .exhibitions-bar.show {
+      display: flex;
+    }
+
+    .ex-tab {
+      min-height: 40px;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--navy);
+      background: var(--card-bg);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 220ms var(--tab-ease);
+    }
+
+    .ex-tab.active,
+    .ex-tab:hover {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .search-box {
+      max-width: 520px;
+      margin: 0 auto 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-color);
+      background: var(--card-bg);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      color: var(--navy);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--navy);
+    }
+
+    .quick-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .quick-chip {
+      background: var(--card-bg);
+      color: var(--navy);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 5% 24px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card-flip {
+      perspective: 1200px;
+      position: relative;
+      min-height: 495px;
+      height: 100%;
+      transition: transform 0.28s var(--tab-ease), filter 0.28s var(--tab-ease);
+    }
+
+    .product-card-flip:hover,
+    .product-card-flip:focus-within,
+    .product-card-flip.is-flipped {
+      transform: translateY(-6px);
+      filter: drop-shadow(0 14px 28px rgba(11, 25, 44, 0.22));
+    }
+
+    .product-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s var(--tab-ease);
+      transform-style: preserve-3d;
+    }
+
+    .product-card-flip.is-flipped .product-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.1);
+    }
+
+    .flip-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 242, 235, 0.45);
+      background: rgba(11, 25, 44, 0.88);
+      color: var(--cream);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .card-back .flip-btn {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      gap: 5px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 34px;
+    }
+
+    .back-selected-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+      background: var(--cream);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .bottle-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 8px;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bottle-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bottle-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 6px;
+      background: var(--cream);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .bottle-slide.selected {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 2px rgba(184, 151, 88, 0.35);
+    }
+
+    .bottle-slide img {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .bottle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .bottle-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .size-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .size-btn {
+      border: 1.5px solid var(--border-color);
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 7px 4px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+    }
+
+    .size-btn .ml-top {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .size-btn .price-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .size-btn.active {
+      background: var(--navy);
+      color: var(--cream);
+      border-color: var(--navy);
+    }
+
+    .size-btn.active .price-sub {
+      color: var(--cream-dark);
+    }
+
+    .size-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: #e5e2da;
+    }
+
+    .back-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      border-right: 3px solid var(--gold-accent);
+      padding: 6px 8px;
+      border-radius: 6px;
+      line-height: 1.45;
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      object-fit: cover;
+      background-color: var(--cream);
+      display: block;
+    }
+
+    .exhibition-strip {
+      background-color: var(--cream);
+      color: var(--navy);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .product-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-brand {
+      font-size: 0.78rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-desc.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+
+    .read-more-btn {
+      background: none;
+      border: none;
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 8px;
+      align-self: flex-start;
+      text-decoration: underline;
+    }
+
+    .perf-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .perf-spec-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--cream);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 3px 8px;
+      line-height: 1.3;
+    }
+
+    .orders-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      margin-top: auto;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .current-price {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .old-price {
+      font-size: 0.86rem;
+      color: #9AA2AC;
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px;
+      background-color: var(--navy);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background-color: var(--navy-light);
+    }
+
+    .flying-product {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 10px 24px rgba(11, 25, 44, 0.28);
+      will-change: transform, opacity;
+    }
+
+    .cart-page-wrap {
+      max-width: 720px;
+      margin: 18px auto 0;
+      padding: 0 5%;
+    }
+
+    .cart-page-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(11, 25, 44, 0.05);
+    }
+
+    .ghaydah-progress-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .ghaydah-progress-card.unlocked {
+      border-color: var(--success-green);
+    }
+
+    .ghaydah-progress-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 9px;
+      background-color: var(--cream-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--warm-amber);
+      border-radius: 999px;
+      transition: width 350ms var(--tab-ease), background-color 350ms ease;
+    }
+
+    .progress-bar-fill.complete {
+      background-color: var(--success-green);
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      background: var(--cream);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-details h4 {
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-details p {
+      font-size: 0.78rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    .cart-item-details span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: var(--card-bg);
+      color: var(--navy);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .city-select-box {
+      margin-bottom: 12px;
+    }
+
+    .city-select-box label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .city-select-box select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: var(--cream);
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .free-delivery-badge {
+      color: var(--success-green);
+      font-weight: 800;
+    }
+
+    .delivery-tip {
+      font-size: 0.82rem;
+      color: var(--warm-amber);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.14rem;
+      font-weight: 800;
+      margin: 10px 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .shipping-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--cream);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .whatsapp-checkout {
+      width: 100%;
+      min-height: 46px;
+      padding: 13px;
+      background-color: #1E7E48;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .support-wrap {
+      max-width: 680px;
+      margin: 18px auto 0;
+      padding: 0 5%;
+    }
+
+    .support-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .support-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--cream);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 800;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .support-link:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .support-link small {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .floating-nav-wrap {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(94vw, 540px);
+      z-index: 400;
+      pointer-events: none;
+    }
+
+    .floating-nav {
+      pointer-events: auto;
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 242, 235, 0.16);
+      border-radius: 26px;
+      padding: 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      box-shadow: 0 14px 34px rgba(11, 25, 44, 0.32);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: rgba(245, 242, 235, 0.72);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 52px;
+      transition: color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--cream);
+      background: rgba(245, 242, 235, 0.12);
+    }
+
+    .nav-center-cart {
+      position: relative;
+      margin-top: -22px;
+      background: var(--gold-accent);
+      color: var(--navy);
+      border: 4px solid var(--cream);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      justify-self: center;
+      box-shadow: 0 8px 20px rgba(11, 25, 44, 0.28);
+      font-weight: 800;
+    }
+
+    .nav-center-cart.active {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .nav-cart-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    footer {
+      background-color: var(--navy);
+      color: var(--cream);
+      text-align: center;
+      padding: 36px 5%;
+      margin-top: 28px;
+    }
+
+    footer .footer-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      max-width: 550px;
+      margin: 0 auto 14px;
+    }
+
+    .footer-direct-wa {
+      display: inline-block;
+      color: var(--navy);
+      background: var(--cream);
+      padding: 8px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: var(--cream);
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      z-index: 500;
+    }
+
+    .toast.show {
+      opacity: 1;
+      bottom: 96px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 4%;
+        gap: 8px;
+      }
+
+      .brand {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-title .ar {
+        font-size: 1.15rem;
+      }
+
+      .brand-title .en {
+        font-size: 0.65rem;
+        letter-spacing: 1.5px;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+
+      .currency-btn {
+        flex: 1 1 auto;
+        padding: 6px 8px;
+        font-size: 0.74rem;
+        white-space: nowrap;
+        min-height: 38px;
+      }
+
+      .cart-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        min-height: 38px;
+        flex-shrink: 0;
+      }
+
+      .hero h1 {
+        font-size: 19px !important;
+        white-space: nowrap !important;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .product-card-flip {
+        min-height: 450px;
+      }
+
+      .bottle-slide img {
+        height: 125px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    عطور مستوحاة من ارقى البراندات العالمية . توصيل داخل المهرة وشحن لدول الخليج (الدفع المسبق لطلبات الخليج)
+  </div>
+
+  <div class="top-delivery-toast" id="topDeliveryToast" role="status" aria-live="polite"></div>
+
+  <header>
+    <a href="#" class="brand" onclick="switchPage('home'); return false;">
+      <img src="apphead.jpg" alt="KANOX" onerror="this.style.display='none';" />
+      <div class="brand-title">
+        <span class="ar">كَانوكس</span>
+        <span class="en">KANOX</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <button class="currency-btn" id="currencyToggle" onclick="toggleCurrency()">
+        العملة: ر.ي (YER)
+      </button>
+      <button class="currency-btn" onclick="location.reload(true)">
+        تحديث ↻
+      </button>
+      <button class="cart-btn" id="cartBtn" onclick="switchPage('cart')">
+        <span>السلة</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-view active" id="page-home">
+    <div class="hero">
+      <img src="middle logo.png" alt="KANOX" class="hero-logo"
+        onerror="this.style.display='none'; document.getElementById('heroFallback').style.display='flex';" />
+      <div class="hero-fallback-badge" id="heroFallback">KANOX</div>
+      <h1>كَانوكس | عطور تترك أثرك</h1>
+      <p>تشكيلة مختارة من العطور المستوحاة والبخور في مكان واحد.</p>
+<p style="font-size:0.8rem; color:#8A6D34; max-width:600px; margin:14px auto; padding:0 16px; text-align:center; line-height:1.8;">
+   عطورنا مستوحاة من أشهر الروائح العالمية، والصور والنوتات تقرّب لك أجواء العطر. وقد تختلف رائحته قليلاً من بشرة لأخرى.
+</p>
+    </div>
+
+    <main class="container">
+      <div class="home-banner">
+        <div>
+          <strong>توصيل مجاني داخل الغيضة عند طلب 3 عطور أو أكثر</strong><br>
+          <span>تصفح تشكيلة مختلطة من منتجات المتجر أو انتقل للأقسام لاختيار المعرض.</span>
+        </div>
+        <button type="button" class="back-link-btn" onclick="switchPage('categories')">تصفح الأقسام</button>
+      </div>
+
+      <div class="section-head">
+        <h2>مختارات المتجر</h2>
+      </div>
+      <div class="products-grid" id="homeGrid"></div>
+    </main>
+  </section>
+
+  <section class="page-view" id="page-categories">
+    <main class="container" style="padding-top: 22px;">
+      <div class="section-head">
+        <h2>أقسام المتجر</h2>
+        <button type="button" class="back-link-btn" onclick="switchPage('home')">الرئيسية</button>
+      </div>
+
+      <div class="categories-boxes-grid" id="categoriesBoxes">
+        <div class="cat-box-card active" data-cat="perfumes" onclick="openCategoryPage('perfumes')">
+          <div class="cat-box-title">العطور</div>
+          <div class="cat-box-sub">LAVISH • مزيونة</div>
+        </div>
+        <div class="cat-box-card" data-cat="bakhoor" onclick="openCategoryPage('bakhoor')">
+          <div class="cat-box-title">البخور</div>
+          <div class="cat-box-sub">عود ومعمول</div>
+        </div>
+                <!--
+        <div class="cat-box-card" data-cat="watches" onclick="openCategoryPage('watches')">
+          <div class="cat-box-title">الساعات</div>
+          <div class="cat-box-sub">إصدارات كَانوكس</div>
+        </div>
+        <div class="cat-box-card" data-cat="tshirts" onclick="openCategoryPage('tshirts')">
+          <div class="cat-box-title">التيشرتات</div>
+          <div class="cat-box-sub">أوفرسايز</div>
+        </div>
+        <div class="cat-box-card" data-cat="shoes" onclick="openCategoryPage('shoes')">
+          <div class="cat-box-title">الأحذية</div>
+          <div class="cat-box-sub">قريباً</div>
+        </div>
+        -->
+      </div>
+
+      <div id="categoryControls">
+        <div class="exhibitions-bar show" id="exhibitionsBar">
+          <button class="ex-tab active" data-ex="all" onclick="selectExhibition('all')">الكل</button>
+          <button class="ex-tab" data-ex="معرض LAVISH" onclick="selectExhibition('معرض LAVISH')">معرض LAVISH</button>
+          <button class="ex-tab" data-ex="معرض مزيونة" onclick="selectExhibition('معرض مزيونة')">معرض مزيونة</button>
+        </div>
+
+        <div id="gender-tabs" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:10px 0;">
+          <button type="button" onclick="setGender('all')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#0f172a; color:#f8f5f0; cursor:pointer;">الكل</button>
+          <button type="button" onclick="setGender('male')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">رجالي</button>
+          <button type="button" onclick="setGender('female')" style="padding:6px 14px; border-radius:999px; border:1px solid #0f172a; background:#f8f5f0; color:#0f172a; cursor:pointer;">نسائي</button>
+        </div>
+
+        <div id="mazyona-note" style="display:none; background:#f8f5f0; border-right:4px solid #0f172a; padding:12px 16px; margin:10px auto; max-width:600px; border-radius:8px; font-size:13px; color:#0f172a; line-height:1.6; text-align:right;">
+          <strong>اختر علبتك مرّة واحدة:</strong> عند أول طلب تختار حجم العلبة مع العطر. احتفظ بها لإعادة التعبئة مستقبلاً بسعر العطر فقط (بدون رسوم العلبة).
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 id="activeCategoryTitle">قسم العطور</h2>
+      </div>
+      <div class="products-grid" id="categoryGrid"></div>
+    </main>
+  </section>
+
+  <section class="page-view" id="page-cart">
+    <div class="cart-page-wrap">
+      <div class="cart-page-card">
+        <div class="cart-header">
+          <h3>سلة مشترياتك</h3>
+          <button type="button" class="back-link-btn" onclick="switchPage('home')">متابعة التسوق</button>
+        </div>
+
+        <div class="ghaydah-progress-card" id="ghaydahProgressCard">
+          <div class="ghaydah-progress-text" id="ghaydahProgressText"></div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="ghaydahProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="city-select-box">
+          <label for="citySelect">اختر المدينة / الوجهة:</label>
+          <select id="citySelect" onchange="renderCart()">
+            <option value="الغيضة">الغيضة</option>
+            <option value="ضبوت">ضبوت</option>
+            <option value="هروت">هروت</option>
+            <option value="حصوين">حصوين</option>
+            <option value="قشن">قشن</option>
+            <option value="باقي مناطق المهرة">باقي مناطق المهرة</option>
+            <option value="دول الخليج (دفع مسبق)">دول الخليج (دفع مسبق)</option>
+          </select>
+        </div>
+        <div class="city-select-box">
+  <label for="locationNote">وصف موقعك بالضبط (اختياري):</label>
+  <input type="text" id="locationNote" placeholder="مثال: بجانب مسجد الحي، بيت أبيض" style="width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--border-color); background:var(--cream); color:var(--navy); font-family:'Cairo',sans-serif; font-weight:700;" />
+  <button type="button" id="locBtn" onclick="getMyLocation()" style="margin-top:8px; width:100%; min-height:42px; border-radius:10px; border:1.5px solid var(--navy); background:var(--card-bg); color:var(--navy); font-family:'Cairo',sans-serif; font-weight:800; cursor:pointer;">📍 حدد موقعي من الجوال (اختياري)</button>
+  <div id="locStatus" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;"></div>
+</div>
+
+        <div class="summary-line">
+          <span>مجموع المنتجات:</span>
+          <span id="cartSubtotal">0</span>
+        </div>
+
+        <div class="summary-line">
+          <span>رسوم التوصيل / الشحن:</span>
+          <span id="deliveryFeeText">0</span>
+        </div>
+
+        <div class="delivery-tip" id="deliveryTip" style="display: none;"></div>
+
+        <div class="total-row">
+          <span>الإجمالي التقديري:</span>
+          <span id="cartTotal">0</span>
+        </div>
+
+        <div class="shipping-note">
+          - التوصيل متاح داخل محافظة المهرة (مجاني في الغيضة عند طلب 3 عطور أو أكثر).<br>
+          - الشحن متاح لدول الخليج (يُشترط الدفع المسبق).
+        </div>
+
+        <button class="whatsapp-checkout" onclick="sendToWhatsApp()">
+          إتمام الطلب عبر واتساب
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-view" id="page-search">
+    <main class="container" style="padding-top: 22px;">
+      <div class="section-head">
+        <h2>البحث في المتجر</h2>
+        <button type="button" class="back-link-btn" onclick="switchPage('home')">الرئيسية</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن اسم المنتج أو الوصف..." oninput="renderSearchResults()" />
+      </div>
+
+      <div class="quick-chips">
+        <button type="button" class="quick-chip" onclick="applySearchChip('LAVISH')">LAVISH</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('مزيونة')">مزيونة</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('HARMES')">HARMES</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('De Oro')">De Oro</button>
+        <button type="button" class="quick-chip" onclick="applySearchChip('بخور')">بخور</button>
+      </div>
+
+      <div class="products-grid" id="searchGrid"></div>
+    </main>
+  </section>
+
+  <section class="page-view" id="page-support">
+    <div class="support-wrap">
+      <div class="support-card">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <h2>خدمة العملاء</h2>
+          <button type="button" class="back-link-btn" onclick="switchPage('home')">الرئيسية</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          تواصل معنا مباشرة لأي استفسار أو طلب خاص أو متابعة التوصيل:
+        </p>
+
+        <a class="support-link" href="https://wa.me/967773256019" target="_blank" rel="noopener">
+          <span>واتساب (WhatsApp)</span>
+          <small>تواصل فوري</small>
+        </a>
+
+        <a class="support-link" href="https://t.me/kanox_store" target="_blank" rel="noopener">
+          <span>تيليجرام (Telegram)</span>
+          <small>@kanox_store</small>
+        </a>
+
+        <a class="support-link" href="https://www.instagram.com/kanox_store?fqnt=MzFoMzFvd2x6MTA5" target="_blank" rel="noopener">
+          <span>إنستغرام (Instagram)</span>
+          <small>@kanox_store</small>
+        </a>
+        <h3 style="margin-top:8px">نصائح لعطرك</h3>
+
+<details class="support-link" style="display:block">
+  <summary>كيف ترش العطر؟</summary>
+  <p style="font-weight:600; font-size:0.85rem">
+    رشه بعد الاستحمام على بشرة مرطبة، من مسافة 15–20 سم، على الرقبة وخلف الأذن والمعصم. ولا تفرك معصميك ببعض.
+  </p>
+</details>
+
+<details class="support-link" style="display:block">
+  <summary>كيف تحفظه؟</summary>
+  <p style="font-weight:600; font-size:0.85rem">
+    خله بعيد عن الشمس والحر، ولا تتركه في الحمام أو السيارة، وأغلق الغطاء بعد كل استخدام.
+  </p>
+</details>
+        <details class="support-link" style="display:block">
+  <summary>نصائح تهمك</summary>
+  <ul style="font-weight:600; font-size:0.85rem; padding-right:18px; line-height:2">
+    <li>في الحر تكفي رشتين إلى أربع، والزيادة تزعج اللي حولك.</li>
+    <li>البشرة الجافة تضيع العطر بسرعة، فرطبها بكريم بدون ريحة قبل الرش.</li>
+    <li>رشة خفيفة من بعيد على الملابس تطول الثبات، وانتبه من البقع.</li>
+    <li>لا ترج الزجاجة، لأنه ما له فايدة وممكن يدخل هواء يأثر على العطر مع الوقت.</li>
+    <li>أنفك يتعود على عطرك، فإذا ما عدت تشمه لا تزيد، غيرك يشمه.</li>
+    <li>للنهار والدوام اختر الخفيف المنعش، وللمناسبات والليل الثقيل الدافئ.</li>
+    <li>لا تحكم على العطر من أول دقيقة، انتظر نص ساعة، لأن الريحة الأولى تطير ويبان قلب العطر وقاعدته.</li>
+    <li>جربه على بشرتك قبل ما تكثر منه، وإذا سبب حساسية وقفه.</li>
+  </ul>
+</details>
+      </div>
+    </div>
+  </section>
+
+  <p style="text-align:center; font-size:0.78rem; color:var(--text-muted); margin-top:14px; padding:0 5%;">
+    ملاحظة: تقديرات الفوحان والثبات متوسطة وواقعية وتختلف حسب نوع البشرة والجو.
+  </p>
+
+  <div class="toast" id="toast">تمت الإضافة إلى السلة</div>
+
+  <footer>
+    <div class="footer-brand">KANOX | كَانوكس</div>
+    <p>وجهتك الأولى للمقتنيات الفاخرة. تواصل معنا مباشرة عبر واتساب لأي استفسار أو طلب خاص.</p>
+    <a href="https://wa.me/967773256019" target="_blank" class="footer-direct-wa">
+      تواصل مباشر عبر واتساب
+    </a>
+    <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(245, 242, 235, 0.15); font-size: 0.8rem; opacity: 0.8;">
+      © 2026 KANOX | كَانوكس — جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <nav class="floating-nav-wrap" aria-label="التنقل السفلي">
+    <div class="floating-nav">
+      <button type="button" class="nav-item active" data-page="home" onclick="switchPage('home')">
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="nav-item" data-page="categories" onclick="switchPage('categories')">
+        <span>الأقسام</span>
+      </button>
+      <button type="button" class="nav-item nav-center-cart" data-page="cart" onclick="switchPage('cart')" aria-label="السلة">
+        <span class="nav-cart-badge" id="navCartCount">0</span>
+        <span>السلة</span>
+      </button>
+      <button type="button" class="nav-item" data-page="search" onclick="switchPage('search')">
+        <span>بحث</span>
+      </button>
+      <button type="button" class="nav-item" data-page="support" onclick="switchPage('support')">
+        <span>العملاء</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const WHATSAPP_NUMBER = "967773256019";
+    const FREE_DELIVERY_PERFUMES = 3;
+    let currentCurrency = "YER";
+
+    const DELIVERY_FEES_SAR = {
+      "الغيضة": 10,
+      "باقي مناطق المهرة": 20,
+      "دول الخليج (دفع مسبق)": 45
+    };
+
+    const SIZE_PRICES_SAR = {
+      30: 5,
+      50: 7.5,
+      100: 10
+    };
+
+    const MAZYOUNA_BOTTLES = [
+      { id: "B1", label: "علبة #1", image: "bottle-1.jpg", sizes: [50] },
+      { id: "B2", label: "علبة #2", image: "bottle-2.jpg", sizes: [50, 100] },
+      { id: "B3", label: "علبة #3", image: "bottle-3.jpg", sizes: [50] },
+      { id: "B4", label: "علبة #4", image: "bottle-4.jpg", sizes: [50] },
+      { id: "B5", label: "علبة #5", image: "bottle-5.jpg", sizes: [100] },
+      { id: "B6", label: "علبة #6", image: "bottle-6.jpg", sizes: [30, 50] },
+      { id: "B7", label: "علبة #7", image: "bottle-7.jpg", sizes: [30] },
+      { id: "B8", label: "علبة #8", image: "bottle-8.jpg", sizes: [50] },
+      { id: "B9", label: "علبة #9", image: "bottle-9.jpg", sizes: [50] }
+    ];
+
+    const CATEGORY_LABELS = {
+      perfumes: "قسم العطور",
+      bakhoor: "قسم البخور",
+      watches: "قسم الساعات",
+      tshirts: "قسم التيشرتات",
+      shoes: "قسم الأحذية"
+    };
+
+    const products = [
+      {
+        id: 1,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "ظل",
+        desc: "مزيج رجالي و نسائي جريء من التوابل الدافئة، الخزامى، وخشب الصندل الفاخر.",
+        projection: "متوسط (1.5–2.5 س)",
+        longevity: "7–9 س",
+        ordersCount: 12,
+        priceSAR: 25,
+        oldPriceSAR: 30,
+        image: "dil.jpg"
+      },
+      {
+        id: 2,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "De Oro",
+        desc: "مستوحى من Bloom Ambrosia d'Oro من Gucci؛ عطر زهري مخملي يفتتح بياسمين ومسك الروم، يتوسطه ورد دمشقي وسوسن، ويستقر على قاعدة دافئة عميقة وثابتة. — 50 مل",
+        projection: "متوسط (1.5–2 س)",
+        longevity: "6–8 س",
+        ordersCount: 9,
+        priceSAR: 35,
+        oldPriceSAR: 41,
+        image: "botthes/De Oro.jpg"
+      },
+      {
+        id: 3,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "ABSOLO",
+        featured: true,
+        desc: "مستوحى من GUCCI GUILTY ABSOLUTE من GUCCI؛ يجسد الفخامة الجريئة والجاذبية الترابية بلمسة دافئة يفتتح بنفحات قوية من الروائح الخشبية الدافئة ويتوسطه قلب عميق من الباتشولي الطبيعي وأشجار السرو ويستقر على قاعدة غنية من نجيل الهند والأخشاب تمنح حضوراً مهيباً وثباتاً يأسر الحواس - 100 مل",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "8–11 س",
+        ordersCount: 15,
+        priceSAR: 35,
+        oldPriceSAR: 41,
+        image: "ABSOLO.jpg"
+      },
+      {
+        id: 4,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "HARMES",
+        featured: true,
+        desc: "مستوحى من TERRE D'HERMES من HERMES؛ يجسد الأناقة الكلاسيكية والحضور الرصين بلمسة حمضية خشبية متوازنة يفتتح بنفحات منعشة من البرتقال ويتوسطه قلب يجمع بين الفلفل ولمسة معدنية مميزة ويستقر على قاعدة غنية من نجيل الهند والأرز والباتشولي تمنح ثباتاً أنيقاً وجاذبية هادئة - 100 مل.",
+        projection: "متوسط (1.5–2.5 س)",
+        longevity: "7–10 س",
+        ordersCount: 18,
+        priceSAR: 90,
+        oldPriceSAR: 120,
+        image: "HARMES.jpg"
+      },
+      {
+        id: 5,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "ENJOY",
+        featured: true,
+        desc: "مستوحى من Joy من Dior؛ يجسد البهجة والانتعاش بافتتاحية منعشة من الماندرين والبرغموت وقلب فواح من الياسمين والوردة الجورية وقاعدة دافئة من المسك الأبيض وخشب الصندل لحضور مبهج وأناقة تدوم طويلاً - 50 مل.",
+        projection: "هادئ إلى متوسط (1–2 س)",
+        longevity: "6–8 س",
+        ordersCount: 7,
+        priceSAR: 80,
+        oldPriceSAR: null,
+        image: "botthes/ENJOY.png"
+      },
+      {
+        id: 6,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "POISON",
+        desc: "مستوحى من Hypnotic Poison من Dior؛ يجسد الغموض والجاذبية المطلقة بافتتاحية غنية من جوز الهند والمشمش والبرقوق وقلب فواح من الياسمين ومخروط الصنوبر ومسك الروم وقاعدة عميقة من الفانيليا واللوز والمسك لحضور ساحر وثبات لا ينسى - 50 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/POISON.jpg"
+      },
+      {
+        id: 7,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي ",
+        name: "CD INTENSE",
+        desc: "مستوحى من Dior Homme Intense من Dior؛ يجسد الأناقة والجاذبية بلمسة دافئة بافتتاحية أنيقة من زهرة السوسن واللافندر وقلب غني بعبير الأمبريت والأجاص وقاعدة عميقة من خشب الأرز والأمبرد لحضور راقٍ وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/CD INTENSE.jpg"
+      },
+      {
+        id: 8,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "LAMIER",
+        desc: "مستوحى من J'Adore Parfum d'Eau من Dior؛ يجسد الانتعاش والرقة بلمسة عصرية مبتكرة بافتتاحية زهرية منعشة من الياسمين والمغنوليا وقلب رقيق من روائح الزهور البيضاء وقاعدة ناعمة ومشرقة لإحساس بالنقاء والأناقة التي تدوم طويلاً - 100 مل",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/LAMIER.jpg"
+      },
+      {
+        id: 9,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي ",
+        name: "ELIXER",
+        desc: "مستوحى منمستوحى من Sauvage Elixir من Dior؛ يجسد الكثافة والقوة بلمسة استثنائية بافتتاحية مركزة من التوابل واللافندر وقلب غني من الأخشاب الدافئة وقاعدة عميقة من العرقسوس والعنبر والباتشولي لحضور طاغٍ وجاذبية تدوم طويلاً - 100 مل",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/ELIXER.jpg"
+      },
+      {
+        id: 10,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "FOREVER",
+        desc: "مستوحى من Forever and Ever من Dior؛ يجسد الرومانسية الرقيقة بافتتاحية زهرية منعشة من زهرة الفريزيا والبلسم وقلب رقيق من الياسمين المائي والورد الوردي وقاعدة ناعمة من جوزة الطيب والمسك الأبيض لإحساس بالنقاء والأناقة التي تدوم طويلاً - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/FOREVER.jpg"
+      },
+      {
+        id: 11,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "PURE POISON",
+        desc: "مستوحى من Pure Poison من Dior؛ يجسد النقاء والإغواء بلمسة زهرية ساحرة بافتتاحية منعشة من الياسمين والبرتقال المر والبرغموت وقلب فواح من زهرة البرتقال والغاردينيا وقاعدة دافئة وعميقة من خشب الصندل وخشب الأرز والمسك الأبيض لحضور آسر وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/PURE POISON.jpg"
+      },
+      {
+        id: 12,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "GOODNESS",
+        featured: true,
+        desc: "مستوحى من Goddess من Burberry؛ يجسد الدفء والثقة بلمسة أروماتيكية فانيلا فاخرة بافتتاحية فوارة من الفانيليا واللافندر وقلب فواح من كافيار الفانيليا وقاعدة عميقة وجذابة من الفانيليا المطلقة وخشب الأرز والمسك لحضور ساحر وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/GOODNESS.jpg"
+      },
+      {
+        id: 13,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "F FLOWER",
+        desc: "مستوحى من French Flower من Matiere Premiere؛ يجسد الجاذبية المشرقة بلمسة زهرية فاخرة مكثفة بافتتاحية فوارة ومنعشة من الكمثرى وزهر الزنجبيل وقلب فواح يضوع بعبير مسك الروم والشاي الأخضر وقاعدة عميقة وجذابة من المسك الأبيض لحضور ساحر وثبات لا يُنسى - 50 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/F FLOWER.jpg"
+      },
+      {
+        id: 14,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "للجنسين ",
+        name: "VERDE",
+        desc: "مستوحى من Verde Assoluto من Roberto Cavalli؛ يجسد الانتعاش والحيوية والفخامة الطبيعية بلمسة حمضية خشبية خضراء بافتتاحية فوارة ومنعشة من السيتريس والحمضيات الفواحة وقلب زاهٍ يفيض بالروائح العشبية وقاعدة عميقة وجذابة من الأخشاب الدافئة لحضور ساحر وثبات لا يُنسى - 50 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "VERDE.jpg"
+      },
+      {
+        id: 15,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "للجنسين ",
+        name: "GHOST",
+        desc: "مستوحى من Mojave Ghost من Byredo؛ يجسد الغموض الساحر والأناقة الهادئة بلمسة خشبية زهرية فريدة بافتتاحية فوارة ومنعشة من ثمار أمبريت والنسبري وقلب فواح من البنفسج وخشب الصندل والماغنوليا وقاعدة عميقة وجذابة من أخشاب الأرز والعنبر لحضور ساحر وثبات لا يُنسى - 50 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/GHOST.jpg"
+      },
+      {
+        id: 16,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "للجنسين ",
+        name: "BLUE TALI",
+        desc: "مستوحى من Blue Talisman Extrait من Ex Nihilo؛ يجسد الطاقة العصرية والفخامة المتجددة بلمسة خشبية سكرية منعشة بافتتاحية فوارة ومنعشة من الكمثرى والبرغموت وقلب فواح من أزهار البرتقال وجورجيوود وقاعدة عميقة وجذابة من خشب الأكريدج والمسك لحضور ساحر وثبات لا يُنسى - 50 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/BLUE TALI.jpg"
+      },
+      {
+        id: 17,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي ",
+        name: "PURE KENZA",
+        desc: "مستوحى من L'Eau Kenzo من Kenzo؛ يجسد الانتعاش المطلق وحيوية الطبيعة المائية بلمسة عطرية مميزة بافتتاحية فوارة ومنعشة من الحمضيات والنوتات المائية وقلب فواح وقاعدة عميقة وجذابة من المسك والأخشاب لحضور ساحر وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/PURE KENZA.jpg"
+      },
+      {
+        id: 18,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "نسائي ",
+        name: "BLANCHI",
+        desc: "مستوحى من Blanche Absolu من Byredo؛ يجسد النقاء الفائق والأناقة الهادئة بلمسة ألدهيدية زهرية منعشة بافتتاحية فوارة ومنعشة من الألدهيدات والورد الأبيض وقلب فواح من البنفسج والأزهار البيضاء الناعمة وقاعدة عميقة وجذابة من المسك وخشب الصندل لحضور ساحر وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/BLANCHI.jpg"
+      },
+      {
+        id: 19,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي ",
+        name: "RODEO",
+        desc: "مستوحى من 212 VIP Black من Carolina Herrera؛ يجسد الحماس والحضور الجريء بلمسة أروماتك توابلية منعشة بافتتاحية فوارة ومنعشة من الأفسنتين واليانسون وقلب فواح من الخزامى وقاعدة عميقة وجذابة من الفانيليا السوداء وغمد المسك لحضور ساحر وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/RODEO.jpg"
+      },
+      {
+        id: 20,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "للجنسين",
+        name: "MARK TILIA",
+        desc: "مستوحى من Tilia من Marc Antoine Barrois؛ يجسد البهجة والأناقة المشرقة بلمسة زهرية خشبية دافئة بافتتاحية فوارة ومنعشة من أزهار الليمون والياسمين وقلب فواح من أزهار الشكاعى والهليوتروب وقاعدة عميقة وجذابة من أخشاب الجورجي والمحيط لحضور ساحر وثبات لا يُنسى - 50 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/MARK TILIA.jpg"
+      },
+      {
+        id: 21,
+        category: "perfumes",
+        exhibition: "معرض LAVISH",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "NEW RALPH",
+        desc: "مستوحى من Polo من Ralph Lauren؛ يجسد روح المغامرة والأناقة الكلاسيكية بلمسة منعشة وجذابة بافتتاحية فوارة ومنعشة وقلب فواح وقاعدة عميقة وجذابة من الأخشاب والعنبر لحضور ساحر وثبات لا يُنسى - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/NEW RALPH.jpg"
+      },
+      {
+        id: 22,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "كريد الابيض",
+        desc: "مستوحى من Silver Mountain Water من Creed؛ نقاء فاخر يستحضر برودة الهواء الجبلي الصافي بافتتاحية من البرغموت واليوسفي وقلب منعش من الشاي الأخضر والكشمش الأسود وقاعدة راقية من المسك وخشب الصندل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/كريد الابيض.jpg"
+      },
+      {
+        id: 23,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "بلاك ابيوم",
+        desc: "مستوحى من Black Opium من Yves Saint Laurent؛ سحر ليلي يجمع بين الجرأة والحضور الطاغي بافتتاحية من الكمثرى والفلفل الوردي وزهر البرتقال وقلب آسر من القهوة الداكنة والياسمين وقاعدة دافئة من الفانيليا والأخشاب والباتشولي.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/بلاك ابيوم.jpg"
+      },
+      {
+        id: 24,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "للجنسين",
+        name: "بربري هير",
+        desc: "مستوحى من Burberry Her من Burberry؛ نفحة عصرية تنبض بالحيوية والرقة الفاكهية بافتتاحية مشرقة من التوت الأحمر والفراولة والكرز وقلب زهري من الياسمين والبنفسج وقاعدة دافئة من الفانيليا والمسك والعنبر.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/بربري هير.jpg"
+      },
+      {
+        id: 25,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "للجنسين",
+        name: "خمرة",
+        desc: "مستوحى من Khamrah من Lattafa؛ دفء شرقي مترف يليق بالأمسيات الشتوية بافتتاحية من القرفة وجوزة الطيب وقلب حلو ودافئ من التمر والبرالين وقاعدة من الفانيليا والتونكا والعنبر تمنح فوحاناً ساحراً.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/خمرة.jpg"
+      },
+      {
+        id: 26,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "كريد الابيض",
+        desc: "مستوحى من Silver Mountain Water من Creed؛ نقاء فاخر يستحضر برودة الهواء الجبلي الصافي بافتتاحية من البرغموت واليوسفي وقلب منعش من الشاي الأخضر والكشمش الأسود وقاعدة راقية من المسك وخشب الصندل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/كريد الابيض.jpg"
+      },
+      {
+        id: 27,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "بوس",
+        desc: "مستوحى من Boss Bottled من Hugo Boss؛ عنوان الأناقة العملية والثقة الهادئة بافتتاحية من التفاح الأخضر والحمضيات وقلب دافئ من القرفة والقرنفل وقاعدة متزنة من خشب الصندل والأرز والفانيليا.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/بوس.jpg"
+      },
+      {
+        id: 28,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "تشانز",
+        desc: "مستوحى من Chance من Chanel؛ إشراقة راقية تنبض بالبهجة العصرية بافتتاحية حيوية من الفلفل الوردي والحمضيات المنعشة وقلب زهري من الياسمين والسوسن وقاعدة دافئة من الباتشولي والمسك الأبيض والفانيليا.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/تشانز.jpg"
+      },
+      {
+        id: 29,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "ارماني رجالي",
+        desc: "مستوحى من Acqua di Giò من Giorgio Armani؛ أناقة نظيفة تفيض بالانتعاش البحري الكلاسيكي بافتتاحية من الليمون والبرغموت والنوتات المائية وقلب من إكليل الجبل والياسمين وقاعدة من خشب الأرز والمسك الأبيض.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/ارماني رجالي.jpg"
+      },
+      {
+        id: 30,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "للجنسين",
+        name: "كليان",
+        desc: "مستوحى من Angels' Share من Kilian؛ ترف شتوي دافئ يفيض بالفخامة بافتتاحية غنية من التوابل الفاخرة وقلب عميق من القرفة وحبوب التونكا وخشب البلوط وقاعدة مخملية من الفانيليا والبرالين وخشب الصندل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/كليان.jpg"
+      },
+      {
+        id: 31,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "للجنسين",
+        name: "فرزاتشي الاسود",
+        desc: "مستوحى من Crystal Noir من Versace؛ غموض مسائي أنيق بلمسة شرقية ناعمة بافتتاحية من الفلفل الأسود والزنجبيل والهيل وقلب مخملي من الغاردينيا وجوز الهند وقاعدة عميقة من خشب الصندل والعنبر والمسك.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/فرزاتشي الاسود.jpg"
+      },
+      {
+        id: 32,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "كريد انفكتوس",
+        desc: "مستوحى من Invictus من Paco Rabanne؛ طاقة متجددة تجمع بين الانتعاش الرياضي والقوة بافتتاحية من الجريب فروت واليوسفي والنوتات البحرية وقلب حيوي من ورق الغار والياسمين وقاعدة من العنبر الرمادي وخشب الغاياك.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/كريد انفكتوس.jpg"
+      },
+      {
+        id: 33,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "مسك البودره",
+        desc: "إحساس مطلق بالنظافة والنعومة الحريرية، يفتتح بنفحات هادئة من السوسن والزهور البيضاء، يتوسطه قلب كريمي بعبير البودرة الفاخرة، ويستقر على مسك أبيض نقي ومريح - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/مسك البودره.jpg"
+      },
+      {
+        id: 34,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "مسك الطائف",
+        desc: "أصالة وردية فاخرة بلمسة شرقية راقية، يفتتح بنفحات ندية من الورد الطائفي، يتوسطه قلب زهري عميق ومتوازن، ويستقر على قاعدة ناعمة من المسك الأبيض والأخشاب الخفيفة - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/مسك الطائف.jpg"
+      },
+      {
+        id: 35,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "مسك الرمان",
+        desc: "انتعاش فاكهي حيوي يمتزج بنعومة المسك، يفتتح بنفحات الرمان الطازج والتوت الأحمر، يتوسطه قلب لطيف من الزهور الوردية، ويستقر على قاعدة نظيفة من المسك الأبيض ولمسة عنبر خفيفة - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/مسك الرمان.jpg"
+      },
+      {
+        id: 36,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "مسك الابيض",
+        desc: "بساطة راقية وكلاسيكية ناصعة، تفتتح بنفحات خفيفة من الزهور الهادئة، يتوسطه قلب نقي من القطن والبودرة الخفيفة، ويستقر على مسك أبيض صافٍ - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/مسك الابيض.jpg"
+      },
+      {
+        id: 37,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "مسك العروس",
+        desc: "مستوحى من Invictus من Paco Rabanne؛ طاقة متجددة تجمع بين الانتعاش الرياضي والقوة بافتتاحية من الجريب فروت واليوسفي والنوتات البحرية وقلب حيوي من ورق الغار والياسمين وقاعدة من العنبر الرمادي وخشب الغاياك.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/مسك العروس.jpg"
+      },
+      {
+        id: 38,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "كلمات",
+        desc: "مستوحى منمستوحى من Kalemat من Arabian Oud؛ توليفة عربية راقية تفيض بالاتزان والجاذبية، تفتتح بنفحات التوت الأزرق واليانسون، يتوسطها قلب دافئ من الكشمير والورد، وتستقر على قاعدة فاخرة من العنبر والعسل والمسك - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/كلمات.jpg"
+      },
+      {
+        id: 39,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "امير العود",
+        desc: "مستوحى منمستوحى من Ameer Al Oudh من Lattafa؛ دفء شرقي غني بلمسة عودية سكرية آسرة، يفتتح بالأخشاب المدخنة والعود الصافي، يتوسطه قلب ناعم من الفانيليا ولمسة سكرية دافئة، ويستقر على اللابدانوم والعنبر - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/امير العود.jpg"
+      },
+      {
+        id: 40,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "عود نجد",
+        desc: "أصالة نجدية وهيبة شرقية صريحة، يفتتح بنفحات فاخرة من الهيل والزعفران، يتوسطه قلب من العود العربي والورد الدافئ، ويستقر على قاعدة عميقة من العنبر والجلود الفاخرة - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/عود نجد.jpg"
+      },
+      {
+        id: 41,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "رجالي",
+        name: "امواج",
+        desc: "فخامة شرقية أصيلة تستحضر وقار المجالس العمانية الكلاسيكية، تفتتح بنفحات غنية من اللبان العربي والتوابل الشرقية، يتوسطها قلب عميق من الورد الدمشقي والمر، وتستقر على قاعدة ملوكية من العود والعنبر وخشب الصندل - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/امواج.jpg"
+      },
+      {
+        id: 42,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "للجنسين",
+        name: "فكتوريا",
+        desc: "مستوحى من Bombshell من Victoria's Secret؛ إشراق مشرق بلمسة فاكهية ناعمة، يفتتح بانتعاش الباشن فروت والفراولة والأناناس، يتوسطه قلب زهري رقيق من الفاوانيا والياسمين، ويستقر على المسك والأخشاب الخفيفة - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/فكتوريا.jpg"
+      },
+      {
+        id: 43,
+        category: "perfumes",
+        exhibition: "معرض مزيونة",
+        isPerfume: true,
+        brand: "نسائي",
+        name: "نيشان",
+        desc: "مستوحى من Hacivat من Nishane؛ فخامة حديثة تمزج الإشراق الحمضي بالعمق الخشبي، يفتتح بنفحات الأناناس والجريب فروت والبرغموت، يتوسطه قلب أنيق من خشب الأرز والباتشولي والياسمين، ويستقر على طحلب البلوط والأخشاب الصافية - 100 مل.",
+        projection: "متوسط إلى قوي (2–3 س)",
+        longevity: "9–12 س",
+        ordersCount: 11,
+        priceSAR: 100,
+        oldPriceSAR: 135,
+        image: "botthes/نيشان.jpg"
+      },
+      { id: 101, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عنبر", desc: "",
+        priceSAR: 25, image: "botthes/عنبر.jpg" },
+      { id: 102, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "سنس العود", desc: "",
+        priceSAR: 25, image: "botthes/سنس العود.jpg" },
+      { id: 103, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "الفاتنة", desc: "",
+        priceSAR: 25, image: "botthes/الفاتنة.jpg" },
+      { id: 104, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "قصائد", desc: "",
+        priceSAR: 25, image: "botthes/قصائد.jpg" },
+      { id: 105, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "ريحانه", desc: "",
+        priceSAR: 25, image: "botthes/ريحانه.jpg" },
+      { id: 106, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "كوكو شانيل", desc: "",
+        priceSAR: 25, image: "botthes/كوكو شانيل.jpg" },
+      { id: 107, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "كوجي", desc: "",
+        priceSAR: 25, image: "botthes/كوجي.jpg" },
+      { id: 108, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "هرش لهب", desc: "",
+        priceSAR: 25, image: "botthes/هرش لهب.jpg" },
+      { id: 109, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود هرمز", desc: "",
+        priceSAR: 25, image: "botthes/عود هرمز.jpg" },
+      { id: 110, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "الذهب", desc: "",
+        priceSAR: 25, image: "botthes/الذهب.jpg" },
+      { id: 111, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "عود شيخة", desc: "",
+        priceSAR: 25, image: "botthes/عود شيخة.jpg" },
+      { id: 112, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "الشرقية", desc: "",
+        priceSAR: 25, image: "botthes/الشرقية.jpg" },
+      { id: 113, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "شاص", desc: "",
+        priceSAR: 25, image: "botthes/شاص.jpg" },
+      { id: 114, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "مسمم الأبيض", desc: "",
+        priceSAR: 25, image: "botthes/مسمم الأبيض.jpg" },
+      { id: 115, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود غرام", desc: "",
+        priceSAR: 25, image: "botthes/عود غرام.jpg" },
+      { id: 116, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "درعة", desc: "",
+        priceSAR: 25, image: "botthes/درعة.jpg" },
+      { id: 117, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "نسمة", desc: "",
+        priceSAR: 25, image: "botthes/نسمة.jpg" },
+      { id: 118, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "لافير بلس", desc: "",
+        priceSAR: 25, image: "botthes/لافير بلس.jpg" },
+      { id: 119, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "ايفانا", desc: "",
+        priceSAR: 25, image: "botthes/ايفانا.jpg" },
+      { id: 120, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود لويس", desc: "",
+        priceSAR: 25, image: "botthes/عود لويس.jpg" },
+      { id: 121, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "الليل", desc: "",
+        priceSAR: 25, image: "botthes/الليل.jpg" },
+      { id: 122, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "محور", desc: "",
+        priceSAR: 25, image: "botthes/محور.jpg" },
+      { id: 123, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "دخون", desc: "",
+        priceSAR: 25, image: "botthes/دخون.jpg" },
+      { id: 124, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "البرنس عبدالله", desc: "",
+        priceSAR: 25, image: "botthes/البرنس عبدالله.jpg" },
+      { id: 125, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "هيفن", desc: "",
+        priceSAR: 25, image: "botthes/هيفن.jpg" },
+      { id: 126, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "كريد الاسود", desc: "",
+        priceSAR: 25, image: "botthes/كريد الاسود.jpg" },
+      { id: 127, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "خواطر عود", desc: "",
+        priceSAR: 25, image: "botthes/خواطر عود.jpg" },
+      { id: 128, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "السيادة", desc: "",
+        priceSAR: 25, image: "botthes/السيادة.jpg" },
+      { id: 129, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "مس لافير", desc: "",
+        priceSAR: 25, image: "botthes/مس لافير.jpg" },
+      { id: 130, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "دبوس المهرة", desc: "",
+        priceSAR: 25, image: "botthes/دبوس المهرة.jpg" },
+      { id: 131, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "جذاب", desc: "",
+        priceSAR: 25, image: "botthes/جذاب.jpg" },
+      { id: 132, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "شامخ", desc: "",
+        priceSAR: 25, image: "botthes/شامخ.jpg" },
+      { id: 133, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "سريرتم بخور", desc: "",
+        priceSAR: 25, image: "botthes/سريرتم بخور.jpg" },
+      { id: 134, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "سوفاج ديور", desc: "",
+        priceSAR: 25, image: "botthes/سوفاج ديور.jpg" },
+      { id: 135, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود أبيض", desc: "",
+        priceSAR: 25, image: "botthes/عود أبيض.jpg" },
+      { id: 136, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "020", desc: "",
+        priceSAR: 25, image: "botthes/020.jpg" },
+      { id: 137, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "جنئ", desc: "",
+        priceSAR: 25, image: "botthes/جنئ.jpg" },
+      { id: 138, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "انفاسك", desc: "",
+        priceSAR: 25, image: "botthes/انفاسك.jpg" },
+      { id: 139, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "الجزع", desc: "",
+        priceSAR: 25, image: "botthes/الجزع.jpg" },
+      { id: 140, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "ماتش", desc: "",
+        priceSAR: 25, image: "botthes/ماتش.jpg" },
+      { id: 141, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "بصمة", desc: "",
+        priceSAR: 25, image: "botthes/بصمة.jpg" },
+      { id: 142, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "ثقة", desc: "",
+        priceSAR: 25, image: "botthes/ثقة.jpg" },
+      { id: 143, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "نوره", desc: "",
+        priceSAR: 25, image: "botthes/نوره.jpg" },
+      { id: 144, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "روز", desc: "",
+        priceSAR: 25, image: "botthes/روز.jpg" },
+      { id: 145, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "قهوة", desc: "",
+        priceSAR: 25, image: "botthes/قهوة.jpg" },
+      { id: 146, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "جميلة", desc: "",
+        priceSAR: 25, image: "botthes/جميلة.jpg" },
+      { id: 147, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "دخون الوطنية", desc: "",
+        priceSAR: 25, image: "botthes/دخون الوطنية.jpg" },
+      { id: 148, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "دخون الاماراتيه", desc: "",
+        priceSAR: 25, image: "botthes/دخون الاماراتيه.jpg" },
+      { id: 149, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "غنيم", desc: "",
+        priceSAR: 25, image: "botthes/غنيم.jpg" },
+      { id: 150, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "مشاكل", desc: "",
+        priceSAR: 25, image: "botthes/مشاكل.jpg" },
+      { id: 151, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "كنون", desc: "",
+        priceSAR: 25, image: "botthes/كنون.jpg" },
+      { id: 152, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "جابانا", desc: "",
+        priceSAR: 25, image: "botthes/جابانا.jpg" },
+      { id: 153, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "وشوشه", desc: "",
+        priceSAR: 25, image: "botthes/وشوشه.jpg" },
+      { id: 154, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "نجم", desc: "",
+        priceSAR: 25, image: "botthes/نجم.jpg" },
+      { id: 155, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "اسكاديل", desc: "",
+        priceSAR: 25, image: "botthes/اسكاديل.jpg" },
+      { id: 156, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "إبراق", desc: "",
+        priceSAR: 25, image: "botthes/إبراق.jpg" },
+      { id: 157, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود جاكو", desc: "",
+        priceSAR: 25, image: "botthes/عود جاكو.jpg" },
+      { id: 158, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "خيال", desc: "",
+        priceSAR: 25, image: "botthes/خيال.jpg" },
+      { id: 159, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "دخون الاحمر", desc: "",
+        priceSAR: 25, image: "botthes/دخون الاحمر.jpg" },
+      { id: 160, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "لافير", desc: "",
+        priceSAR: 25, image: "botthes/لافير.jpg" },
+      { id: 161, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "عساف", desc: "",
+        priceSAR: 25, image: "botthes/عساف.jpg" },
+      { id: 162, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "افنان", desc: "",
+        priceSAR: 25, image: "botthes/افنان.jpg" },
+      { id: 163, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "كحيلان", desc: "",
+        priceSAR: 25, image: "botthes/كحيلان.jpg" },
+      { id: 164, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "علي بابا", desc: "",
+        priceSAR: 25, image: "botthes/علي بابا.jpg" },
+      { id: 165, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "كوين", desc: "",
+        priceSAR: 25, image: "botthes/كوين.jpg" },
+      { id: 166, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود خمسين", desc: "",
+        priceSAR: 25, image: "botthes/عود خمسين.jpg" },
+      { id: 167, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "ابها", desc: "",
+        priceSAR: 25, image: "botthes/ابها.jpg" },
+      { id: 168, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "بطران", desc: "",
+        priceSAR: 25, image: "botthes/بطران.jpg" },
+      { id: 169, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "قطران", desc: "",
+        priceSAR: 25, image: "botthes/قطران.jpg" },
+      { id: 170, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "الجوكر", desc: "",
+        priceSAR: 25, fermentedPrice: 22000, image: "botthes/الجوكر.jpg" },
+      { id: 171, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "فلور", desc: "",
+        priceSAR: 25, image: "botthes/فلور.jpg" },
+      { id: 172, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "الفريد", desc: "",
+        priceSAR: 25, image: "botthes/الفريد.jpg" },
+      { id: 173, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "دخون السعودية", desc: "",
+        priceSAR: 25, image: "botthes/دخون السعودية.jpg" },
+      { id: 174, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "دينار", desc: "",
+        priceSAR: 25, image: "botthes/دينار.jpg" },
+      { id: 175, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "عود شرق", desc: "",
+        priceSAR: 25, image: "botthes/عود شرق.jpg" },
+      { id: 176, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "عود كيو", desc: "",
+        priceSAR: 25, image: "botthes/عود كيو.jpg" },
+      { id: 177, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "مزيونه", desc: "",
+        priceSAR: 25, image: "botthes/مزيونه.jpg" },
+      { id: 178, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "نسائي", name: "كالما", desc: "",
+        priceSAR: 25, image: "botthes/كالما.jpg" },
+      { id: 179, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "عود مزيونه الشارقه", desc: "",
+        priceSAR: 25, image: "botthes/عود مزيونه الشارقه.jpg" },
+      { id: 180, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "ممنوع", desc: "",
+        priceSAR: 25, image: "botthes/ممنوع.jpg" },
+      { id: 181, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "للجنسين", name: "كلوب", desc: "",
+        priceSAR: 25, image: "botthes/كلوب.jpg" },
+      { id: 182, category: "perfumes", exhibition: "معرض مزيونة", isPerfume: true,
+        brand: "رجالي", name: "يو", desc: "",
+        priceSAR: 25, image: "botthes/يو.jpg" },
+      {
+        id: 44,
+        category: "bakhoor",
+        exhibition: "معرض LAVISH",
+        isPerfume: false,
+        brand: "KANOX × LAVISH",
+        name: "بخور عود كمبودي فاخر",
+        desc: "كسرات بخور مختارة بعناية برائحة ثابتة وفواحة للمجالس والضيافة.",
+        projection: "قوي في المجلس",
+        longevity: "6–10 س",
+        ordersCount: 6,
+        priceSAR: 85,
+        oldPriceSAR: 105,
+        image: "https://images.unsplash.com/photo-1608571423902-eed79a5a264f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 45,
+        category: "bakhoor",
+        exhibition: "معرض مزيونة",
+        isPerfume: false,
+        brand: "KANOX × مزيونة",
+        name: "معمول مزيونة الملكي",
+        desc: "معمول غني بالعود والمسك والورد يمنح المكان فخامة تدوم.",
+        projection: "متوسط إلى قوي",
+        longevity: "5–8 س",
+        ordersCount: 5,
+        priceSAR: 70,
+        oldPriceSAR: 90,
+        image: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 46,
+        category: "watches",
+        exhibition: null,
+        isPerfume: false,
+        brand: "KANOX TIME",
+        name: "ساعة كَانوكس كرونوغراف كحلي",
+        desc: "تصميم عصري بميناء كحلي عميق وهيكل معدني أنيق للإطلالات الرسمية واليومية.",
+        ordersCount: 4,
+        priceSAR: 150,
+        oldPriceSAR: 185,
+        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 46,
+        category: "tshirts",
+        exhibition: null,
+        isPerfume: false,
+        brand: "KANOX APPAREL",
+        name: "تيشيرت كَانوكس أوفرسايز كريمي",
+        desc: "قطن ناعم عالي الجودة بقصّة مريحة ولمسة فخامة بسيطة.",
+        ordersCount: 8,
+        priceSAR: 65,
+        oldPriceSAR: 80,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+    products.forEach(p => {
+  if (p.exhibition === "معرض LAVISH" && p.isPerfume) {
+    p.priceSAR = 35000 / 400;
+    if (p.oldPriceSAR && p.oldPriceSAR <= p.priceSAR) p.oldPriceSAR = null;
+  }
+});
+
+    let currentPage = "home";
+    let currentCategory = "perfumes";
+    let currentExhibition = "all";
+    let currentGender = "all";
+    let cart = [];
+    let topToastTimer = null;
+
+    const bottleSelectionByProduct = {};
+
+    const flipIconSVG = `
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 2l4 4-4 4"/>
+        <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+        <path d="M7 22l-4-4 4-4"/>
+        <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+      </svg>
+    `;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function switchPage(page) {
+      currentPage = page;
+      document.querySelectorAll(".page-view").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `page-${page}`);
+      });
+
+      document.querySelectorAll(".floating-nav .nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.page === page);
+      });
+
+      if (page === "home") renderHomeGrid();
+      if (page === "categories") renderCategoryGrid();
+      if (page === "cart") renderCart();
+      if (page === "search") {
+        renderSearchResults();
+        setTimeout(() => {
+          const inp = document.getElementById("searchInput");
+          if (inp) inp.focus();
+        }, 80);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openCategoryPage(category) {
+      currentCategory = category;
+      currentExhibition = "all";
+      currentGender = "all";
+
+      document.querySelectorAll(".cat-box-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.cat === category);
+      });
+
+      document.getElementById("activeCategoryTitle").innerText = CATEGORY_LABELS[category] || "القسم";
+
+      const isPerfumes = category === "perfumes";
+      document.getElementById("exhibitionsBar").classList.toggle("show", isPerfumes);
+      document.getElementById("gender-tabs").style.display = isPerfumes ? "flex" : "none";
+      document.getElementById("mazyona-note").style.display = "none";
+
+      document.querySelectorAll(".ex-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ex === "all");
+      });
+
+      renderCategoryGrid();
+    }
+
+    function selectExhibition(exhibition) {
+      currentExhibition = exhibition;
+      document.querySelectorAll(".ex-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.ex === exhibition);
+      });
+      document.getElementById("mazyona-note").style.display =
+        exhibition === "معرض مزيونة" ? "block" : "none";
+      renderCategoryGrid();
+    }
+
+    function setGender(gender) {
+      currentGender = gender;
+      const vals = ["all", "male", "female"];
+      document.querySelectorAll("#gender-tabs button").forEach((btn, idx) => {
+        const active = vals[idx] === gender;
+        btn.style.background = active ? "#0f172a" : "#f8f5f0";
+        btn.style.color = active ? "#f8f5f0" : "#0f172a";
+      });
+      renderCategoryGrid();
+    }
+
+    function detectGender(product) {
+      const source = `${product.gender || ""} ${product.brand || ""}`.toLowerCase();
+      if (source.includes("unisex") || source.includes("للجنسين") || source.includes("مشترك")) {
+        return "unisex";
+      }
+      const hasFemale = source.includes("female") || source.includes("نسائي");
+      const hasMale = source.includes("رجالي") || /(^|[^a-z])male([^a-z]|$)/.test(source);
+      if (hasFemale && !hasMale) return "female";
+      if (hasMale && !hasFemale) return "male";
+      return "unknown";
+    }
+
+    function getGenderDisplayLabel(product) {
+      const genderType = detectGender(product);
+      if (genderType === "female") return "نسائي";
+      if (genderType === "male") return "رجالي";
+      if (genderType === "unisex") return "للجنسين";
+      return product.brand || "";
+    }
+
+    function formatPrice(priceSAR) {
+      const numericPrice = Number(priceSAR) || 0;
+      if (currentCurrency === "SAR") return `${numericPrice} ر.س`;
+      const yer = Math.round((numericPrice * 40000) / 100);
+      return `${yer.toLocaleString("en-US")} ر.ي`;
+    }
+
+    function toggleCurrency() {
+      currentCurrency = currentCurrency === "SAR" ? "YER" : "SAR";
+      document.getElementById("currencyToggle").innerText =
+        currentCurrency === "SAR" ? "العملة: ر.س (SAR)" : "العملة: ر.ي (YER)";
+      renderHomeGrid();
+      renderCategoryGrid();
+      renderSearchResults();
+      renderCart();
+    }
+
+        function toggleFlipCard(btn) {
+      const card = btn.closest(".product-card-flip");
+      if (card) card.classList.toggle("is-flipped");
+    }
+
+    function toggleDesc(productId, btn) {
+      const descEls = document.querySelectorAll(`[data-desc-id="${productId}"]`);
+      if (!descEls.length) return;
+      const expanded = btn.dataset.expanded === "true";
+      btn.dataset.expanded = expanded ? "false" : "true";
+      btn.innerText = expanded ? "اقرأ المزيد" : "عرض أقل";
+      descEls.forEach(el => el.classList.toggle("expanded", !expanded));
+    }
+
+    function selectBottleByImage(productId, bottleId) {
+      const bottle = MAZYOUNA_BOTTLES.find(b => b.id === bottleId);
+      if (!bottle) return;
+      const prev = bottleSelectionByProduct[productId];
+      const validSize = prev && bottle.sizes.includes(prev.size) ? prev.size : bottle.sizes[0];
+      bottleSelectionByProduct[productId] = {
+        bottleId: bottle.id,
+        bottleLabel: bottle.label,
+        size: validSize,
+        extraSAR: SIZE_PRICES_SAR[validSize] || 0
+      };
+      syncBackFaceUI(productId);
+    }
+
+    function selectBottleSize(productId, size) {
+      const prev = bottleSelectionByProduct[productId];
+      const activeBottle = prev
+        ? MAZYOUNA_BOTTLES.find(b => b.id === prev.bottleId)
+        : MAZYOUNA_BOTTLES[0];
+      if (!activeBottle || !activeBottle.sizes.includes(size)) return;
+      bottleSelectionByProduct[productId] = {
+        bottleId: activeBottle.id,
+        bottleLabel: activeBottle.label,
+        size,
+        extraSAR: SIZE_PRICES_SAR[size] || 0
+      };
+      syncBackFaceUI(productId);
+    }
+
+    function syncBackFaceUI(productId) {
+      const sel = bottleSelectionByProduct[productId];
+      const activeBottle = sel ? MAZYOUNA_BOTTLES.find(b => b.id === sel.bottleId) : null;
+
+      document.querySelectorAll(`.bottle-slide[data-product-id="${productId}"]`).forEach(slide => {
+        slide.classList.toggle("selected", Boolean(activeBottle && slide.dataset.bottleId === activeBottle.id));
+      });
+
+      document.querySelectorAll(`.size-btn[data-product-id="${productId}"]`).forEach(btn => {
+        const size = Number(btn.dataset.size);
+        const allowed = activeBottle ? activeBottle.sizes.includes(size) : true;
+        btn.disabled = !allowed;
+        btn.classList.toggle("active", Boolean(sel && sel.size === size && allowed));
+      });
+
+      document.querySelectorAll(`[data-selected-tag="${productId}"]`).forEach(tagEl => {
+        tagEl.innerText = sel ? `${sel.bottleLabel} | ${sel.size} مل` : "اختياري";
+      });
+    }
+
+    function createProductCardElement(product) {
+      const isMazyouna = product.exhibition === "معرض مزيونة";
+      const discountHtml = null;
+      const exhibitionHtml = product.exhibition ? `<div class="exhibition-strip">${product.exhibition}</div>` : "";
+      const refillBadge = isMazyouna
+        ? `<div style="font-size:0.76rem; color:#0f172a; font-weight:700; margin-bottom:8px;">العلبة قابلة لإعادة التعبئة</div>`
+        : "";
+      const oldPriceHtml = product.oldPriceSAR ? `<span class="old-price">${formatPrice(product.oldPriceSAR)}</span>` : "";
+      const brandOrGenderText = getGenderDisplayLabel(product);
+
+      const readMoreHtml = product.desc.length > 75
+        ? `<button type="button" class="read-more-btn" data-expanded="false" onclick="toggleDesc(${product.id}, this)">اقرأ المزيد</button>`
+        : "";
+
+      const perfSpecsHtml = (product.projection || product.longevity)
+        ? `<div class="perf-specs">
+            ${product.projection ? `<span class="perf-spec-chip">فوحان: ${product.projection}</span>` : ""}
+            ${product.longevity ? `<span class="perf-spec-chip">ثبات: ${product.longevity}</span>` : ""}
+          </div>`
+        : "";
+
+      const ordersHtml = "";
+
+            const flipButtonHtml = isMazyouna
+        ? `<button type="button" class="flip-btn" title="تبديل إلى اختيار العلبة" aria-label="تبديل إلى اختيار العلبة" onclick="toggleFlipCard(this)">${flipIconSVG}</button>`
+        : "";
+
+      const backFaceHtml = isMazyouna ? `
+        <div class="card-face card-back">
+                    <div class="back-header">
+            <button type="button" class="flip-btn" title="العودة إلى تفاصيل العطر" aria-label="العودة إلى تفاصيل العطر" onclick="toggleFlipCard(this)">
+              ${flipIconSVG}
+              <span>رجوع</span>
+            </button>
+            <span class="back-selected-tag" data-selected-tag="${product.id}">اختياري</span>
+          </div>
+
+          <div class="bottle-carousel" aria-label="صور العلب المرقمة">
+            ${MAZYOUNA_BOTTLES.map(b => `
+              <div class="bottle-slide" data-product-id="${product.id}" data-bottle-id="${b.id}" onclick="selectBottleByImage(${product.id}, '${b.id}')">
+                <img src="${b.image}" alt="${b.label}" onerror="this.src='apphead.jpg';" />
+                <div class="bottle-meta">
+                  <span>${b.label}</span>
+                  <span>${b.sizes.join(" / ")} مل</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="bottle-hint">اسحب لليسار لاستعراض العلب واضغط على الصورة لتحديدها</div>
+
+          <div class="size-buttons">
+            ${[30, 50, 100].map(size => `
+              <button type="button" class="size-btn" data-product-id="${product.id}" data-size="${size}" onclick="selectBottleSize(${product.id}, ${size})">
+                <span class="ml-top">${size} مل</span>
+                <span class="price-sub">${formatPrice(SIZE_PRICES_SAR[size])}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="back-note">
+            اختر العلبة الآن واحتفظ بها، وفي المرات القادمة اكتفِ بإعادة تعبئتها فقط.
+          </div>
+
+          <button type="button" class="add-btn" onclick="addToCart(${product.id}, this, true)">إضافة للسلة</button>
+        </div>
+      ` : "";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "product-card-flip";
+      wrapper.setAttribute("data-flip-id", product.id);
+
+      wrapper.innerHTML = `
+        <div class="product-card-inner">
+          <div class="card-face product-card">
+            ${discountHtml || ""}
+            ${flipButtonHtml}
+            <img src="${product.image}" alt="${product.name}" class="product-img" onerror="this.src='apphead.jpg';" />
+            ${exhibitionHtml}
+            <div class="product-info">
+              <div class="product-brand">${brandOrGenderText}</div>
+              <div class="product-name">${product.name}</div>
+              <div class="product-desc" data-desc-id="${product.id}">${product.desc}</div>
+              ${readMoreHtml}
+              ${perfSpecsHtml}
+              ${refillBadge}
+              ${ordersHtml}
+              <div class="price-row">
+                <span class="current-price">${formatPrice(product.priceSAR)}</span>
+                ${oldPriceHtml}
+              </div>
+              <button class="add-btn" onclick="addToCart(${product.id}, this, false)">أضف إلى السلة</button>
+            </div>
+          </div>
+          ${backFaceHtml}
+        </div>
+      `;
+
+      return wrapper;
+    }
+
+    function renderHomeGrid() {
+      const grid = document.getElementById("homeGrid");
+      grid.innerHTML = "";
+      products.forEach(p => {
+        grid.appendChild(createProductCardElement(p));
+        if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+      });
+    }
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+
+      const filtered = products.filter(p => {
+        if (p.category !== currentCategory) return false;
+        if (currentCategory === "perfumes") {
+          if (currentExhibition !== "all" && p.exhibition !== currentExhibition) return false;
+          if (currentGender !== "all") {
+            const g = detectGender(p);
+            if (g !== "unisex") {
+              if (currentGender === "male" && g !== "male") return false;
+              if (currentGender === "female" && g !== "female") return false;
+            }
+          }
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:32px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1; font-weight:700;">قريباً.. منتجات جديدة قيد الإضافة</div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        grid.appendChild(createProductCardElement(p));
+        if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+      });
+    }
+
+    function applySearchChip(val) {
+      const input = document.getElementById("searchInput");
+      input.value = val;
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      const grid = document.getElementById("searchGrid");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = query
+        ? products.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.desc.toLowerCase().includes(query) ||
+            (p.exhibition && p.exhibition.toLowerCase().includes(query)) ||
+            (p.brand && p.brand.toLowerCase().includes(query))
+          )
+        : products.slice(0, 4);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:28px 16px; color:#0f172a; background:#f8f5f0; border-radius:12px; border:1px solid #cbd5e1; font-weight:700;">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        grid.appendChild(createProductCardElement(p));
+        if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+      });
+    }
+
+    function addToCart(productId, btnEl, fromBackFace = false) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const isMazyouna = product.exhibition === "معرض مزيونة";
+      const chosenBottle = isMazyouna ? bottleSelectionByProduct[productId] || null : null;
+      const extraSAR = chosenBottle ? Number(chosenBottle.extraSAR || 0) : 0;
+      const unitPriceSAR = Number(product.priceSAR) + extraSAR;
+      const cartKey = chosenBottle
+        ? `${product.id}__${chosenBottle.bottleId}__${chosenBottle.size}`
+        : `${product.id}__default`;
+
+      const existing = cart.find(item => item.cartKey === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, cartKey, bottle: chosenBottle, unitPriceSAR, qty: 1 });
+      }
+
+      if (fromBackFace && btnEl) {
+        const wrapper = btnEl.closest(".product-card-flip");
+        if (wrapper) wrapper.classList.remove("is-flipped");
+      }
+
+      updateCartCount();
+      renderCart();
+
+      const toastLabel = chosenBottle
+        ? `تمت إضافة "${product.name}" (${chosenBottle.bottleLabel} - ${chosenBottle.size} مل)`
+        : `تمت إضافة "${product.name}" إلى السلة`;
+      showToast(toastLabel);
+
+      const cartBtn = document.getElementById("cartBtn");
+      if (cartBtn && !prefersReducedMotion()) {
+        cartBtn.classList.remove("bounce");
+        void cartBtn.offsetWidth;
+        cartBtn.classList.add("bounce");
+      }
+
+      if (btnEl && !prefersReducedMotion()) {
+        const wrapper = btnEl.closest(".product-card-flip");
+        const img = wrapper ? wrapper.querySelector(".product-img") : null;
+        const navCart = document.querySelector(".nav-center-cart");
+        if (img && navCart) {
+          const imgRect = img.getBoundingClientRect();
+          const cartRect = navCart.getBoundingClientRect();
+          const flyer = document.createElement("img");
+          flyer.src = img.src;
+          flyer.className = "flying-product";
+          flyer.style.width = `${imgRect.width}px`;
+          flyer.style.height = `${imgRect.height}px`;
+          flyer.style.left = `${imgRect.left}px`;
+          flyer.style.top = `${imgRect.top}px`;
+          flyer.style.transition = `transform 520ms var(--fly-ease), opacity 520ms ease`;
+          document.body.appendChild(flyer);
+
+          requestAnimationFrame(() => {
+            const dx = cartRect.left + cartRect.width / 2 - (imgRect.left + imgRect.width / 2);
+            const dy = cartRect.top + cartRect.height / 2 - (imgRect.top + imgRect.height / 2);
+            flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.15)`;
+            flyer.style.opacity = "0.2";
+          });
+
+          setTimeout(() => flyer.remove(), 580);
+        }
+      }
+    }
+
+    function updateCartCount() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").innerText = totalQty;
+      document.getElementById("navCartCount").innerText = totalQty;
+    }
+
+    function changeQty(cartKey, delta) {
+      const item = cart.find(i => i.cartKey === cartKey);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.cartKey !== cartKey);
+      updateCartCount();
+      renderCart();
+    }
+
+    function getPerfumeCount() {
+      return cart.reduce((sum, item) => sum + (item.isPerfume ? item.qty : 0), 0);
+    }
+
+    function calculateDeliveryFeeSAR(city) {
+      if (cart.length === 0) return 0;
+      if (city === "الغيضة") {
+        return getPerfumeCount() >= FREE_DELIVERY_PERFUMES ? 0 : DELIVERY_FEES_SAR["الغيضة"];
+      }
+      if (city === "دول الخليج (دفع مسبق)") {
+        return DELIVERY_FEES_SAR["دول الخليج (دفع مسبق)"];
+      }
+      return DELIVERY_FEES_SAR["باقي مناطق المهرة"];
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const city = document.getElementById("citySelect").value;
+      const perfumeCount = getPerfumeCount();
+
+      const progressCard = document.getElementById("ghaydahProgressCard");
+      const progressText = document.getElementById("ghaydahProgressText");
+      const progressFill = document.getElementById("ghaydahProgressFill");
+
+      const pct = Math.min(100, Math.round((perfumeCount / FREE_DELIVERY_PERFUMES) * 100));
+      if (perfumeCount >= FREE_DELIVERY_PERFUMES) {
+        progressText.innerText = "مبروك! حصلت على توصيل مجاني داخل الغيضة";
+        progressFill.style.width = "100%";
+        progressFill.classList.add("complete");
+        progressCard.classList.add("unlocked");
+      } else if (perfumeCount > 0) {
+        const rem = FREE_DELIVERY_PERFUMES - perfumeCount;
+        progressText.innerText = `أضف ${rem} ${rem === 1 ? "عطر" : "عطور"} للحصول على توصيل مجاني داخل الغيضة`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.remove("complete");
+        progressCard.classList.remove("unlocked");
+      } else {
+        progressText.innerText = "اطلب 3 عطور أو أكثر للحصول على توصيل مجاني داخل الغيضة";
+        progressFill.style.width = "0%";
+        progressFill.classList.remove("complete");
+        progressCard.classList.remove("unlocked");
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:28px 0;">سلتك فارغة حالياً.</p>`;
+      } else {
+        container.innerHTML = cart.map(item => {
+          const unitPrice = Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR);
+          const bottleMeta = item.bottle ? `<p>${item.bottle.bottleLabel} — ${item.bottle.size} مل</p>` : "";
+          return `
+            <div class="cart-item">
+              <div class="cart-item-details">
+                <h4>${item.name}</h4>
+                ${bottleMeta}
+                <span>${formatPrice(unitPrice)}</span>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty('${item.cartKey}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty('${item.cartKey}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR) * item.qty, 0);
+      const deliverySAR = calculateDeliveryFeeSAR(city);
+      const totalSAR = subtotalSAR + deliverySAR;
+
+      document.getElementById("cartSubtotal").innerText = formatPrice(subtotalSAR);
+
+      const deliveryEl = document.getElementById("deliveryFeeText");
+      if (cart.length === 0) {
+        deliveryEl.innerText = formatPrice(0);
+        deliveryEl.className = "";
+      } else if (city === "الغيضة" && deliverySAR === 0) {
+        deliveryEl.innerText = "مجاني";
+        deliveryEl.className = "free-delivery-badge";
+      } else {
+        deliveryEl.innerText = formatPrice(deliverySAR);
+        deliveryEl.className = "";
+      }
+
+      const tipEl = document.getElementById("deliveryTip");
+      if (city === "الغيضة" && cart.length > 0 && perfumeCount < FREE_DELIVERY_PERFUMES) {
+        tipEl.style.display = "block";
+        tipEl.innerText = `أضف ${FREE_DELIVERY_PERFUMES - perfumeCount} عطر لإلغاء رسوم التوصيل داخل الغيضة.`;
+      } else {
+        tipEl.style.display = "none";
+      }
+
+      document.getElementById("cartTotal").innerText = formatPrice(totalSAR);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.add("show");
+      clearTimeout(topToastTimer);
+      topToastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    let customerLocationLink = "";
+
+function getMyLocation() {
+  const status = document.getElementById("locStatus");
+  const btn = document.getElementById("locBtn");
+  if (!navigator.geolocation) {
+    status.innerText = "جوالك لا يدعم تحديد الموقع، اكتب وصف مكانك في الخانة.";
+    return;
+  }
+  status.innerText = "جاري تحديد موقعك...";
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      customerLocationLink = "https://www.google.com/maps?q=" + lat + "," + lng;
+      status.innerText = "تم تحديد موقعك ✓";
+      btn.innerText = "📍 تم تحديد الموقع (اضغط لتحديثه)";
+    },
+    function () {
+      customerLocationLink = "";
+      status.innerText = "ما قدرنا نحدد موقعك. اكتب وصف مكانك في الخانة.";
+    },
+    { enableHighAccuracy: true, timeout: 15000 }
+  );
+}
+
+    function sendToWhatsApp() {
+      if (cart.length === 0) {
+        showToast("السلة فارغة!");
+        return;
+      }
+
+      const city = document.getElementById("citySelect").value;
+      const subtotalSAR = cart.reduce((sum, item) => sum + Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR) * item.qty, 0);
+      const deliverySAR = calculateDeliveryFeeSAR(city);
+      const totalSAR = subtotalSAR + deliverySAR;
+
+      const lines = ["السلام عليكم ورحمة الله وبركاته", "تفاصيل الطلب:", ""];
+      cart.forEach(item => {
+        const unitPrice = Number(item.unitPriceSAR != null ? item.unitPriceSAR : item.priceSAR);
+        const bottlePart = item.bottle ? ` | العلبة: ${item.bottle.bottleLabel} (${item.bottle.size} مل)` : "";
+        lines.push(`- ${item.name}${bottlePart} | الكمية: ${item.qty} | الإجمالي: ${formatPrice(unitPrice * item.qty)}`);
+      });
+
+      lines.push("");
+      lines.push(`الوجهة: ${city}`);
+            const locNote = document.getElementById("locationNote").value.trim();
+      if (locNote) lines.push(`وصف الموقع: ${locNote}`);
+      if (customerLocationLink) lines.push(`الموقع على الخريطة: ${customerLocationLink}`);
+      lines.push(`مجموع المنتجات: ${formatPrice(subtotalSAR)}`);
+      lines.push(`رسوم التوصيل / الشحن: ${deliverySAR === 0 && city === "الغيضة" ? "مجاني" : formatPrice(deliverySAR)}`);
+      lines.push(`الإجمالي: ${formatPrice(totalSAR)}`);
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    renderHomeGrid();
+    renderCategoryGrid();
+    renderSearchResults();
+    renderCart();
+    // أسعار مزيونة شاملة العلبة (باليمني) - غيرها بعد ما تستفسر
+const MAZ_PRICES_YER = { 30: 10000, 50: 10000, 100: 10000 };
+
+const addToCartOriginal = addToCart;
+addToCart = function (productId, btnEl, fromBackFace = false) {
+  const product = products.find(p => p.id === productId);
+  if (!product || product.exhibition !== "معرض مزيونة" || !product.isPerfume) {
+    return addToCartOriginal(productId, btnEl, fromBackFace);
+  }
+
+  const saved = bottleSelectionByProduct[productId];
+  const bottle = saved && MAZYOUNA_BOTTLES.find(b => b.id === saved.bottleId);
+
+  const add = size => {
+    bottleSelectionByProduct[productId] = {
+      bottleId: bottle ? bottle.id : "any",
+      bottleLabel: bottle ? bottle.label : "علبة",
+      size,
+      extraSAR: MAZ_PRICES_YER[size] / 400 - product.priceSAR
+    };
+    addToCartOriginal(productId, btnEl, fromBackFace);
+    if (saved) bottleSelectionByProduct[productId] = saved;
+    else delete bottleSelectionByProduct[productId];
+  };
+
+  if (fromBackFace && saved) return add(saved.size);
+
+  const box = document.createElement("dialog");
+  box.style.cssText = "margin:auto; border:none; border-radius:14px; padding:18px; width:min(90vw,320px); font-family:Cairo,sans-serif; direction:rtl;";
+  box.innerHTML = `<h3 style="margin-bottom:10px">اختر حجم العلبة</h3>`;
+
+  (bottle ? bottle.sizes : [30, 50, 100]).forEach(size => {
+    const b = document.createElement("button");
+    b.className = "add-btn";
+    b.style.marginBottom = "8px";
+    b.textContent = `${size} مل - ${formatPrice(MAZ_PRICES_YER[size] / 400)}`;
+    b.onclick = () => { box.close(); add(size); };
+    box.appendChild(b);
+  });
+
+  const cancel = document.createElement("button");
+  cancel.className = "back-link-btn";
+  cancel.textContent = "إلغاء";
+  cancel.onclick = () => box.close();
+  box.appendChild(cancel);
+
+  box.addEventListener("close", () => box.remove());
+  document.body.appendChild(box);
+  box.showModal();
+};
+    const createCardOriginal = createProductCardElement;
+createProductCardElement = function (p) {
+  const card = createCardOriginal(p);
+  const front = card.querySelector(".product-card");
+  front.querySelectorAll(".perf-specs, .read-more-btn, .exhibition-strip, .old-price, .product-desc + div:not(.price-row)")
+    .forEach(el => el.remove());
+  front.querySelector(".product-desc").style.webkitLineClamp = "3";
+
+  const more = document.createElement("button");
+  more.className = "read-more-btn";
+  more.textContent = "تفاصيل أكثر ›";
+  more.onclick = () => showDetails(p);
+  front.querySelector(".price-row").before(more);
+  return card;
+};
+
+function showDetails(p) {
+  const box = document.createElement("dialog");
+  box.style.cssText = "margin:auto; border:none; border-radius:14px; padding:18px; width:min(92vw,380px); font-family:Cairo,sans-serif; direction:rtl;";
+  box.innerHTML = `
+    <h3>${p.name}</h3>
+    <p style="margin:8px 0">${p.desc}</p>
+    <p>${[p.brand, p.exhibition].filter(Boolean).join(" • ")}</p>
+    ${p.longevity ? `<p>الثبات: ${p.longevity}</p>` : ""}
+    ${p.projection ? `<p>الفوحان: ${p.projection}</p>` : ""}
+    <p style="font-weight:800; margin:8px 0">${formatPrice(p.priceSAR)}</p>
+    <button class="add-btn">إغلاق</button>`;
+  box.querySelector("button").onclick = () => box.close();
+  box.addEventListener("close", () => box.remove());
+  document.body.appendChild(box);
+  box.showModal();
+}
+
+renderHomeGrid();
+renderCategoryGrid();
+renderSearchResults();
+  </script>
+  <style>
+  .home-banner { display: none; }
+  .home-sec { margin-bottom: 28px; }
+  .more-btn { display: block; margin: 14px auto 0; }
+  #season-tabs { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+  #season-tabs .ex-tab { min-height: 34px; padding: 4px 14px; }
+  footer {
+    background: linear-gradient(rgba(11,25,44,.72), rgba(11,25,44,.82)),
+                url("footer.jpg") center / cover no-repeat, #0B192C;
+  }
+    .top-bar {
+  background: linear-gradient(rgba(11,25,44,.72), rgba(11,25,44,.82)),
+              url("footer1.jpg") center / cover no-repeat, #0B192C;
+}
+    #page-support.active ~ p { display: none; }
+</style>
+
+<script>
+  /* منتجات تنصح فيها: اكتب أرقام id */
+  const FEATURED_IDS = [4, 3, 25, 30, 2, 6, 22, 29];
+  const SUMMER_IDS = [4, 5, 8, 10, 11, 13, 14, 17, 18, 21, 22, 26, 29, 32];
+  const WINTER_IDS = [1, 3, 6, 7, 9, 12, 19, 23, 25, 30, 31];
+  let currentSeason = "all";
+  const openSections = {};
+
+  /* إخفاء المنتجات التجريبية والأقسام الأخرى والمكرر */
+  const seen = new Set();
+  const usedIds = new Set();
+  let maxId = Math.max(...products.map(p => p.id));
+  const clean = products.filter(p => {
+    if (!["perfumes", "bakhoor"].includes(p.category)) return false;
+    if (p.image.includes("images.unsplash.com")) return false;
+    const key = [p.category, p.exhibition, p.name.trim().toLowerCase(), p.priceSAR].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    if (usedIds.has(p.id)) p.id = ++maxId;
+    usedIds.add(p.id);
+    return true;
+  });
+  products.splice(0, products.length, ...clean);
+
+  /* الترتيب: لافيش، مزيونة، مزيونة، لافيش */
+  function mix(list) {
+    const L = list.filter(p => p.exhibition === "معرض LAVISH");
+    const M = list.filter(p => p.exhibition === "معرض مزيونة");
+    const other = list.filter(p => !L.includes(p) && !M.includes(p));
+    const result = [];
+    const pattern = [L, M, M, L];
+    for (let i = 0; L.length || M.length; i++) {
+      const first = pattern[i % 4];
+      const source = first.length ? first : (first === L ? M : L);
+      result.push(source.shift());
+    }
+    return result.concat(other);
+  }
+
+  function fill(grid, list) {
+    list.forEach(p => {
+      grid.appendChild(createProductCardElement(p));
+      if (p.exhibition === "معرض مزيونة") syncBackFaceUI(p.id);
+    });
+  }
+
+  function addSection(box, key, title, list) {
+    const sec = document.createElement("div");
+    sec.className = "home-sec";
+    sec.innerHTML = `<div class="section-head"><h2>${title}</h2></div><div class="products-grid"></div>`;
+    box.appendChild(sec);
+    fill(sec.querySelector(".products-grid"), openSections[key] ? list : list.slice(0, 4));
+    if (list.length > 4) {
+      const btn = document.createElement("button");
+      btn.className = "back-link-btn more-btn";
+      btn.innerText = openSections[key] ? "عرض أقل" : "استكشف المزيد";
+      btn.onclick = () => { openSections[key] = !openSections[key]; renderHomeGrid(); };
+      sec.appendChild(btn);
+    }
+  }
+
+  renderHomeGrid = function () {
+    const box = document.getElementById("homeGrid");
+    box.className = "";
+    box.previousElementSibling.style.display = "none";
+    box.innerHTML = "";
+    const newest = [...products].sort((a, b) => b.id - a.id).slice(0, 4);
+    const picks = products.filter(p => p.featured);
+    addSection(box, "new", "وصل حديثاً", mix(newest));
+    addSection(box, "picks", "مختارات كَانوكس", mix(picks));
+  };
+
+  /* أزرار صيفي وشتوي */
+  document.getElementById("gender-tabs").insertAdjacentHTML("afterend", `
+    <div id="season-tabs">
+      <button type="button" class="ex-tab active" data-season="all">كل المواسم</button>
+      <button type="button" class="ex-tab" data-season="صيفية">صيفية</button>
+      <button type="button" class="ex-tab" data-season="شتوية">شتوية</button>
+    </div>`);
+  document.querySelectorAll("#season-tabs button").forEach(btn => {
+    btn.onclick = () => { currentSeason = btn.dataset.season; renderCategoryGrid(); };
+  });
+
+  function seasonOf(p) {
+    if (p.season) return p.season;
+    if (SUMMER_IDS.includes(p.id)) return "صيفية";
+    if (WINTER_IDS.includes(p.id)) return "شتوية";
+    return "all";
+  }
+
+  renderCategoryGrid = function () {
+    const isPerfume = currentCategory === "perfumes";
+    document.getElementById("season-tabs").style.display = isPerfume ? "flex" : "none";
+    document.querySelectorAll("#season-tabs button").forEach(b =>
+      b.classList.toggle("active", b.dataset.season === currentSeason));
+    const list = products.filter(p => {
+      if (p.category !== currentCategory) return false;
+      if (!isPerfume) return true;
+      if (currentExhibition !== "all" && p.exhibition !== currentExhibition) return false;
+      if (currentGender !== "all" && ![currentGender, "unisex"].includes(detectGender(p))) return false;
+      const s = seasonOf(p);
+      return currentSeason === "all" || s === "all" || s === currentSeason;
+    });
+    const grid = document.getElementById("categoryGrid");
+    grid.innerHTML = list.length ? "" : `<div style="grid-column:1/-1; text-align:center; padding:32px;">قريباً.. منتجات جديدة</div>`;
+    fill(grid, mix(list));
+  };
+
+  renderHomeGrid();
+  renderCategoryGrid();
+  renderSearchResults();
+</script>
+  <script>
+  const EXHIBITION_INFO = {
+        "معرض LAVISH": { logo: "lavish.jpeg", text: "براند عطور إماراتي، يقدم عطوراً مستوحاة وأصلية للرجال والنساء، إلى جانب البخور والعود ومعطرات الجسم والمنزل." },
+        "معرض مزيونة": { logo: "mazyona.jpeg", text: "معرض في الغيضة يقدم تشكيلة من العطور والبخور ومنتجات العناية الشخصية، ليجد كلٌّ ما يناسب ذوقه." }
+  };
+
+  const oldRender = renderCategoryGrid;
+  renderCategoryGrid = function () {
+    oldRender();
+    let box = document.getElementById("exInfo");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "exInfo";
+      box.style.cssText = "text-align:center; max-width:600px; margin:10px auto 16px;";
+      document.getElementById("categoryControls").appendChild(box);
+    }
+    const info = currentCategory === "perfumes" ? EXHIBITION_INFO[currentExhibition] : null;
+    box.innerHTML = info
+      ? `<img src="${info.logo}" alt="" style="height:130px;" onerror="this.style.display='none'"><p style="font-size:0.85rem;">${info.text}</p>`
+      : "";
+  };
+  renderCategoryGrid();
+    const updateCountOriginal = updateCartCount;
+updateCartCount = function () {
+  updateCountOriginal();
+  const n = getPerfumeCount();
+  const rem = FREE_DELIVERY_PERFUMES - n;
+  const t = document.getElementById("topDeliveryToast");
+    const before = Number(t.dataset.count || 0);
+  t.dataset.count = n;
+  if (n === 0 || (rem <= 0 && before >= FREE_DELIVERY_PERFUMES)) return t.classList.remove("show");
+
+  const words = rem === 1 ? "عطر واحد" : rem === 2 ? "عطرين" : rem + " عطور";
+  t.textContent = rem > 0
+    ? `أضف ${words} ويصير توصيلك داخل الغيضة مجاني 🚚`
+    : "مبروك! توصيلك داخل الغيضة مجاني 🎉";
+  t.classList.toggle("unlocked", rem <= 0);
+  t.classList.add("show");
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => t.classList.remove("show"), 3500);
+};
+    const renderCategoryOriginal = renderCategoryGrid;
+renderCategoryGrid = function () {
+  renderCategoryOriginal();
+  const n = document.querySelectorAll("#categoryGrid .product-card-flip").length;
+  document.getElementById("activeCategoryTitle").textContent =
+    `${CATEGORY_LABELS[currentCategory]} (${n})`;
+};
+renderCategoryGrid();
+</script>
+<script>
+  /* لأي عطر مخمّر: أضف داخله سطر  fermentedPrice: 22000,  */
+  let onlyFermented = false;
+  const fermentedOn = {};
+
+  /* 1) زر يونيسكس */
+  const genderBox = document.getElementById("gender-tabs");
+  const uni = genderBox.lastElementChild.cloneNode(true);
+  uni.textContent = "يونيسكس";
+  uni.removeAttribute("onclick");
+  uni.onclick = () => setGender("unisex");
+  genderBox.appendChild(uni);
+
+  setGender = function (gender) {
+    currentGender = gender;
+    const vals = ["all", "male", "female", "unisex"];
+    genderBox.querySelectorAll("button").forEach((btn, i) => {
+      const on = vals[i] === gender;
+      btn.style.background = on ? "#0f172a" : "#f8f5f0";
+      btn.style.color = on ? "#f8f5f0" : "#0f172a";
+    });
+    renderCategoryGrid();
+  };
+
+  /* 2) قائمة المواسم + زر المخمّرة */
+  document.getElementById("season-tabs").innerHTML = `
+    <select id="seasonSelect" class="ex-tab">
+      <option value="all">كل المواسم</option>
+      <option value="صيفية">صيفية</option>
+      <option value="شتوية">شتوية</option>
+    </select>
+    <button type="button" class="ex-tab active" id="fermAll">كل العطور</button>
+    <button type="button" class="ex-tab" id="fermentBtn">المخمّرة فقط</button>`;
+  document.getElementById("seasonSelect").onchange = e => {
+    currentSeason = e.target.value;
+    renderCategoryGrid();
+  };
+  const fermentBtn = document.getElementById("fermentBtn");
+  function setFermentFilter(on) {
+    onlyFermented = on;
+    products.forEach(p => { if (p.fermentedPrice) fermentedOn[p.id] = on; });
+    renderHomeGrid();
+    renderCategoryGrid();
+    renderSearchResults();
+  }
+  const fermAll = document.getElementById("fermAll");
+  fermAll.onclick = () => setFermentFilter(false);
+  fermentBtn.onclick = () => setFermentFilter(true);
+
+  /* 3) رجوع كلمة رجالي / نسائي فوق اسم العطر */
+  const cardBeforeGender = createProductCardElement;
+  createProductCardElement = function (p) {
+    const card = cardBeforeGender(p);
+    const label = getGenderDisplayLabel(p);
+    const name = card.querySelector(".product-card .product-name");
+    if (label && name && !card.querySelector(".product-card .product-brand")) {
+      name.insertAdjacentHTML("beforebegin", `<div class="product-brand">${label}</div>`);
+    }
+    return card;
+  };
+
+  /* 4) كبسولة عادي / مخمّر */
+  function paintFerment(card, p) {
+    const on = !!fermentedOn[p.id];
+    const [normalBtn, fermBtn] = card.querySelectorAll(".ferment-switch button");
+    normalBtn.style.background = on ? "transparent" : "#0B192C";
+    normalBtn.style.color = on ? "#0B192C" : "#F5F2EB";
+    fermBtn.style.background = on ? "linear-gradient(135deg,#FBE7A1,#C9A24B)" : "transparent";
+    fermBtn.style.color = "#3A2A05";
+    card.querySelector(".medal").textContent = on ? "★" : "مخمّر";
+    card.querySelector(".product-card").style.boxShadow =
+      on ? "0 0 0 2px #C9A24B, 0 0 18px rgba(201,162,75,.55)" : "";
+    card.querySelector(".ferment-note").style.display = on ? "block" : "none";
+    card.querySelector(".current-price").textContent =
+      formatPrice(on ? p.fermentedPrice / 400 : p.priceSAR);
+  }
+
+  const cardBeforeFerment = createProductCardElement;
+  createProductCardElement = function (p) {
+    const card = cardBeforeFerment(p);
+    if (!p.fermentedPrice) return card;
+    const front = card.querySelector(".product-card");
+    front.insertAdjacentHTML("beforeend",
+      `<span class="medal" style="position:absolute; top:6px; right:6px; width:34px; height:34px; border-radius:50%; border:3px double #7A5A14; background:radial-gradient(circle,#FBE7A1,#C9A24B); color:#3A2A05; font-size:0.5rem; font-weight:800; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:4;"></span>`);
+    front.querySelector(".product-desc").insertAdjacentHTML("afterend",
+      `<p class="ferment-note" style="font-size:0.75rem; font-weight:800; color:#8A6D34;">مخمّر لمدة شهر: أقوى وأثبت</p>`);
+    const btnCss = "flex:1; border:none; padding:6px 0; font-family:Cairo,sans-serif; font-weight:800; font-size:0.82rem; cursor:pointer;";
+    front.querySelector(".price-row").insertAdjacentHTML("beforebegin",
+      `<div class="ferment-switch" style="display:flex; border:1.5px solid #0B192C; border-radius:999px; overflow:hidden; margin:4px 0 10px;">
+         <button type="button" style="${btnCss}">عادي</button>
+         <button type="button" style="${btnCss}">مخمّر</button>
+       </div>`);
+    const pick = on => {
+      fermentedOn[p.id] = on;
+      document.querySelectorAll(`.product-card-flip[data-flip-id="${p.id}"]`)
+        .forEach(c => paintFerment(c, p));
+      front.animate([{ opacity: 0.4 }, { opacity: 1 }], 300);
+    };
+    const [normalBtn, fermBtn] = front.querySelectorAll(".ferment-switch button");
+    normalBtn.onclick = () => pick(false);
+    fermBtn.onclick = () => pick(true);
+    paintFerment(card, p);
+    return card;
+  };
+
+  document.getElementById("categoryControls").insertAdjacentHTML("beforeend",
+    `<p style="text-align:center; font-size:0.8rem; font-weight:700; color:#8A6D34;">بعض العطور متوفرة مخمّرة، ابحث عن الوسام الذهبي</p>`);
+
+  const detailsBeforeFerment = showDetails;
+  showDetails = function (p) {
+    detailsBeforeFerment(fermentedOn[p.id]
+      ? { ...p, priceSAR: p.fermentedPrice / 400, desc: p.desc + " (مخمّر لمدة شهر)" }
+      : p);
+  };
+
+  const addBeforeFerment = addToCart;
+  addToCart = function (id, btn, fromBack = false) {
+    if (!fermentedOn[id]) return addBeforeFerment(id, btn, fromBack);
+    const p = products.find(x => x.id === id);
+    const key = `${id}__fermented`;
+    const item = cart.find(x => x.cartKey === key);
+    if (item) item.qty += 1;
+    else cart.push({ ...p, name: `${p.name} (مخمّر)`, cartKey: key, bottle: null,
+                     unitPriceSAR: p.fermentedPrice / 400, qty: 1 });
+    updateCartCount();
+    renderCart();
+    showToast(`تمت إضافة "${p.name}" المخمّر`);
+  };
+
+  const gridBeforeFerment = renderCategoryGrid;
+  renderCategoryGrid = function () {
+    gridBeforeFerment();
+    document.getElementById("seasonSelect").value = currentSeason;
+    fermentBtn.classList.toggle("active", onlyFermented);
+    fermAll.classList.toggle("active", !onlyFermented);
+    if (!onlyFermented || currentCategory !== "perfumes") return;
+    const cards = [...document.querySelectorAll("#categoryGrid .product-card-flip")];
+    cards.forEach(c => { if (!products.find(p => p.id == c.dataset.flipId)?.fermentedPrice) c.remove(); });
+    const n = document.querySelectorAll("#categoryGrid .product-card-flip").length;
+    document.getElementById("activeCategoryTitle").textContent = `قسم العطور (${n})`;
+  };
+
+  renderHomeGrid();
+  renderCategoryGrid();
+  renderSearchResults();
+</script>
+<script>
+  /* زر تصوير واجهة المنزل */
+  const note = document.getElementById("locationNote");
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex; gap:8px;";
+  note.before(row);
+  row.appendChild(note);
+  row.insertAdjacentHTML("beforeend",
+    `<button type="button" id="photoBtn" aria-label="تصوير واجهة المنزل" style="flex-shrink:0; width:52px; border-radius:10px; border:1.5px solid var(--navy); background:var(--card-bg); cursor:pointer; font-size:1.2rem;">📷</button>
+     <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>`);
+  row.insertAdjacentHTML("afterend", `<div id="photoBox" style="font-size:0.8rem; margin-top:6px;"></div>`);
+  const photoInput = document.getElementById("photoInput");
+  document.getElementById("photoBtn").onclick = () => photoInput.click();
+  photoInput.onchange = () => {
+    const f = photoInput.files[0];
+    document.getElementById("photoBox").innerHTML = f
+      ? `<img src="${URL.createObjectURL(f)}" alt="" style="height:90px; border-radius:8px; display:block;">بعد ما يفتح واتساب، أرفق هذي الصورة وأرسلها.`
+      : "";
+  };
+  const sendBeforePhoto = sendToWhatsApp;
+  sendToWhatsApp = function () {
+    if (!photoInput.files.length) return sendBeforePhoto();
+    const open = window.open;
+    window.open = (url, t) => open.call(window, url + encodeURIComponent("\nصورة المنزل: سأرسلها في الرسالة التالية"), t);
+    sendBeforePhoto();
+    window.open = open;
+  };
+
+  renderHomeGrid();
+  renderCategoryGrid();
+  renderSearchResults();
+</script>
+</body>
+</html>
